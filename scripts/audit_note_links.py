@@ -104,6 +104,9 @@ def main():
     for url, result in external.items():
         if result["result"] != "reachable":
             print(result["result"].upper(), result.get("status", ""), url)
+    print("Fragments requiring runtime review:", len(fragment_checks))
+    for row in fragment_checks:
+        print("FRAGMENT REVIEW", row["page"], row["href"])
     return bool(errors)
 
 if __name__ == "__main__":

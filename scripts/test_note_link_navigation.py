@@ -38,22 +38,27 @@ def run(engine, name, touch, base, full):
     failures, cards, tested = [], 0, []
     try:
         page.goto(base + "/notes/", wait_until="domcontentloaded")
-        page.wait_for_function("document.documentElement.dataset.notesTotal")
+        page.wait_for_function("document.documentElement.dataset.notesReady==='true'")
         ids = page.evaluate("NOTES.map(n=>String(n.id))")
         if not full:
             ids = [ids[0], "requirements-are-design-work-20261021", "299848006", "comedy-constellation-20261022"]
+        page.evaluate("limit=NOTES.length;render()")
         for ident in ids:
             try:
                 # The actual link is activated by touch/mouse; no JS opens the modal.
-                page.evaluate("id=>{limit=NOTES.length;render()}", ident)
                 card = page.locator('[data-id="'+ident+'"]')
                 activate(card, touch)
                 page.locator("#dialog[open]").wait_for(timeout=10000)
                 page.wait_for_function("id=>location.hash==='#note-'+id", arg=ident, timeout=10000)
                 if page.locator("#dialog.interactive-open").count():
-                    page.frame_locator("#interactive-note-frame").locator("body").wait_for(timeout=10000)
+                    page.wait_for_function("""() => {
+                        const frame = document.getElementById('interactive-note-frame');
+                        return frame.contentDocument?.readyState === 'complete' &&
+                            frame.contentDocument?.location.pathname === new URL(frame.src).pathname;
+                    }""", timeout=15000)
                 else:
                     page.wait_for_function("document.getElementById('dbody').textContent!=='Loading note…'", timeout=10000)
+                    assert not page.locator("#dbody a").filter(has_text="Open full note →").count(), "published body fell back to source"
                 cards += 1
             except Exception as err:
                 failures.append(f"card {ident}: {err}")
@@ -62,7 +67,7 @@ def run(engine, name, touch, base, full):
                     page.locator("#close").click(timeout=10000)
         def open_card(ident):
             page.goto(base + "/notes/", wait_until="domcontentloaded")
-            page.wait_for_function("document.documentElement.dataset.notesTotal")
+            page.wait_for_function("document.documentElement.dataset.notesReady==='true'")
             page.evaluate("limit=NOTES.length;render()")
             activate(page.locator('[data-id="'+ident+'"]'), touch)
         # Native external link must leave the iframe even if the destination
@@ -70,7 +75,7 @@ def run(engine, name, touch, base, full):
         for href in [
             "https://www.claymath.org/millennium/p-vs-np/",
             "https://www.youtube.com/watch?v=E3vYVGMgZYY",
-            "https://www.sciencedirect.com/science/article/pii/S0364021383800093",
+            "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf",
             "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
             "https://www.feynmanlectures.caltech.edu/I_04.html",
             "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/signals.pdf",
@@ -101,6 +106,25 @@ def run(engine, name, touch, base, full):
             tested.append("embedded Markdown download")
         except Exception as err:
             failures.append(f"download: {err}")
+        # Exercise all the new note's internal related links and archive navigation.
+        for href in ["/notes/n/good-diagramming-practice/", "/notes/n/from-procedure-design-to-knowledge-use/",
+                     "/notes/n/education-beyond-the-given/"]:
+            try:
+                open_card("designing-for-understanding-20261128")
+                frame = page.frame_locator("#interactive-note-frame")
+                activate(frame.locator("a[href="+json.dumps(href)+"]").first, touch)
+                page.wait_for_url(base+href, timeout=10000)
+                tested.append("embedded "+href)
+            except Exception as err:
+                failures.append(f"embedded {href}: {err}")
+        try:
+            open_card("designing-for-understanding-20261128")
+            frame = page.frame_locator("#interactive-note-frame")
+            activate(frame.locator("a.back"), touch)
+            page.wait_for_url("https://mattlane66.github.io/notes/", timeout=10000)
+            tested.append("embedded archive return")
+        except Exception as err:
+            failures.append(f"archive return: {err}")
         try:
             open_card("requirements-are-design-work-20261021")
             link = page.locator("#dbody .related-thinking a").first

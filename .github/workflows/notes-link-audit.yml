@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r scripts/requirements-notes.txt
+      - run: python scripts/test_custom_note_links.py
       - run: python scripts/generate_note_pages.py
       - run: python scripts/audit_note_links.py --external
       - uses: actions/upload-artifact@v4
