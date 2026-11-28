@@ -20,7 +20,7 @@ def activate(locator, touch):
     else:
         locator.click(timeout=10000)
 
-def run(engine, name, touch, base, full):
+def run(engine, name, touch, base, full, shard=0, shards=1):
     browser = engine.launch()
     context = browser.new_context(viewport={"width": 390 if touch else 1280, "height": 844 if touch else 900},
                                   has_touch=touch, is_mobile=touch, accept_downloads=True)
@@ -42,6 +42,8 @@ def run(engine, name, touch, base, full):
         ids = page.evaluate("NOTES.map(n=>String(n.id))")
         if not full:
             ids = [ids[0], "requirements-are-design-work-20261021", "299848006", "comedy-constellation-20261022"]
+        else:
+            ids = ids[shard::shards]
         page.evaluate("limit=NOTES.length;render()")
         for ident in ids:
             try:
@@ -53,11 +55,12 @@ def run(engine, name, touch, base, full):
                 if page.locator("#dialog.interactive-open").count():
                     page.wait_for_function("""() => {
                         const frame = document.getElementById('interactive-note-frame');
-                        return frame.contentDocument?.readyState === 'complete' &&
+                        return frame.contentDocument?.documentElement?.dataset.noteNavReady === 'true' &&
                             frame.contentDocument?.location.pathname === new URL(frame.src).pathname;
                     }""", timeout=15000)
                 else:
-                    page.wait_for_function("document.getElementById('dbody').textContent!=='Loading note…'", timeout=10000)
+                    page.wait_for_function("document.getElementById('dbody').dataset.status !== 'loading'", timeout=10000)
+                    assert page.locator("#dbody").get_attribute("data-status") == "published"
                     assert not page.locator("#dbody a").filter(has_text="Open full note →").count(), "published body fell back to source"
                 # Every displayed Note must preserve a valid navigation context.
                 if page.locator("#dialog.interactive-open").count():
@@ -74,11 +77,15 @@ def run(engine, name, touch, base, full):
                     }).map(a=>a.href)""")
                     assert not wrong, f"modal links not rebased: {wrong}"
                 cards += 1
+                if cards % 25 == 0:
+                    print(name, cards, "cards passed", flush=True)
             except Exception as err:
                 failures.append(f"card {ident}: {err}")
+                print("FAIL card", name, ident, str(err)[:400], flush=True)
             finally:
                 if page.locator("#dialog[open]").count():
-                    page.locator("#close").click(timeout=10000)
+                    activate(page.locator("#close"), touch)
+                    page.wait_for_function("!document.getElementById('dialog').open && !location.hash.startsWith('#note-')", timeout=10000)
         def open_card(ident):
             page.goto(base + "/notes/", wait_until="domcontentloaded")
             page.wait_for_function("document.documentElement.dataset.notesReady==='true'")
@@ -86,22 +93,15 @@ def run(engine, name, touch, base, full):
             activate(page.locator('[data-id="'+ident+'"]'), touch)
         # Native external link must leave the iframe even if the destination
         # rejects embedding. Test the first citation and every research URL.
-        for href in [
-            "https://www.claymath.org/millennium/p-vs-np/",
-            "https://www.youtube.com/watch?v=E3vYVGMgZYY",
-            "https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf",
-            "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
-            "https://www.feynmanlectures.caltech.edu/I_04.html",
-            "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/signals.pdf",
-            "https://groups.psych.northwestern.edu/gentner/papers/GentnerLoewensteinThompson03.pdf",
-            "https://aaalab.stanford.edu/papers/time_for_telling.pdf",
-            "https://doi.org/10.3102/00346543211019105",
-            "https://education.asu.edu/lcl/publications/chi-m-t-h-bassok-m-lewis-m-reimann-p-glaser-r-1989-self-explanations-how-0",
-        ]:
+        page.goto(base+"/notes/n/designing-for-understanding/", wait_until="domcontentloaded")
+        hrefs=page.locator("a[href]").evaluate_all("""els=>[...new Set(els.map(a=>a.href).filter(h=>/^https?:/.test(h)&&!h.startsWith(location.origin+'/')&&!h.startsWith('https://mattlane66.github.io/'))) ]""")
+        assert len(hrefs)>=8, "Unexpected loss of research citations"
+        for href in hrefs:
             for mode in ("embedded", "standalone"):
                 try:
                     if mode == "embedded":
                         open_card("designing-for-understanding-20261128")
+                        page.wait_for_function("document.getElementById('interactive-note-frame').contentDocument?.documentElement?.dataset.noteNavReady==='true'", timeout=10000)
                         scope = page.frame_locator("#interactive-note-frame")
                     else:
                         page.goto(base+"/notes/n/designing-for-understanding/", wait_until="domcontentloaded")
@@ -159,6 +159,9 @@ def main():
     p.add_argument("--all-cards", action="store_true")
     p.add_argument("--output", default="note-link-browser-audit.json")
     p.add_argument("--webkit", action="store_true")
+    p.add_argument("--engine", choices=("chromium","webkit"))
+    p.add_argument("--shard", type=int, default=0)
+    p.add_argument("--shards", type=int, default=1)
     args = p.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -166,10 +169,12 @@ def main():
     results = []
     try:
         with sync_playwright() as pw:
-            results.append(run(pw.chromium, "Chromium desktop", False, base, False))
-            results.append(run(pw.chromium, "Chromium touch", True, base, args.all_cards))
-            if args.webkit:
-                results.append(run(pw.webkit, "WebKit touch", True, base, args.all_cards))
+            if args.engine in (None,"chromium"):
+                if args.shard==0:
+                    results.append(run(pw.chromium, "Chromium desktop", False, base, False))
+                results.append(run(pw.chromium, "Chromium touch", True, base, args.all_cards, args.shard, args.shards))
+            if args.engine=="webkit" or (args.engine is None and args.webkit):
+                results.append(run(pw.webkit, "WebKit touch", True, base, args.all_cards, args.shard, args.shards))
     finally:
         server.shutdown()
         Path(args.output).write_text(json.dumps(results, indent=2), encoding="utf-8")

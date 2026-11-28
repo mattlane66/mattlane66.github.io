@@ -33,6 +33,8 @@ For a Note, use the existing JSON object format: `id`, `date` (`YYYY-MM-DD`), `t
 5. Show any unresolved validation or layout issues and obtain explicit approval before merging or deploying. Changing the reviewed content requires a fresh preview.
 6. Merge **source plus all generated static HTML and sitemap changes** so branch-based GitHub Pages publishing sees the final page from the actual merge commit. The main-branch check asserts generated outputs are in sync instead of committing post-merge. Verify the live page, sitemap and navigation afterwards.
 
+**Link integrity is a publication requirement for all content types.** The Sitewide link audit must pass on the final candidate; it inventories local and external destinations separately from trusted mouse/touch activation. Review its reports for conditional UI states not reached by automation, third-party access restrictions, and any newly missing links. Keyboard-only skip links must work from keyboard focus. Do not waive failed visible-link activation checks. The existing Site health workflow also runs the local link inventory and representative Notes browser navigation. Before declaring publication complete, verify the live Pages deployment and exercise relevant links against the public site. External sites may subsequently move or restrict access; no test can guarantee their future availability.
+
 For articles and cases, inspect the existing design language and ensure that a new page is discoverable from the home page. Check captions, figures, tables, mobile overflow and any external links. Long articles must be scrolled in the HTML preview; screenshots alone are insufficient.
 
 ## Why generated files must travel with the approved merge

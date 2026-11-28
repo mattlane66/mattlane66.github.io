@@ -69,7 +69,38 @@ def run(engine, mode, base):
         state["loading"] = False
     def comparable(url):
         return url.replace(SITE+"/", base+"/", 1) if url.startswith(SITE+"/") else url
-    def reveal(locator):
+    def activate(locator):
+        if touch:
+            locator.tap(timeout=8000)
+        else:
+            locator.click(timeout=8000)
+    def reveal(locator, path):
+        # Reveal page-specific UI via the actual user controls before opening
+        # nested disclosures. Never force a click or remove hidden/inert CSS.
+        if path == "roadmapping-as-a-decision-interface/index.html":
+            cluster = locator.evaluate("a=>a.closest('.cluster-view')?.dataset.cluster||null")
+            if cluster and not locator.is_visible():
+                activate(page.locator("label[for='milestone-"+cluster+"']"))
+            if locator.evaluate("a=>!!a.closest('#automatic-offers-work')") and not page.locator("#automatic-offers-work").is_visible():
+                activate(page.locator("a[href='#automatic-offers-work']").first)
+        if path == "splice/rooted-layered-dag/index.html":
+            panel = locator.evaluate("a=>a.closest('.panel')?.id||null")
+            if panel and not page.locator("#"+panel).is_visible():
+                control=page.locator("button[aria-controls="+json.dumps(panel)+"]").first
+                if control.count():
+                    activate(control)
+        if path == "writing-that-demonstrates-itself/index.html":
+            view=locator.evaluate("a=>a.closest('.view')?.id||null")
+            if view and not page.locator("#"+view).is_visible():
+                control=page.locator("button[data-mode="+json.dumps(view)+"]").first
+                if control.count():
+                    activate(control)
+        # Native dialog buttons need to open the parent before its details.
+        dialog_id=locator.evaluate("a=>a.closest('dialog,[role=dialog]')?.id||null")
+        if dialog_id and not page.locator("#"+dialog_id).is_visible():
+            control=page.locator("[aria-controls="+json.dumps(dialog_id)+"]").first
+            if control.count() and control.is_visible():
+                activate(control)
         # Native disclosure panels are part of the readable article, not hidden
         # dead markup. Open their summaries via the same trusted activation.
         if locator.is_visible():
@@ -85,22 +116,9 @@ def run(engine, mode, base):
         }""")
         for idx in ids:
             summary=page.locator("details").nth(idx).locator(":scope > summary")
-            if touch:
-                summary.tap(timeout=5000)
-            else:
-                summary.click(timeout=5000)
-        if not locator.is_visible():
-            dialog_id=locator.evaluate("""a => {
-                const d=a.closest('dialog,[role=dialog]');
-                return d?.id||null;
-            }""")
-            if dialog_id:
-                button=page.locator("[aria-controls="+json.dumps(dialog_id)+"]").first
-                if button.count() and button.is_visible():
-                    if touch:
-                        button.tap(timeout=5000)
-                    else:
-                        button.click(timeout=5000)
+            if not summary.is_visible():
+                break
+            activate(summary)
     try:
         for path, url in sources():
             source = base+url
@@ -108,7 +126,7 @@ def run(engine, mode, base):
                 load(source)
                 links = page.locator("a[href]").evaluate_all("""els => els.map((a,i)=>({
                     index:i, href:a.getAttribute('href'), resolved:a.href, target:a.target,
-                    download:a.hasAttribute('download'), label:(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,120),
+                    download:a.hasAttribute('download'), keyboardOnly:a.matches('.skip,.skip-link,[class*="skip-to"]'), label:(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,120),
                     visible:!!(a.offsetWidth||a.offsetHeight||a.getClientRects().length)&&
                         getComputedStyle(a).visibility!=='hidden'&&!a.closest('[inert]')
                 }))""")
@@ -122,42 +140,53 @@ def run(engine, mode, base):
                 if not href or href=="#" or urlsplit(link["resolved"]).scheme not in ("http","https"):
                     row["result"]="non-navigation"
                     continue
-                if link["download"]:
-                    row["result"]="download-separate-review"
-                    continue
                 try:
                     load(source)
                     # Re-identify rather than using a stale DOM index after hydration.
                     locator = page.locator("a[href]").nth(link["index"])
                     if locator.get_attribute("href") != href:
                         raise AssertionError("link inventory changed on reload")
-                    reveal(locator)
-                    if not locator.is_visible():
+                    reveal(locator, path)
+                    if locator.get_attribute("href") != href:
+                        raise AssertionError("link changed after opening its parent")
+                    if not locator.is_visible() and not link["keyboardOnly"]:
                         row["result"]="hidden-not-reached"
+                        row["reason"]=locator.evaluate("""a=>{for(let e=a;e;e=e.parentElement){let s=getComputedStyle(e);if(e.hidden||e.inert||s.display==='none'||s.visibility==='hidden')return e.tagName+'#'+e.id+'.'+e.className;}return 'no rendered link box';}""")
+                        if link["visible"]:
+                            raise AssertionError("Initially visible link disappeared")
                         continue
-                    if touch:
-                        locator.tap(timeout=5000)
-                    else:
-                        locator.click(timeout=5000)
                     expected = comparable(link["resolved"])
-                    # Check the final browsing context, never a request from a
-                    # nested frame. A mocked destination tests navigation only.
-                    try:
-                        if link["target"]=="_blank":
-                            page.wait_for_timeout(150)
-                            popup=next((p for p in context.pages if p!=page), None)
-                            if popup:
-                                popup.wait_for_url(lambda u: comparable(u)==expected, timeout=3000)
-                        else:
-                            page.wait_for_url(lambda u: comparable(u)==expected, timeout=3000)
-                    except Exception:
-                        pass
+                    if link["keyboardOnly"]:
+                        locator.focus()
+                        assert locator.evaluate("a=>a===document.activeElement"), "skip link cannot receive keyboard focus"
+                        locator.press("Enter", timeout=8000)
+                        page.wait_for_url(lambda u: comparable(u)==expected, timeout=8000)
+                    elif link["download"]:
+                        with page.expect_download(timeout=8000) as download:
+                            activate(locator)
+                        row["result"]="download-activated"
+                        row["filename"]=download.value.suggested_filename
+                        continue
+                    elif link["target"]=="_blank":
+                        # Arm the event before activation; a noopener popup can
+                        # appear after the tap has completed, especially WebKit.
+                        with context.expect_page(timeout=8000) as opened:
+                            activate(locator)
+                        popup=opened.value
+                        popup.wait_for_url(lambda u: comparable(u)==expected, timeout=8000)
+                    else:
+                        activate(locator)
+                        page.wait_for_url(lambda u: comparable(u)==expected, timeout=8000)
                     observed = [p.url for p in context.pages if p!=page] if link["target"]=="_blank" else [page.url]
                     if any(comparable(v)==expected for v in observed):
-                        row["result"]="activated"
-                        # Homepage note hashes should open the actual modal.
-                        if expected.startswith(base+"/notes/") and "#note-" in expected and page.url.startswith(base+"/notes/"):
+                        row["result"]="keyboard-activated" if link["keyboardOnly"] else "activated"
+                        # Follow an archive hash on the local copy even when an
+                        # article uses a canonical absolute production URL.
+                        if expected.startswith(base+"/notes/") and "#note-" in expected:
+                            if not page.url.startswith(base+"/notes/"):
+                                load(expected)
                             page.locator("#dialog[open]").wait_for(timeout=10000)
+                            assert page.evaluate("location.hash") == "#"+urlsplit(expected).fragment
                     elif href.startswith("#"):
                         row["result"]="fragment-review"
                     else:
@@ -199,9 +228,12 @@ def main():
     for mode, rows in results.items():
         print(mode, dict(Counter(r["result"] for r in rows)))
         for row in rows:
+            if row["result"]=="hidden-not-reached":
+                print("UNEXERCISED", mode, row["page"], row.get("href"), row.get("reason"))
+        for row in rows:
             if row["result"] in ("activation-failed","source-error","fragment-review"):
                 print("REVIEW",mode,row["page"],row.get("href"),row["result"],row.get("error",row.get("observed","")))
-            if row["result"] in ("activation-failed","source-error"):
+            if row["result"] in ("activation-failed","source-error","fragment-review"):
                 failed=True
     return failed
 
