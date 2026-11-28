@@ -54,8 +54,8 @@ def run(engine, name, touch, base, full, shard=0, shards=1):
                     page.evaluate("limit=NOTES.length;render()")
                 # The actual link is activated by touch/mouse; no JS opens the modal.
                 card = page.locator('[data-id="'+ident+'"]')
-                expected_href = "#note-"+ident if touch else page.evaluate("id=>noteHref(NOTES.find(n=>String(n.id)===id))", ident)
-                assert card.get_attribute("href") == expected_href, "Archive card native destination does not match input mode"
+                expected_href = page.evaluate("id=>noteHref(NOTES.find(n=>String(n.id)===id))", ident)
+                assert card.get_attribute("href") == expected_href, "Archive card must retain its canonical full-page destination"
                 activate(card, touch)
                 page.locator("#dialog[open]").wait_for(timeout=10000)
                 page.wait_for_function("id=>location.hash==='#note-'+id", arg=ident, timeout=10000)
@@ -156,6 +156,24 @@ def run(engine, name, touch, base, full, shard=0, shards=1):
             tested.append("standard modal related link")
         except Exception as err:
             failures.append(f"related link: {err}")
+        # A browser that rejects History API writes must not redirect a modal
+        # to a full page. Exercise actual activation with only the quota fault
+        # simulated; normal all-card runs above still use native browser APIs.
+        try:
+            page.goto(base + "/notes/", wait_until="domcontentloaded")
+            page.wait_for_function("document.documentElement.dataset.notesReady==='true'")
+            page.evaluate("""() => {
+                history.replaceState = () => { throw new DOMException('History write quota', 'SecurityError') };
+            }""")
+            ident = page.evaluate("String(NOTES[0].id)")
+            activate(page.locator('[data-id="'+ident+'"]'), touch)
+            page.wait_for_function("id=>document.getElementById('dialog')?.open && location.hash==='#note-'+id", arg=ident)
+            activate(page.locator("#close"), touch)
+            page.wait_for_function("!document.getElementById('dialog')?.open && !location.hash.startsWith('#note-')")
+            assert page.url.split("#", 1)[0] == base + "/notes/"
+            tested.append("modal open/close with History API quota fault")
+        except Exception as err:
+            failures.append(f"history quota fallback: {err}")
     finally:
         context.close()
         browser.close()
