@@ -6,6 +6,8 @@ import json
 import re
 import shutil
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 from markdown_it import MarkdownIt
 from related_notes import related_notes
 
@@ -357,6 +359,46 @@ def related_markup(ident: str, relations: dict[str, list[str]], by_id: dict[str,
         links.append('<li><a href="' + html.escape(href, quote=True) + '">' + html.escape(title) + '</a></li>')
     return '<aside class="related-thinking" aria-label="Related thinking"><h2>Related thinking</h2><ul>' + "".join(links) + '</ul></aside>'
 
+class CustomLinkTargets(HTMLParser):
+    """Preserve authored markup; adjust only navigational anchor start tags."""
+    def __init__(self, source: str):
+        super().__init__(convert_charrefs=False)
+        self.source = source
+        self.offsets = [0]
+        self.offsets.extend(m.end() for m in re.finditer(r"\n", source))
+        self.edits = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        a = dict(attrs)
+        href = (a.get("href") or "").strip()
+        target = (a.get("target") or "").lower()
+        if not href or href.startswith("#") or "download" in a or target not in ("", "_self"):
+            return
+        if urlsplit(href).scheme.lower() not in ("", "http", "https"):
+            return
+        raw = self.get_starttag_text()
+        if "target" in a:
+            revised = re.sub(r"""\s+target\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)""", ' target="_top"', raw, count=1, flags=re.I)
+        else:
+            revised = raw[:2] + ' target="_top"' + raw[2:]
+        line, column = self.getpos()
+        start = self.offsets[line - 1] + column
+        self.edits.append((start, start + len(raw), revised))
+
+    def result(self):
+        self.feed(self.source)
+        result = self.source
+        for start, end, value in reversed(self.edits):
+            result = result[:start] + value + result[end:]
+        return result
+
+
+def normalize_custom_links(source: str) -> str:
+    return CustomLinkTargets(source).result()
+
+
 def augment_custom_note(source: str, related: str) -> str:
     # Custom pages may be preserved from the previous generated output.
     # Remove only our marked generated pieces before applying new links.
@@ -459,7 +501,7 @@ def main() -> None:
         # Copy it after rebuilding the Notes tree so future publications preserve it.
         if ident == "192543364":
             template = ROOT / "notes" / "custom" / "192543364.html"
-            (folder / "index.html").write_text(augment_custom_note(template.read_text(encoding="utf-8"), related_html), encoding="utf-8")
+            (folder / "index.html").write_text(normalize_custom_links(augment_custom_note(template.read_text(encoding="utf-8"), related_html)), encoding="utf-8")
             note_urls.append((url, "2026-10-22"))
             continue
         title = strip_substack_urls(str(n.get("title") or "")).strip() or "Untitled note"
@@ -537,7 +579,7 @@ h1{{font-size:clamp(42px,7vw,78px);line-height:.96;letter-spacing:-.055em;margin
         if re.search(r'https?://[^"\'<>\s]*substack', page, flags=re.I):
             raise RuntimeError(f"Substack URL leaked into generated page: {slug}")
         if slug in custom_pages:
-            page = augment_custom_note(custom_pages[slug], related_html)
+            page = normalize_custom_links(augment_custom_note(custom_pages[slug], related_html))
         (folder / "index.html").write_text(page, encoding="utf-8")
         note_urls.append((url, str(n.get("date") or "")))
 
