@@ -175,6 +175,39 @@ CATS.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c=
   if(!note)return; // Native canonical href remains the fallback.
   openFromLink(e,note,card.href);
 },true);
+// WebKit touch activation can still follow an anchor's native navigation after
+// a cancelled synthetic click. Handle a stationary single-finger tap at the
+// preceding cancellable touchend, without interfering with scrolling, pinch
+// zoom, long-press link menus, or keyboard/mouse activation.
+let cardTouch=null;
+grid.addEventListener("touchstart",event=>{
+  cardTouch=null;
+  if(event.touches.length!==1||typeof dlg.showModal!=="function")return;
+  const card=linkInEvent(event,"a.note[data-id]");
+  if(!card)return;
+  const t=event.changedTouches[0];
+  cardTouch={card,id:t.identifier,x:t.clientX,y:t.clientY,at:performance.now()};
+},{capture:true,passive:true});
+grid.addEventListener("touchmove",event=>{
+  if(!cardTouch)return;
+  const t=Array.from(event.touches).find(t=>t.identifier===cardTouch.id);
+  if(event.touches.length!==1||!t||Math.hypot(t.clientX-cardTouch.x,t.clientY-cardTouch.y)>10)cardTouch=null;
+},{capture:true,passive:true});
+grid.addEventListener("touchcancel",()=>{cardTouch=null},{capture:true,passive:true});
+grid.addEventListener("contextmenu",()=>{cardTouch=null},true);
+grid.addEventListener("touchend",event=>{
+  const start=cardTouch;
+  cardTouch=null;
+  if(!start||event.touches.length||!event.cancelable||event.defaultPrevented||
+      event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||
+      performance.now()-start.at>500)return;
+  const t=Array.from(event.changedTouches).find(t=>t.identifier===start.id);
+  if(!t||Math.hypot(t.clientX-start.x,t.clientY-start.y)>10||
+      linkInEvent(event,"a.note[data-id]")!==start.card)return;
+  const note=NOTES.find(n=>String(n.id)===start.card.dataset.id);
+  if(!note)return;
+  openFromLink(event,note,start.card.href);
+},{capture:true,passive:false});
 const dlg=document.getElementById("dialog");
 function linkInEvent(event,selector){
   // Use the activation path rather than assuming a touch target is an Element.
