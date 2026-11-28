@@ -1582,7 +1582,7 @@
   });
   document.addEventListener("click", function (event) {
     var link = event.target.closest("a[href^='#'],button[data-go]");
-    if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
     var id = link.dataset.go || link.getAttribute("href").slice(1);
     if (indexForId(id) < 0) return;
     event.preventDefault();
