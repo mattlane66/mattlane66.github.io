@@ -157,15 +157,20 @@ def run(engine, name, touch, base, full, shard=0, shards=1):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--all-cards", action="store_true")
+    p.add_argument("--live", action="store_true", help="Exercise deployed first-party pages, with external navigation probes intercepted")
     p.add_argument("--output", default="note-link-browser-audit.json")
     p.add_argument("--webkit", action="store_true")
     p.add_argument("--engine", choices=("chromium","webkit"))
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
     args = p.parse_args()
-    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{server.server_port}"
+    server = None
+    if args.live:
+        base = "https://mattlane66.github.io"
+    else:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{server.server_port}"
     results = []
     try:
         with sync_playwright() as pw:
@@ -176,7 +181,8 @@ def main():
             if args.engine=="webkit" or (args.engine is None and args.webkit):
                 results.append(run(pw.webkit, "WebKit touch", True, base, args.all_cards, args.shard, args.shards))
     finally:
-        server.shutdown()
+        if server:
+            server.shutdown()
         Path(args.output).write_text(json.dumps(results, indent=2), encoding="utf-8")
     for result in results:
         print(result["browser"], result["cards_tested"], "cards;", len(result["link_activations"]), "link activations")
