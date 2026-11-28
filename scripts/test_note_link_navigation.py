@@ -54,6 +54,8 @@ def run(engine, name, touch, base, full, shard=0, shards=1):
                     page.evaluate("limit=NOTES.length;render()")
                 # The actual link is activated by touch/mouse; no JS opens the modal.
                 card = page.locator('[data-id="'+ident+'"]')
+                expected_href = "#note-"+ident if touch else page.evaluate("id=>noteHref(NOTES.find(n=>String(n.id)===id))", ident)
+                assert card.get_attribute("href") == expected_href, "Archive card native destination does not match input mode"
                 activate(card, touch)
                 page.locator("#dialog[open]").wait_for(timeout=10000)
                 page.wait_for_function("id=>location.hash==='#note-'+id", arg=ident, timeout=10000)
