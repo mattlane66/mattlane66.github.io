@@ -59,6 +59,20 @@ def run(engine, name, touch, base, full):
                 else:
                     page.wait_for_function("document.getElementById('dbody').textContent!=='Loading note…'", timeout=10000)
                     assert not page.locator("#dbody a").filter(has_text="Open full note →").count(), "published body fell back to source"
+                # Every displayed Note must preserve a valid navigation context.
+                if page.locator("#dialog.interactive-open").count():
+                    trapped = page.frame_locator("#interactive-note-frame").locator("a[href]").evaluate_all("""els => els.filter(a => {
+                        const raw=a.getAttribute('href')||'';
+                        return raw && !raw.startsWith('#') && !a.hasAttribute('download') &&
+                            /^https?:/.test(a.href) && (!a.target||a.target==='_self');
+                    }).map(a=>a.href)""")
+                    assert not trapped, f"embedded links lack safe native targets: {trapped}"
+                else:
+                    wrong = page.locator("#dbody a[href], #dcomments a[href]").evaluate_all("""els => els.filter(a => {
+                        const href=a.getAttribute('href')||'';
+                        return href.startsWith('#') || (!/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/)/i.test(href));
+                    }).map(a=>a.href)""")
+                    assert not wrong, f"modal links not rebased: {wrong}"
                 cards += 1
             except Exception as err:
                 failures.append(f"card {ident}: {err}")

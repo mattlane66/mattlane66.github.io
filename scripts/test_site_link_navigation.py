@@ -11,7 +11,7 @@ import json
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,8 +36,7 @@ def run(engine, mode, base):
     browser = engine.launch()
     context = browser.new_context(viewport={"width": 390 if touch else 1440, "height": 844 if touch else 900},
                                   has_touch=touch, is_mobile=touch, accept_downloads=True)
-    state = {"source": "", "loading": True}
-    requests = []
+    state = {"loading": True}
     # Map first-party absolute links to the local fixture only for source loading.
     # After activation, every document request records the intended destination;
     # external pages need not be allowed to load in CI.
@@ -46,10 +45,15 @@ def run(engine, mode, base):
         if req.resource_type == "document":
             if state["loading"] and req.url.startswith(base+"/"):
                 route.continue_()
-            elif state["loading"] and not req.is_navigation_request():
+            elif state["loading"]:
                 route.abort()
+            elif req.url.startswith(base+"/notes/") or req.url.startswith(SITE+"/notes/"):
+                # The archive's hash routes require the real destination code.
+                if req.url.startswith(base+"/"):
+                    route.continue_()
+                else:
+                    route.fulfill(status=200, content_type="text/html", body="<title>Navigation probe</title>")
             else:
-                requests.append(req.url)
                 route.fulfill(status=200, content_type="text/html", headers={"X-Frame-Options": "DENY"}, body="<title>Navigation probe</title>")
         elif req.url.startswith(base+"/"):
             route.continue_()
@@ -63,9 +67,40 @@ def run(engine, mode, base):
         page.goto(url, wait_until="domcontentloaded", timeout=25000)
         page.wait_for_timeout(120)
         state["loading"] = False
-        requests.clear()
     def comparable(url):
         return url.replace(SITE+"/", base+"/", 1) if url.startswith(SITE+"/") else url
+    def reveal(locator):
+        # Native disclosure panels are part of the readable article, not hidden
+        # dead markup. Open their summaries via the same trusted activation.
+        if locator.is_visible():
+            return
+        ids = locator.evaluate("""a => {
+            const out=[];
+            for(let el=a.parentElement; el; el=el.parentElement){
+                if(el.tagName==='DETAILS'&&!el.open){
+                    out.unshift([...document.querySelectorAll('details')].indexOf(el));
+                }
+            }
+            return out;
+        }""")
+        for idx in ids:
+            summary=page.locator("details").nth(idx).locator(":scope > summary")
+            if touch:
+                summary.tap(timeout=5000)
+            else:
+                summary.click(timeout=5000)
+        if not locator.is_visible():
+            dialog_id=locator.evaluate("""a => {
+                const d=a.closest('dialog,[role=dialog]');
+                return d?.id||null;
+            }""")
+            if dialog_id:
+                button=page.locator("[aria-controls="+json.dumps(dialog_id)+"]").first
+                if button.count() and button.is_visible():
+                    if touch:
+                        button.tap(timeout=5000)
+                    else:
+                        button.click(timeout=5000)
     try:
         for path, url in sources():
             source = base+url
@@ -84,9 +119,6 @@ def run(engine, mode, base):
                 row = dict(link, page=path)
                 rows.append(row)
                 href = link["href"] or ""
-                if not link["visible"]:
-                    row["result"] = "hidden-in-initial-state"
-                    continue
                 if not href or href=="#" or urlsplit(link["resolved"]).scheme not in ("http","https"):
                     row["result"]="non-navigation"
                     continue
@@ -99,20 +131,33 @@ def run(engine, mode, base):
                     locator = page.locator("a[href]").nth(link["index"])
                     if locator.get_attribute("href") != href:
                         raise AssertionError("link inventory changed on reload")
+                    reveal(locator)
                     if not locator.is_visible():
-                        row["result"]="hidden-after-reload"
+                        row["result"]="hidden-not-reached"
                         continue
                     if touch:
                         locator.tap(timeout=5000)
                     else:
                         locator.click(timeout=5000)
-                    page.wait_for_timeout(350)
-                    observed = [*requests, *[p.url for p in context.pages if p != page], page.url]
                     expected = comparable(link["resolved"])
-                    # Same-page anchors are native fragments or site-specific JS
-                    # section routes; verify URL or flag explicit review.
+                    # Check the final browsing context, never a request from a
+                    # nested frame. A mocked destination tests navigation only.
+                    try:
+                        if link["target"]=="_blank":
+                            page.wait_for_timeout(150)
+                            popup=next((p for p in context.pages if p!=page), None)
+                            if popup:
+                                popup.wait_for_url(lambda u: comparable(u)==expected, timeout=3000)
+                        else:
+                            page.wait_for_url(lambda u: comparable(u)==expected, timeout=3000)
+                    except Exception:
+                        pass
+                    observed = [p.url for p in context.pages if p!=page] if link["target"]=="_blank" else [page.url]
                     if any(comparable(v)==expected for v in observed):
                         row["result"]="activated"
+                        # Homepage note hashes should open the actual modal.
+                        if expected.startswith(base+"/notes/") and "#note-" in expected and page.url.startswith(base+"/notes/"):
+                            page.locator("#dialog[open]").wait_for(timeout=10000)
                     elif href.startswith("#"):
                         row["result"]="fragment-review"
                     else:
