@@ -47,6 +47,11 @@ def run(engine, name, touch, base, full, shard=0, shards=1):
         page.evaluate("limit=NOTES.length;render()")
         for ident in ids:
             try:
+                # A failed navigation must not invalidate the remaining card tests.
+                if page.url.split("#", 1)[0] != base + "/notes/":
+                    page.goto(base + "/notes/", wait_until="domcontentloaded")
+                    page.wait_for_function("document.documentElement.dataset.notesReady==='true'")
+                    page.evaluate("limit=NOTES.length;render()")
                 # The actual link is activated by touch/mouse; no JS opens the modal.
                 card = page.locator('[data-id="'+ident+'"]')
                 activate(card, touch)
@@ -80,7 +85,7 @@ def run(engine, name, touch, base, full, shard=0, shards=1):
                 if cards % 25 == 0:
                     print(name, cards, "cards passed", flush=True)
             except Exception as err:
-                failures.append(f"card {ident}: {err}")
+                failures.append(f"card {ident} (URL: {page.url}): {err}")
                 print("FAIL card", name, ident, str(err)[:400], flush=True)
             finally:
                 if page.locator("#dialog[open]").count():
