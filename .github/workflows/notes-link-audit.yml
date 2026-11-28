@@ -1,4 +1,4 @@
-name: Notes link audit
+name: Sitewide link audit
 on:
   pull_request:
     branches: [main]
@@ -17,11 +17,11 @@ jobs:
       - run: python -m pip install -r scripts/requirements-notes.txt
       - run: python scripts/test_custom_note_links.py
       - run: python scripts/generate_note_pages.py
-      - run: python scripts/audit_note_links.py --external
+      - run: python scripts/audit_note_links.py --site --external
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: notes-link-destinations
+          name: sitewide-link-destinations
           path: note-link-audit.json
   tap-navigation:
     runs-on: ubuntu-latest
@@ -40,3 +40,25 @@ jobs:
         with:
           name: notes-link-tap-results
           path: note-link-browser-audit.json
+
+  page-navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements-notes.txt playwright
+      - run: python scripts/generate_note_pages.py
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python scripts/test_site_link_navigation.py --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-link-navigation-${{ matrix.browser }}
+          path: site-link-navigation.json

@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Exercise visible links across public articles, homepage, case studies and tools.
+
+Use the actual page and trusted mouse/touch activation. Intercept only destination
+documents after the click, not the source page, and record excluded hidden or
+non-navigation links separately. The HTTP audit independently checks destinations.
+"""
+import argparse
+import functools
+import json
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://mattlane66.github.io"
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+def sources():
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith(("notes/", "publication-preview/", "google")) or any(x.startswith(".") for x in Path(rel).parts):
+            continue
+        if rel == "404.html":
+            yield rel, "/404.html"
+        else:
+            yield rel, "/" + rel.removesuffix("index.html")
+
+def run(engine, mode, base):
+    touch = mode == "touch"
+    browser = engine.launch()
+    context = browser.new_context(viewport={"width": 390 if touch else 1440, "height": 844 if touch else 900},
+                                  has_touch=touch, is_mobile=touch, accept_downloads=True)
+    state = {"source": "", "loading": True}
+    requests = []
+    # Map first-party absolute links to the local fixture only for source loading.
+    # After activation, every document request records the intended destination;
+    # external pages need not be allowed to load in CI.
+    def route_handler(route):
+        req = route.request
+        if req.resource_type == "document":
+            if state["loading"] and req.url.startswith(base+"/"):
+                route.continue_()
+            elif state["loading"] and not req.is_navigation_request():
+                route.abort()
+            else:
+                requests.append(req.url)
+                route.fulfill(status=200, content_type="text/html", headers={"X-Frame-Options": "DENY"}, body="<title>Navigation probe</title>")
+        elif req.url.startswith(base+"/"):
+            route.continue_()
+        else:
+            route.abort()
+    context.route("**/*", route_handler)
+    page = context.new_page()
+    rows = []
+    def load(url):
+        state["loading"] = True
+        page.goto(url, wait_until="domcontentloaded", timeout=25000)
+        page.wait_for_timeout(120)
+        state["loading"] = False
+        requests.clear()
+    def comparable(url):
+        return url.replace(SITE+"/", base+"/", 1) if url.startswith(SITE+"/") else url
+    try:
+        for path, url in sources():
+            source = base+url
+            try:
+                load(source)
+                links = page.locator("a[href]").evaluate_all("""els => els.map((a,i)=>({
+                    index:i, href:a.getAttribute('href'), resolved:a.href, target:a.target,
+                    download:a.hasAttribute('download'), label:(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,120),
+                    visible:!!(a.offsetWidth||a.offsetHeight||a.getClientRects().length)&&
+                        getComputedStyle(a).visibility!=='hidden'&&!a.closest('[inert]')
+                }))""")
+            except Exception as exc:
+                rows.append({"page":path,"result":"source-error","error":str(exc)[:500]})
+                continue
+            for link in links:
+                row = dict(link, page=path)
+                rows.append(row)
+                href = link["href"] or ""
+                if not link["visible"]:
+                    row["result"] = "hidden-in-initial-state"
+                    continue
+                if not href or href=="#" or urlsplit(link["resolved"]).scheme not in ("http","https"):
+                    row["result"]="non-navigation"
+                    continue
+                if link["download"]:
+                    row["result"]="download-separate-review"
+                    continue
+                try:
+                    load(source)
+                    # Re-identify rather than using a stale DOM index after hydration.
+                    locator = page.locator("a[href]").nth(link["index"])
+                    if locator.get_attribute("href") != href:
+                        raise AssertionError("link inventory changed on reload")
+                    if not locator.is_visible():
+                        row["result"]="hidden-after-reload"
+                        continue
+                    if touch:
+                        locator.tap(timeout=5000)
+                    else:
+                        locator.click(timeout=5000)
+                    page.wait_for_timeout(350)
+                    observed = [*requests, *[p.url for p in context.pages if p != page], page.url]
+                    expected = comparable(link["resolved"])
+                    # Same-page anchors are native fragments or site-specific JS
+                    # section routes; verify URL or flag explicit review.
+                    if any(comparable(v)==expected for v in observed):
+                        row["result"]="activated"
+                    elif href.startswith("#"):
+                        row["result"]="fragment-review"
+                    else:
+                        row["result"]="activation-failed"
+                    row["observed"]=observed[:8]
+                except Exception as exc:
+                    row["result"]="activation-failed"
+                    row["error"]=str(exc)[:600]
+                finally:
+                    for popup in context.pages:
+                        if popup!=page:
+                            popup.close()
+                    if page.is_closed():
+                        page=context.new_page()
+            print(mode, path, len(links), "links", flush=True)
+    finally:
+        context.close()
+        browser.close()
+    return rows
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--browser", choices=("chromium","webkit"), required=True)
+    args=parser.parse_args()
+    server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    base=f"http://127.0.0.1:{server.server_port}"
+    results={}
+    try:
+        with sync_playwright() as pw:
+            engine=getattr(pw,args.browser)
+            for mode in (("desktop","touch") if args.browser=="chromium" else ("touch",)):
+                results[mode]=run(engine,mode,base)
+    finally:
+        server.shutdown()
+        Path("site-link-navigation.json").write_text(json.dumps(results,indent=2,ensure_ascii=False),encoding="utf-8")
+    from collections import Counter
+    failed=False
+    for mode, rows in results.items():
+        print(mode, dict(Counter(r["result"] for r in rows)))
+        for row in rows:
+            if row["result"] in ("activation-failed","source-error","fragment-review"):
+                print("REVIEW",mode,row["page"],row.get("href"),row["result"],row.get("error",row.get("observed","")))
+            if row["result"] in ("activation-failed","source-error"):
+                failed=True
+    return failed
+
+if __name__=="__main__":
+    raise SystemExit(main())

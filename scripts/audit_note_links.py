@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory every published Note anchor; distinguish local errors from remote uncertainty."""
+"""Inventory published site anchors; distinguish local errors from remote uncertainty."""
 import argparse
 import concurrent.futures
 import json
@@ -43,9 +43,15 @@ def remote(url):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--external", action="store_true")
+    parser.add_argument("--site", action="store_true", help="Include articles, homepage, case studies and tools")
     parser.add_argument("--output", default="note-link-audit.json")
     args = parser.parse_args()
     pages = [ROOT / "notes/index.html", *sorted((ROOT / "notes/n").glob("*/index.html"))]
+    if args.site:
+        pages = sorted(p for p in ROOT.rglob("*.html") if not
+                       any(part.startswith(".") for part in p.relative_to(ROOT).parts)
+                       and not p.relative_to(ROOT).as_posix().startswith(("notes/custom/", "publication-preview/"))
+                       and not (p.parent == ROOT and p.name.startswith("google")))
     parsed = {p: Links(p) for p in pages}
     links, errors, remote_refs, fragment_checks = [], [], defaultdict(list), []
     for path, doc in parsed.items():
@@ -94,16 +100,16 @@ def main():
                 external[url] = dict(result, sources=remote_refs[url])
     else:
         external = {u: {"result": "not-checked", "sources": v} for u, v in remote_refs.items()}
-    report = {"note_pages": len(pages)-1, "anchor_occurrences": len(links), "local_counts": dict(Counter(x["result"] for x in links)),
+    report = {"pages_audited": len(pages), "note_pages": sum(p.relative_to(ROOT).as_posix().startswith("notes/n/") for p in pages), "article_pages": sum(p.relative_to(ROOT).as_posix().startswith("articles/") for p in pages), "anchor_occurrences": len(links), "local_counts": dict(Counter(x["result"] for x in links)),
               "external_counts": dict(Counter(x["result"] for x in external.values())), "local_errors": errors,
               "fragments_requiring_runtime_review": fragment_checks, "external": external, "links": links}
     Path(args.output).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({k: report[k] for k in ("note_pages", "anchor_occurrences", "local_counts", "external_counts")}, indent=2))
+    print(json.dumps({k: report[k] for k in ("pages_audited", "note_pages", "article_pages", "anchor_occurrences", "local_counts", "external_counts")}, indent=2))
     for row in errors:
         print("MISSING LOCAL", row["page"], row["href"])
     for url, result in external.items():
         if result["result"] != "reachable":
-            print(result["result"].upper(), result.get("status", ""), url)
+            print(result["result"].upper(), result.get("status", ""), url, "FROM", ", ".join(sorted({s["page"] for s in result["sources"]})))
     print("Fragments requiring runtime review:", len(fragment_checks))
     for row in fragment_checks:
         print("FRAGMENT REVIEW", row["page"], row["href"])

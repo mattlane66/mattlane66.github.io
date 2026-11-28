@@ -693,7 +693,7 @@ body.hero-method-modal-open{overflow:hidden}
 
   nav.addEventListener('click',function(event){
     const link=event.target.closest('a[href^="#"]');
-    if(!link||!nav.contains(link))return;
+    if(!link||!nav.contains(link)||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
     const hash=link.getAttribute('href');
     if(!hash||targetTop(hash)===null)return;
     event.preventDefault();
