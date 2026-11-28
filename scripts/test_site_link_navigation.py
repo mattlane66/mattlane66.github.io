@@ -209,7 +209,8 @@ def run(engine, mode, base):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--browser", choices=("chromium","webkit"), required=True)
+    parser.add_argument("--browser", choices=("chromium","webkit","firefox"), required=True)
+    parser.add_argument("--mode", choices=("desktop","touch"))
     args=parser.parse_args()
     server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -218,7 +219,10 @@ def main():
     try:
         with sync_playwright() as pw:
             engine=getattr(pw,args.browser)
-            for mode in (("desktop","touch") if args.browser=="chromium" else ("touch",)):
+            modes = (args.mode,) if args.mode else (("desktop",) if args.browser=="firefox" else ("desktop","touch"))
+            if args.browser=="firefox" and "touch" in modes:
+                parser.error("Use desktop mode for Firefox; Playwright does not support Firefox mobile emulation.")
+            for mode in modes:
                 results[mode]=run(engine,mode,base)
     finally:
         server.shutdown()

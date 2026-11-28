@@ -160,7 +160,8 @@ def main():
     p.add_argument("--live", action="store_true", help="Exercise deployed first-party pages, with external navigation probes intercepted")
     p.add_argument("--output", default="note-link-browser-audit.json")
     p.add_argument("--webkit", action="store_true")
-    p.add_argument("--engine", choices=("chromium","webkit"))
+    p.add_argument("--firefox", action="store_true")
+    p.add_argument("--engine", choices=("chromium","webkit","firefox"))
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
     args = p.parse_args()
@@ -179,7 +180,11 @@ def main():
                     results.append(run(pw.chromium, "Chromium desktop", False, base, False))
                 results.append(run(pw.chromium, "Chromium touch", True, base, args.all_cards, args.shard, args.shards))
             if args.engine=="webkit" or (args.engine is None and args.webkit):
+                if args.shard==0:
+                    results.append(run(pw.webkit, "WebKit desktop", False, base, False))
                 results.append(run(pw.webkit, "WebKit touch", True, base, args.all_cards, args.shard, args.shards))
+            if args.engine=="firefox" or (args.engine is None and args.firefox):
+                results.append(run(pw.firefox, "Firefox desktop", False, base, args.all_cards, args.shard, args.shards))
     finally:
         if server:
             server.shutdown()
