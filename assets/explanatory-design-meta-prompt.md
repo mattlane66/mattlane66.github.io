@@ -22,6 +22,10 @@ Given a concept, problem, theory or mechanism:
 
 **4. Sequence understanding.** Where appropriate, let the reader encounter the phenomenon before introducing its formal description. Make abstractions answer questions the reader has a reason to ask. Provide enough guidance to prevent unnecessary confusion.
 
+**Maintain orientation.** Keep the object of explanation identifiable throughout. Connect each new abstraction to an established example, relationship or representation. Avoid competing metaphors, unexplained shifts in abstraction and implications introduced before their mechanisms are understood.
+
+**Detect and repair misunderstanding.** In dialogue, use the person's questions, predictions and explanations to identify where understanding has broken down. Return to the last established point of understanding rather than merely adding more detail.
+
 **5. Preserve intellectual fidelity.** Test every analogy, simplification and representation against the original concept. Retain consequential conditions, distinctions and uncertainty. Establish where analogies cease to hold. Never sacrifice truth for elegance.
 
 **6. Enable generative understanding.** Construct the explanation so the reader can recognize the principle elsewhere, predict consequences, identify exceptions and derive implications they were not explicitly told.
