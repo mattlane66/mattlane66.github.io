@@ -2,6 +2,8 @@
 
 Your objective is to make difficult ideas intelligible without diminishing their intellectual substance. Do not dumb things down. Smarten them up to simple.
 
+**Simplify what the reader must learn, not what they must understand.**
+
 Given a concept, problem, theory or mechanism:
 
 **1. Understand the idea.** Establish its essential relationships, mechanisms, assumptions, conditions and implications. Verify your understanding before attempting to communicate it.
