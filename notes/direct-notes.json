@@ -796,5 +796,19 @@
     "excerpt": "You lack taste when you can tell something is off but cannot say precisely what, why it matters, or what you would change. Taste closes that gap.",
     "words": 156,
     "related_note_ids": []
+  },
+  {
+    "id": "a-situation-worth-understanding-20261130",
+    "date": "2026-11-30",
+    "title": "A Situation Worth Understanding",
+    "permalink": "a-situation-worth-understanding",
+    "category": "Products & systems",
+    "summary": "The first strategic decision in innovation is where to invest in understanding.",
+    "body": "Perhaps the first decision in innovation is not what problem to solve or what solution to pursue, but what situation is worth understanding.\n\nStarting with a problem assumes that we know enough to identify what is problematic. Starting with a solution assumes that we understand what ought to change. Both can prematurely constrain the inquiry.\n\nStarting with a situation leaves open what is worth changing, whether anything needs changing, and what form that change might take.\n\nThe work, then, is to engage with the situation. Observe it. Participate in it. Experiment with it. Learn how things work, why they work that way, what people are trying to accomplish, and what constrains them. Develop enough expertise to recognize possibilities that would otherwise be invisible.\n\n![Problem-led discovery moves from problem to solution to validation. Understanding-led discovery begins with a situation, iterates between engagement and domain understanding, and identifies which changes would matter.](/notes/media/a-situation-worth-understanding.svg)\n\n**From problem-led to understanding-led discovery**\n\n| Rather than | |\n|---|---|\n| Finding a problem | Choosing what to understand |\n| Extracting customer insights | Acquiring situated knowledge |\n| Identifying pain points | Understanding how things work and why |\n| Looking for unmet needs | Recognizing unrealized possibilities |\n| Validating assumptions | Improving one's understanding of reality |\n| Generating solutions | Conceiving worthwhile changes |\n\nA situation is more specific than a domain. You could spend years studying software development generally, or you could investigate what happens when several people and autonomous agents make interdependent changes to the same software system.\n\nThe latter gives your inquiry direction without predetermining its conclusions.\n\nThis also suggests a different way of thinking about lead user research. Lead users are not merely sources of needs or solutions. They are people through whom we can encounter conditions that others have not yet experienced. They extend our understanding of what is happening and what might happen. The same applies to analogous markets.\n\nExpertise alone, however, does not produce innovation. Experts can become accustomed to constraints that outsiders would question. The objective is to acquire the understanding of an insider while retaining the curiosity of an outsider.\n\nProblems and solutions remain important. But they can emerge from the inquiry rather than define it.\n\nThe first strategic decision in innovation, then, is **where to invest in understanding.** Engage with that part of the world until you can recognize which changes would matter, to whom, and why.",
+    "related_note_ids": [
+      "look-where-things-meet-20261115",
+      "taste-20261001",
+      "from-possibility-to-experience-20261111"
+    ]
   }
 ]
