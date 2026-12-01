@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-labelledby="title desc">
+<title id="title">Two starting points for discovery</title><desc id="desc">Problem-led discovery moves from problem to solution to validation. Understanding-led discovery iterates between engagement and understanding before recognizing changes that matter.</desc>
+<rect width="400" height="420" rx="8" fill="#faf6ed"/>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#615c52" stroke-width="1"/></marker></defs>
+<g font-family="system-ui, sans-serif" fill="#302d28" font-size="13">
+<text x="20" y="24" font-size="11" letter-spacing="1.1" font-weight="600">PROBLEM-LED DISCOVERY</text>
+<g stroke="#b3aa99" fill="none"><rect x="20" y="37" width="100" height="36" rx="4"/><rect x="150" y="37" width="100" height="36" rx="4"/><rect x="280" y="37" width="100" height="36" rx="4"/></g>
+<g text-anchor="middle"><text x="70" y="60">Problem</text><text x="200" y="60">Solution</text><text x="330" y="60">Validation</text></g>
+<g stroke="#615c52" fill="none" marker-end="url(#arrow)"><path d="M125 55 H145"/><path d="M255 55 H275"/></g>
+<path d="M20 93 H380" stroke="#d3cbbb"/>
+<text x="20" y="116" font-size="11" letter-spacing="1.1" font-weight="600">UNDERSTANDING-LED DISCOVERY</text>
+<g stroke="#b3aa99" fill="none"><rect x="64" y="130" width="272" height="36" rx="4"/><rect x="64" y="185" width="272" height="85" rx="4"/><rect x="64" y="292" width="272" height="36" rx="4"/></g>
+<g text-anchor="middle"><text x="200" y="152">Choose a situation worth understanding</text><text x="200" y="204" font-weight="600">Engage with the situation</text><text x="200" y="314">Develop domain understanding</text></g>
+<g fill="#eae4d7"><rect x="76" y="214" width="120" height="22" rx="3"/><rect x="204" y="214" width="120" height="22" rx="3"/><rect x="76" y="241" width="120" height="22" rx="3"/><rect x="204" y="241" width="120" height="22" rx="3"/></g>
+<g text-anchor="middle" font-size="12"><text x="136" y="229">Observe</text><text x="264" y="229">Participate</text><text x="136" y="256">Investigate</text><text x="264" y="256">Experiment</text></g>
+<g stroke="#615c52" fill="none" marker-end="url(#arrow)"><path d="M200 168 V182"/><path d="M200 272 V289"/><path d="M200 330 V350"/><path d="M338 310 H351 Q359 310 359 302 V235 Q359 227 351 227 H339" stroke-dasharray="4 3"/></g>
+<rect x="42" y="354" width="316" height="44" rx="4" fill="#e6e5d7" stroke="#85866f"/><text x="200" y="381" text-anchor="middle" font-weight="600">Recognize which changes would matter</text>
+</g></svg>

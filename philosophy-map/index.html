@@ -38,7 +38,7 @@ const H=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const byId=id=>document.getElementById(id);
 const chip=(n,txt)=>`<a class="chip" href="#q-${n}" data-jump="${n}">${H(txt||'Question '+String(n).padStart(2,'0'))} ↗</a>`;
-function bindJumps(where=document){where.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jumpQ(Number(a.dataset.jump));}));}
+function bindJumps(where=document){where.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;e.preventDefault();jumpQ(Number(a.dataset.jump));}));}
 function jumpQ(n){byId('qsearch').value='';activeCat='All';renderFilters();renderQuestions();const el=byId('q-'+n);if(!el)return;el.scrollIntoView({block:'center',behavior:'auto'});history.replaceState(null,'','#q-'+n);el.style.borderColor='#a64b31';setTimeout(()=>{el.style.borderColor='';},1200);}
 function jumpProfile(name){byId('psearch').value='';renderProfiles();const el=byId('p-'+slug(name));if(!el)return;el.open=true;el.scrollIntoView({block:'center',behavior:'auto'});history.replaceState(null,'','#p-'+slug(name));}
 function refs(keys){return [...new Set(keys)].filter(k=>S[k]).map(k=>`<a class="reference-link" target="_blank" rel="noopener noreferrer" href="${H(S[k].url)}">${H(S[k].title)} ↗</a>`).join('');}

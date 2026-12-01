@@ -1,0 +1,123 @@
+name: Sitewide link audit
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: sitewide-link-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  destinations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements-notes.txt
+      - run: python scripts/test_publication_scope.py
+      - run: python scripts/test_custom_note_links.py
+      - run: python scripts/generate_note_pages.py
+      - run: python scripts/audit_note_links.py --site --external
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sitewide-link-destinations
+          path: note-link-audit.json
+  tap-navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit, firefox]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements-notes.txt playwright
+      - run: python scripts/generate_note_pages.py
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python scripts/test_note_link_navigation.py --all-cards --engine ${{ matrix.browser }} --shard ${{ matrix.shard }} --shards 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notes-link-tap-results-${{ matrix.browser }}-${{ matrix.shard }}
+          path: note-link-browser-audit.json
+
+  page-navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            mode: desktop
+          - browser: chromium
+            mode: touch
+          - browser: webkit
+            mode: desktop
+          - browser: webkit
+            mode: touch
+          - browser: firefox
+            mode: desktop
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements-notes.txt playwright
+      - run: python scripts/generate_note_pages.py
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Audit affected pages, or full site when scope is uncertain
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python scripts/test_site_link_navigation.py --browser ${{ matrix.browser }} --mode ${{ matrix.mode }} --publication-base "$BASE_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-link-navigation-${{ matrix.browser }}-${{ matrix.mode }}
+          path: site-link-navigation.json
+
+  live-publication:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Wait for the deployed public files to match this revision
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: python scripts/verify_live_link_release.py --revision "${{ github.sha }}" --base "$BASE_SHA"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium webkit firefox
+      - name: Exercise public Notes with desktop and touch input
+        run: python scripts/test_note_link_navigation.py --live --webkit --firefox
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-notes-navigation
+          path: note-link-browser-audit.json

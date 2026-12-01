@@ -6,6 +6,8 @@ import json
 import re
 import shutil
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 from markdown_it import MarkdownIt
 from related_notes import related_notes
 
@@ -288,9 +290,9 @@ def patch_planning_tools() -> None:
     text = text[:style.start()] + block + text[style.start():]
     path.write_text(text, encoding="utf-8")
 
-def sync_home_note_previews(notes: list[dict]) -> None:
+def sync_home_note_previews(notes: list[dict], root: Path = ROOT) -> None:
     """Refresh only the seven homepage Note cards from the newest active Notes."""
-    path = ROOT / "index.html"
+    path = root / "index.html"
     page = path.read_text(encoding="utf-8")
     cards = []
     for i, n in enumerate(notes[:7]):
@@ -311,13 +313,13 @@ def sync_home_note_previews(notes: list[dict]) -> None:
         path.write_text(updated, encoding="utf-8")
 
 
-def sync_home_note_count(total: int) -> None:
+def sync_home_note_count(total: int, root: Path = ROOT) -> None:
     """Keep the homepage CTA in sync with the canonical active Notes collection.
 
     The number is a derived publishing artifact, not an independently edited
     marketing claim. Fail closed if the homepage markup changes unexpectedly.
     """
-    path = ROOT / "index.html"
+    path = root / "index.html"
     page = path.read_text(encoding="utf-8")
     pattern = r'(<a\b[^>]*href="\./notes/[^"]*"[^>]*>Browse all )\d+( Notes →</a>)'
     matches = list(re.finditer(pattern, page))
@@ -357,6 +359,46 @@ def related_markup(ident: str, relations: dict[str, list[str]], by_id: dict[str,
         links.append('<li><a href="' + html.escape(href, quote=True) + '">' + html.escape(title) + '</a></li>')
     return '<aside class="related-thinking" aria-label="Related thinking"><h2>Related thinking</h2><ul>' + "".join(links) + '</ul></aside>'
 
+class CustomLinkTargets(HTMLParser):
+    """Preserve authored markup; adjust only navigational anchor start tags."""
+    def __init__(self, source: str):
+        super().__init__(convert_charrefs=False)
+        self.source = source
+        self.offsets = [0]
+        self.offsets.extend(m.end() for m in re.finditer(r"\n", source))
+        self.edits = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        a = dict(attrs)
+        href = (a.get("href") or "").strip()
+        target = (a.get("target") or "").lower()
+        if not href or href.startswith("#") or "download" in a or target not in ("", "_self"):
+            return
+        if urlsplit(href).scheme.lower() not in ("", "http", "https"):
+            return
+        raw = self.get_starttag_text()
+        if "target" in a:
+            revised = re.sub(r"""\s+target\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)""", ' target="_top"', raw, count=1, flags=re.I)
+        else:
+            revised = raw[:2] + ' target="_top"' + raw[2:]
+        line, column = self.getpos()
+        start = self.offsets[line - 1] + column
+        self.edits.append((start, start + len(raw), revised))
+
+    def result(self):
+        self.feed(self.source)
+        result = self.source
+        for start, end, value in reversed(self.edits):
+            result = result[:start] + value + result[end:]
+        return result
+
+
+def normalize_custom_links(source: str) -> str:
+    return CustomLinkTargets(source).result()
+
+
 def augment_custom_note(source: str, related: str) -> str:
     # Custom pages may be preserved from the previous generated output.
     # Remove only our marked generated pieces before applying new links.
@@ -379,15 +421,16 @@ def augment_custom_note(source: str, related: str) -> str:
     )
     return source.replace("</main>", related + "</main>", 1)
 
-def main() -> None:
-    patch_planning_tools()
-    text = NOTES_HTML.read_text(encoding="utf-8")
+def sync_archive_and_home(root: Path = ROOT, direct_path: Path = DIRECT, removed_path: Path = REMOVED) -> list[dict]:
+    """Render only generator-owned archive and homepage content."""
+    archive_path = root / "notes" / "index.html"
+    text = archive_path.read_text(encoding="utf-8")
     match = re.search(r"let NOTES=(\[.*?\]);(?=\s*(?:const CATEGORY_KEYS=|const CATS=))", text, re.S)
     if not match:
         raise SystemExit("Could not locate embedded Notes archive")
     notes = json.loads(match.group(1))
 
-    direct = json.loads(DIRECT.read_text(encoding="utf-8"))
+    direct = json.loads(direct_path.read_text(encoding="utf-8"))
     if not isinstance(direct, list):
         raise SystemExit("direct-notes.json must contain a JSON list")
     # Keep the complete direct-Notes fallback available before any network request.
@@ -410,11 +453,9 @@ def main() -> None:
         ident = str(n.get("id") or f"{n['date']}-{n['title']}-{i}")
         ident = re.sub(r"[^a-z0-9_-]+", "-", ident.lower()).strip("-") or f"direct-{i}"
         by_id[ident] = {**n, "id": ident}
-    removed_ids = {str(x) for x in json.loads(REMOVED.read_text(encoding="utf-8"))}
+    removed_ids = {str(x) for x in json.loads(removed_path.read_text(encoding="utf-8"))}
     by_id = {ident: n for ident, n in by_id.items() if ident not in removed_ids}
     notes = sorted(by_id.values(), key=lambda n: (str(n.get("date","")), str(n.get("id",""))), reverse=True)
-    relations = related_notes(notes)
-    note_by_id = {str(n['id']): n for n in notes}
     favorite_match = re.search(r"const FAVORITE_NOTE_IDS=new Set\((\[[^;]*\])\);", text)
     if not favorite_match:
         raise SystemExit("Could not locate curated Favorite Note IDs")
@@ -427,9 +468,17 @@ def main() -> None:
         raise SystemExit(f"Favorite Notes missing from archive: {sorted(missing_favorites)}")
 
     text = render_static_archive(text, notes, favorite_ids)
-    NOTES_HTML.write_text(text, encoding="utf-8")
-    sync_home_note_count(len(notes))
-    sync_home_note_previews(notes)
+    archive_path.write_text(text, encoding="utf-8")
+    sync_home_note_count(len(notes), root)
+    sync_home_note_previews(notes, root)
+    return notes
+
+
+def main() -> None:
+    patch_planning_tools()
+    notes = sync_archive_and_home()
+    relations = related_notes(notes)
+    note_by_id = {str(n["id"]): n for n in notes}
 
     # Preserve authored interactive Notes while rebuilding generated pages.
     # Fail closed when a marked custom page is missing, rather than replacing
@@ -459,7 +508,7 @@ def main() -> None:
         # Copy it after rebuilding the Notes tree so future publications preserve it.
         if ident == "192543364":
             template = ROOT / "notes" / "custom" / "192543364.html"
-            (folder / "index.html").write_text(augment_custom_note(template.read_text(encoding="utf-8"), related_html), encoding="utf-8")
+            (folder / "index.html").write_text(normalize_custom_links(augment_custom_note(template.read_text(encoding="utf-8"), related_html)), encoding="utf-8")
             note_urls.append((url, "2026-10-22"))
             continue
         title = strip_substack_urls(str(n.get("title") or "")).strip() or "Untitled note"
@@ -537,7 +586,7 @@ h1{{font-size:clamp(42px,7vw,78px);line-height:.96;letter-spacing:-.055em;margin
         if re.search(r'https?://[^"\'<>\s]*substack', page, flags=re.I):
             raise RuntimeError(f"Substack URL leaked into generated page: {slug}")
         if slug in custom_pages:
-            page = augment_custom_note(custom_pages[slug], related_html)
+            page = normalize_custom_links(augment_custom_note(custom_pages[slug], related_html))
         (folder / "index.html").write_text(page, encoding="utf-8")
         note_urls.append((url, str(n.get("date") or "")))
 
