@@ -7,7 +7,7 @@ import subprocess
 import unittest
 
 from generate_note_pages import sync_archive_and_home
-from publication_scope import allowed, publication_pages, shared_is_generated
+from publication_scope import allowed, publication_pages, shared_is_generated, scope_kind, archive_matrix
 
 HOME = '<div class="notes-panel"><div class="notes-actions"><a href="./notes/">Browse all 0 Notes →</a></div></div>'
 ARCHIVE = '''<span id="resultCount">0</span><section class="grid" id="grid" aria-live="polite"></section>
@@ -61,6 +61,7 @@ class ScopeTests(unittest.TestCase):
             write("notes/index.html", ARCHIVE)
             write("notes/direct-notes.json", "[]")
             write("notes/removed-note-ids.json", "[]")
+            write("sitemap.xml", "<urlset>\n</urlset>\n")
             sync_archive_and_home(root, root / "notes/direct-notes.json", root / "notes/removed-note-ids.json")
             git("add", ".")
             git("commit", "-qm", "base")
@@ -85,6 +86,54 @@ class ScopeTests(unittest.TestCase):
             git("checkout", "--", "index.html")
             self.assertEqual(publication_pages(base, root), expected)
             (root / "assets/test.md").unlink()
+            self.assertIsNone(publication_pages(base, root))
+
+
+    def test_article_scope_and_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args]).decode().strip()
+            def write(path, content):
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8")
+            git("init", "-q")
+            git("config", "user.name", "Scope regression test")
+            git("config", "user.email", "test@example.invalid")
+            panel = '<div class="articles-panel">\n'
+            card = '<a class="article-card compact" data-series="design" href="./articles/new/"><span>Date</span><strong>Title</strong><p>Text</p><em>Read the full article →</em></a>\n'
+            home = "<main>" + panel + "\n</div></div><script>same()</script></main>"
+            write("index.html", home)
+            write("sitemap.xml", "<urlset>\n</urlset>\n")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            article = "articles/new/index.html"
+            write(article, "<h1>New article</h1>")
+            write("index.html", home.replace(panel, panel + card))
+            sitemap = "<urlset>\n  <url><loc>https://mattlane66.github.io/articles/new/</loc></url>\n</urlset>\n"
+            write("sitemap.xml", sitemap)
+            git("add", ".")
+            git("commit", "-qm", "article")
+            expected = ["index.html", article]
+            self.assertEqual(publication_pages(base, root), expected)
+            self.assertEqual(scope_kind(expected), "article")
+            self.assertEqual(len(archive_matrix("full")["include"]), 12)
+            self.assertEqual(len(archive_matrix("note")["include"]), 3)
+            write("index.html", home.replace(panel, panel + card.replace("<p>Text", "<p onclick='evil()'>Text")))
+            self.assertIsNone(publication_pages(base, root))
+            git("checkout", "--", "index.html")
+            write("index.html", home.replace(panel, panel + card).replace("same()", "changed()"))
+            self.assertIsNone(publication_pages(base, root))
+            git("checkout", "--", "index.html")
+            write("sitemap.xml", sitemap.replace("</urlset>", "  <url><loc>https://mattlane66.github.io/unrelated/</loc></url>\n</urlset>"))
+            self.assertIsNone(publication_pages(base, root))
+            git("checkout", "--", "sitemap.xml")
+            write("assets/site-theme.css", "body{}")
+            self.assertIsNone(publication_pages(base, root))
+            (root / "assets/site-theme.css").unlink()
+            (root / article).unlink()
             self.assertIsNone(publication_pages(base, root))
 
 

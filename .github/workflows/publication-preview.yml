@@ -50,7 +50,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           python scripts/preview_content.py --base "$BASE_SHA"
-          python scripts/browser_smoke.py
+          python scripts/browser_smoke.py --publication-base "$BASE_SHA"
       - name: Commit generated static pages to the review branch
         if: github.event_name == 'pull_request'
         env:

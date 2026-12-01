@@ -53,6 +53,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -72,9 +73,17 @@ jobs:
           # Ubuntu GitHub-hosted runners already include Chromium runtime libraries.
           # Avoid apt downloads, which can stall and time out the browser check.
           python -m playwright install chromium
+      - id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python scripts/publication_scope.py --base "$BASE_SHA" --github-output "$GITHUB_OUTPUT"
       - name: Test desktop and phone rendering in Chromium
-        run: python scripts/browser_smoke.py
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python scripts/browser_smoke.py --publication-base "$BASE_SHA"
       - name: Check representative Notes click and touch navigation
+        if: steps.scope.outputs.kind != 'article'
         run: python scripts/test_note_link_navigation.py --engine chromium
       - name: Test spatial audio playback and seeking in Chromium
+        if: steps.scope.outputs.kind == 'full'
         run: python scripts/test_spatial_audio_player.py
