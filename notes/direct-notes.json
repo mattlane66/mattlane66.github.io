@@ -810,5 +810,20 @@
       "taste-20261001",
       "from-possibility-to-experience-20261111"
     ]
+  },
+  {
+    "id": "make-verification-part-of-the-work-20261201",
+    "date": "2026-12-01",
+    "title": "Acceptance-gated Meta Prompt",
+    "permalink": "make-verification-part-of-the-work",
+    "category": "AI & future work",
+    "summary": "Understand the objective, choose an approach, and establish whether the work achieves it.",
+    "body": "Ask an AI to carry out a method. It might execute every step correctly without establishing whether the method was appropriate in the first place.\n\nAsk it to fix a broken link. It might change the code, commit the change and tell you the work is done. None of those things establishes that the link works.\n\nThese are two different failures: poor judgment and unverified execution.\n\nWe want an AI to understand what we're trying to accomplish, draw upon relevant knowledge, examine our assumptions and consider how best to achieve the intended outcome.\n\nOnce it has chosen an approach, we want to establish what would constitute success, how to check for it and what to do when a check fails.\n\nNot everything worth doing can be measured. Where success requires judgment, establish what must be judged and on what evidence. The effort spent investigating, planning and checking should reflect the difficulty, uncertainty and consequences of the work.\n\nI've combined these principles into a reusable meta-prompt. It cannot guarantee good judgment or correct execution, but it asks the AI to exercise both and makes the evidence of its work inspectable.\n\nThe objective is not procedural compliance. It is to achieve the best outcome the available knowledge, evidence and resources permit.\n\n[Download the meta-prompt (.md)](/assets/checked-plan-meta-prompt.md)",
+    "custom_html": true,
+    "related_note_ids": [
+      "four-technical-skills-worth-retaining-20261125",
+      "from-procedure-design-to-knowledge-use-20261121",
+      "designing-for-understanding-20261128"
+    ]
   }
 ]
