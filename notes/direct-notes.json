@@ -810,5 +810,20 @@
       "taste-20261001",
       "from-possibility-to-experience-20261111"
     ]
+  },
+  {
+    "id": "make-verification-part-of-the-work-20261201",
+    "date": "2026-12-01",
+    "title": "Make Verification Part of the Work",
+    "permalink": "make-verification-part-of-the-work",
+    "category": "AI & future work",
+    "summary": "Turn instructions for doing work into conditions for accepting work.",
+    "body": "Most prompts tell an AI what to do. Few establish how to determine whether it has actually done it.\n\nInstructions for doing work and conditions for accepting work are different things.\n\nChecking that a file exists is not the same as checking that it works. And checking that each part works independently is not the same as checking that they work together.\n\nBefore starting a piece of work, establish:\n\n- What must be done.\n- What would constitute evidence of success.\n- Who or what will check it.\n- What happens if the check fails.\n\nThis makes it possible to catch mistakes before they propagate, revisit earlier decisions when new evidence emerges, and distinguish actual progress from reported progress.\n\nNot everything worth doing can be measured. Where success requires judgment, establish what must be judged and on what evidence. The rigor of the checks should be proportionate to the difficulty, uncertainty and consequences of the work.\n\nI've turned this into a reusable meta-prompt. Give it to an AI alongside any substantive task, goal or method. It turns the instructions into a checked plan.\n\nIt does not guarantee that an AI will do the work correctly. It makes the conditions for accepting the work explicit and the evidence of completion inspectable.\n\n**Make verification part of doing the work, rather than something that happens afterward.**\n\n[Download the meta-prompt (.md)](/assets/checked-plan-meta-prompt.md)",
+    "custom_html": true,
+    "related_note_ids": [
+      "four-technical-skills-worth-retaining-20261125",
+      "from-procedure-design-to-knowledge-use-20261121",
+      "designing-for-understanding-20261128"
+    ]
   }
 ]
