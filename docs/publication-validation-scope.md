@@ -12,6 +12,6 @@ The article proof requires an ancestor base, only changed article HTML plus opti
 
 The full regression runs on infrastructure changes, weekly and on manual dispatch. The live-publication job verifies exact changed article/Note/Markdown bytes and the homepage/sitemap. Public Notes browser tests remain for Note and full releases. An article-local release does not retest unrelated live Notes.
 
-Required checks keep their names and protections. Do not equate deliberately inapplicable tests with successful execution. Review logs and preview interactions for the changed content; arbitrary article-specific controls require dedicated behavioral tests where warranted. Retry cancelled infrastructure jobs individually rather than repeating successful work. Do not bypass failed checks.
+Required checks keep their names and protections. Do not equate deliberately inapplicable tests with successful execution. Review logs and preview interactions for the changed content; arbitrary article-specific controls require dedicated behavioral tests where warranted. The separate recovery workflow retries at most once for a current same-repository PR after a partial cancellation or a clearly identified runner/browser-installation failure. It never executes candidate code, retries genuine test failures, or bypasses required checks. Uncertain failures require inspection.
 
 Rollout: this infrastructure PR runs full regression; verify representative article, Note and fallback scope receipts with real browser jobs before declaring the optimized pipeline proven. 
