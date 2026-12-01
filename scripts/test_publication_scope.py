@@ -3,10 +3,11 @@
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 
 from generate_note_pages import sync_archive_and_home
-from publication_scope import allowed, shared_is_generated
+from publication_scope import allowed, publication_pages, shared_is_generated
 
 HOME = '<div class="notes-panel"><div class="notes-actions"><a href="./notes/">Browse all 0 Notes →</a></div></div>'
 ARCHIVE = '''<span id="resultCount">0</span><section class="grid" id="grid" aria-live="polite"></section>
@@ -42,6 +43,49 @@ class ScopeTests(unittest.TestCase):
             self.assertFalse(shared_is_generated(root, base, modified))
             (root / "index.html").write_bytes(generated["index.html"] + b"<script>changedNavigation()</script>")
             self.assertFalse(shared_is_generated(root, base, generated))
+
+
+    def test_real_diff_scope_and_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args]).decode().strip()
+            def write(path, content):
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8")
+            git("init", "-q")
+            git("config", "user.name", "Scope regression test")
+            git("config", "user.email", "test@example.invalid")
+            write("index.html", HOME)
+            write("notes/index.html", ARCHIVE)
+            write("notes/direct-notes.json", "[]")
+            write("notes/removed-note-ids.json", "[]")
+            sync_archive_and_home(root, root / "notes/direct-notes.json", root / "notes/removed-note-ids.json")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            self.assertIsNone(publication_pages(base, root))
+            write("notes/direct-notes.json", json.dumps([{"id":"test-note","title":"Test","date":"2026-12-01","body":"A test note.","permalink":"test-note"}]))
+            write("notes/n/test-note/index.html", '<a href="/assets/test.md" download>Download</a>')
+            write("assets/test.md", "# Test")
+            sync_archive_and_home(root, root / "notes/direct-notes.json", root / "notes/removed-note-ids.json")
+            expected = ["index.html", "notes/n/test-note/index.html"]
+            self.assertEqual(publication_pages(base, root), expected)
+            git("add", ".")
+            git("commit", "-qm", "note release")
+            self.assertEqual(publication_pages(base, root), expected)
+            self.assertIsNone(publication_pages("", root))
+            self.assertIsNone(publication_pages("0" * 40, root))
+            write("assets/site-theme.css", "body{}")
+            self.assertIsNone(publication_pages(base, root))
+            (root / "assets/site-theme.css").unlink()
+            write("index.html", (root / "index.html").read_text(encoding="utf-8") + "<script>changed()</script>")
+            self.assertIsNone(publication_pages(base, root))
+            git("checkout", "--", "index.html")
+            self.assertEqual(publication_pages(base, root), expected)
+            (root / "assets/test.md").unlink()
+            self.assertIsNone(publication_pages(base, root))
 
 
 if __name__ == "__main__":
