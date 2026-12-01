@@ -15,6 +15,7 @@ import re
 import sys
 
 from generate_note_pages import ROOT, SITE, NOTE_CATEGORY_KEYS, note_slug
+from article_order import sort_full_articles
 
 HOME = ROOT / "index.html"
 ARCHIVE = ROOT / "notes" / "index.html"
@@ -141,6 +142,12 @@ def verify() -> list[str]:
             f"Full articles: {len(article_slugs)} files, {len(linked_slugs)} homepage cards; "
             f"missing {sorted(article_slugs - set(linked_slugs))}"
         )
+
+    try:
+        if sort_full_articles(home) != home:
+            errors.append("Full Articles: homepage cards must be newest first")
+    except ValueError as exc:
+        errors.append(str(exc))
 
     # The homepage is a chronological preview, not a curated or starred selection.
     preview = re.search(r'<div class="notes-panel">([\s\S]*?)<div class="notes-actions">', home)
