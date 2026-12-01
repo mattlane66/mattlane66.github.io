@@ -1,6 +1,6 @@
 # Change-scoped publication validation
 
-Branch protection remains intact. Every publication retains the required privacy, static-health and browser-smoke checks, publication preview, sitewide destination checks, and post-deployment byte verification. The browser smoke inventory includes newly added articles. The expensive browser navigation matrices scope their work only when the diff proves a content-local change.
+Branch protection remains intact. Every publication retains the required privacy, static-health and browser-smoke checks, publication preview, sitewide destination checks, and post-deployment byte verification. The required browser smoke job retains its name and tests the homepage plus affected article or Note pages on desktop and phone for proven local releases. Affected Notes also exercise the archive; unrelated spatial audio playback runs only on full regression. The no-JavaScript archive inventory invariant and all static checks remain on every release. Unknown or shared changes run the complete original browser smoke suite, including newly added articles. The expensive browser navigation matrices scope their work only when the diff proves a content-local change.
 
 | Verified change | Page link activation (five browser/device modes) | Archive card activation |
 | --- | --- | --- |
