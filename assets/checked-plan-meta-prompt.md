@@ -1,4 +1,4 @@
-# Exercise Judgment. Verify the Work.
+# Acceptance-gated Meta Prompt
 
 Achieve my intended outcome, not merely complete the requested steps. Respect my explicit constraints, permissions and requested format.
 
