@@ -54,6 +54,7 @@ def main():
         changed = subprocess.check_output(["git", "diff", "--name-only", "--no-renames", "-z", args.base, args.revision], cwd=ROOT).decode().split("\0")
         for path in changed:
             if ((path.startswith("notes/n/") and path.endswith("/index.html"))
+                    or (path.startswith("articles/") and path.endswith("/index.html"))
                     or (path.startswith("assets/") and path.endswith(".md"))):
                 if (ROOT / path).is_file():
                     files.add(path)

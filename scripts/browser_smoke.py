@@ -2,6 +2,7 @@
 """Real-browser smoke checks for the static site at desktop and phone widths."""
 from __future__ import annotations
 import contextlib
+import argparse
 import http.server
 import json
 import re
@@ -39,6 +40,8 @@ ARTICLE_SLUGS = (
     "utility-creates-value-meaning-shapes",
     "what-human-practice-is-for",
 )
+# Preserve the original fixtures and include every newly published article.
+ARTICLE_SLUGS = tuple(sorted(set(ARTICLE_SLUGS) | {p.parent.name for p in (ROOT / "articles").glob("*/index.html")}))
 PAGES.extend((f"/articles/{slug}/", f"article:{slug}") for slug in ARTICLE_SLUGS)
 VIEWPORTS = {
     "desktop": {"width": 1440, "height": 900},
@@ -55,6 +58,23 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--publication-base", default="")
+    args = parser.parse_args()
+    from publication_scope import publication_pages, scope_kind
+    selected = publication_pages(args.publication_base)
+    kind = scope_kind(selected)
+    if kind == "full":
+        pages = PAGES
+    else:
+        pages = [("/", "home")]
+        if kind == "note":
+            pages.append(("/notes/", "notes"))
+        for rel in selected:
+            if rel.startswith(("articles/", "notes/n/")):
+                prefix = "article:" if rel.startswith("articles/") else "note:"
+                pages.append(("/" + rel.removesuffix("index.html"), prefix + Path(rel).parent.name))
+    print("BROWSER SMOKE SCOPE:", kind, pages, flush=True)
     failures: list[str] = []
     warnings: list[str] = []
 
@@ -158,7 +178,7 @@ def main() -> int:
                 nojs_context.close()
 
             for viewport_name, viewport in VIEWPORTS.items():
-                for path, name in PAGES:
+                for path, name in pages:
                     page = browser.new_page(viewport=viewport)
                     page_errors: list[str] = []
                     page.on("pageerror", lambda exc, bag=page_errors: bag.append(str(exc)))
@@ -173,7 +193,7 @@ def main() -> int:
 
                         # Preserve the existing refresh-to-top contract for the original site pages.
                         # Standalone articles intentionally retain normal browser scroll restoration.
-                        if name not in ("planning-tools", "404") and not name.startswith("article:"):
+                        if name not in ("planning-tools", "404") and not name.startswith(("article:", "note:")):
                             page.evaluate("window.scrollTo(0, Math.min(700, Math.max(0, document.documentElement.scrollHeight - innerHeight)))")
                             page.wait_for_timeout(100)
                             page.reload(wait_until="domcontentloaded", timeout=60_000)
@@ -638,7 +658,7 @@ def main() -> int:
     for f in failures:
         print("ERROR:", f)
 
-    checks = len(PAGES) * len(VIEWPORTS)
+    checks = len(pages) * len(VIEWPORTS)
     if failures:
         print(f"FAILED: {len(failures)} error(s) across {checks} browser/page combinations.")
         return 1

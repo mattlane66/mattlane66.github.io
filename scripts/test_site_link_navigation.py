@@ -217,7 +217,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--browser", choices=("chromium","webkit","firefox"), required=True)
     parser.add_argument("--mode", choices=("desktop","touch"))
-    parser.add_argument("--publication-base", default="", help="Prove a note-local change; otherwise run the full site regression.")
+    parser.add_argument("--publication-base", default="", help="Prove a content-local change; otherwise run the full site regression.")
     args=parser.parse_args()
     from publication_scope import publication_pages
     selected = publication_pages(args.publication_base)
