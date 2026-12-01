@@ -20,7 +20,7 @@ def activate(locator, touch):
     else:
         locator.click(timeout=10000)
 
-def run(engine, name, touch, base, full, shard=0, shards=1):
+def run(engine, name, touch, base, full, shard=0, shards=1, selected=None):
     browser = engine.launch()
     context = browser.new_context(viewport={"width": 390 if touch else 1280, "height": 844 if touch else 900},
                                   has_touch=touch, is_mobile=touch, accept_downloads=True)
@@ -40,8 +40,18 @@ def run(engine, name, touch, base, full, shard=0, shards=1):
         page.goto(base + "/notes/", wait_until="domcontentloaded")
         page.wait_for_function("document.documentElement.dataset.notesReady==='true'")
         ids = page.evaluate("NOTES.map(n=>String(n.id))")
-        if not full:
-            ids = [ids[0], "requirements-are-design-work-20261021", "299848006", "comedy-constellation-20261022"]
+        representative = [ids[0], "requirements-are-design-work-20261021", "299848006", "comedy-constellation-20261022"]
+        if selected is not None:
+            routes = {"/" + p.removesuffix("index.html") for p in selected if p.startswith("notes/n/")}
+            inventory = page.evaluate("NOTES.map(n=>[String(n.id),new URL(noteHref(n),location.href).pathname])")
+            matched = {route for ident, route in inventory if route in routes}
+            if matched != routes:
+                print("Unresolved scoped archive routes; testing every card:", sorted(routes - matched), flush=True)
+                # Scoped jobs have one shard per browser, so fallback covers all.
+            else:
+                ids = list(dict.fromkeys(representative + [ident for ident, route in inventory if route in routes]))
+        elif not full:
+            ids = representative
         else:
             ids = ids[shard::shards]
         page.evaluate("limit=NOTES.length;render()")
@@ -189,7 +199,14 @@ def main():
     p.add_argument("--engine", choices=("chromium","webkit","firefox"))
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
+    p.add_argument("--publication-base", default="")
     args = p.parse_args()
+    selected = None
+    if args.publication_base and not args.live and args.shards == 1:
+        from publication_scope import publication_pages, scope_kind
+        candidate = publication_pages(args.publication_base)
+        if scope_kind(candidate) == "note":
+            selected = candidate
     server = None
     if args.live:
         base = "https://mattlane66.github.io"
@@ -202,14 +219,14 @@ def main():
         with sync_playwright() as pw:
             if args.engine in (None,"chromium"):
                 if args.shard==0:
-                    results.append(run(pw.chromium, "Chromium desktop", False, base, False))
-                results.append(run(pw.chromium, "Chromium touch", True, base, args.all_cards, args.shard, args.shards))
+                    results.append(run(pw.chromium, "Chromium desktop", False, base, False, selected=selected))
+                results.append(run(pw.chromium, "Chromium touch", True, base, args.all_cards, args.shard, args.shards, selected=selected))
             if args.engine=="webkit" or (args.engine is None and args.webkit):
                 if args.shard==0:
-                    results.append(run(pw.webkit, "WebKit desktop", False, base, False))
-                results.append(run(pw.webkit, "WebKit touch", True, base, args.all_cards, args.shard, args.shards))
+                    results.append(run(pw.webkit, "WebKit desktop", False, base, False, selected=selected))
+                results.append(run(pw.webkit, "WebKit touch", True, base, args.all_cards, args.shard, args.shards, selected=selected))
             if args.engine=="firefox" or (args.engine is None and args.firefox):
-                results.append(run(pw.firefox, "Firefox desktop", False, base, args.all_cards, args.shard, args.shards))
+                results.append(run(pw.firefox, "Firefox desktop", False, base, args.all_cards, args.shard, args.shards, selected=selected))
     finally:
         if server:
             server.shutdown()

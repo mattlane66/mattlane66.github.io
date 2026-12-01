@@ -13,6 +13,27 @@ concurrency:
   group: sitewide-link-audit-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      kind: ${{ steps.classify.outputs.kind }}
+      archive_matrix: ${{ steps.classify.outputs.archive_matrix }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements-notes.txt
+      - run: python scripts/test_publication_scope.py
+      - run: python scripts/generate_note_pages.py
+      - id: classify
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python scripts/publication_scope.py --base "$BASE_SHA" --github-output "$GITHUB_OUTPUT"
   destinations:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -34,16 +55,17 @@ jobs:
           name: sitewide-link-destinations
           path: note-link-audit.json
   tap-navigation:
+    needs: scope
+    if: needs.scope.outputs.kind != 'article'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix:
-        browser: [chromium, webkit, firefox]
-        shard: [0, 1, 2, 3]
+      matrix: ${{ fromJSON(needs.scope.outputs.archive_matrix) }}
     steps:
       - uses: actions/checkout@v5
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -51,7 +73,10 @@ jobs:
       - run: python -m pip install -r scripts/requirements-notes.txt playwright
       - run: python scripts/generate_note_pages.py
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
-      - run: python scripts/test_note_link_navigation.py --all-cards --engine ${{ matrix.browser }} --shard ${{ matrix.shard }} --shards 4
+      - name: Test affected archive cards, or every card on full regression
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python scripts/test_note_link_navigation.py --all-cards --engine ${{ matrix.browser }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --publication-base "$BASE_SHA"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -97,6 +122,7 @@ jobs:
           path: site-link-navigation.json
 
   live-publication:
+    needs: scope
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -112,9 +138,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.before }}
         run: python scripts/verify_live_link_release.py --revision "${{ github.sha }}" --base "$BASE_SHA"
-      - run: python -m pip install playwright
-      - run: python -m playwright install --with-deps chromium webkit firefox
+      - if: needs.scope.outputs.kind != 'article'
+        run: python -m pip install playwright
+      - if: needs.scope.outputs.kind != 'article'
+        run: python -m playwright install --with-deps chromium webkit firefox
       - name: Exercise public Notes with desktop and touch input
+        if: needs.scope.outputs.kind != 'article'
         run: python scripts/test_note_link_navigation.py --live --webkit --firefox
       - uses: actions/upload-artifact@v4
         if: always()

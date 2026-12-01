@@ -1,7 +1,17 @@
-# Publication validation scope
+# Change-scoped publication validation
 
-Every release retains the static site checks, privacy checks, preview rendering, sitewide destination checks, all archive card tests across Chromium, WebKit and Firefox, and live deployment verification. Only the expensive full-page browser matrix can narrow its sources. All five browser/device combinations still run.
+Branch protection remains intact. Every publication retains the required privacy, static-health and browser-smoke checks, publication preview, sitewide destination checks, and post-deployment byte verification. The browser smoke inventory includes newly added articles. The expensive browser navigation matrices scope their work only when the diff proves a content-local change.
 
-A note-local release requires an ancestor base SHA, an allowlisted diff with no missing files, a changed Note or Note data, and exact reproduction of the candidate homepage and archive using the base revision's shared shells and candidate Note data. Unknown paths, shared code changes, missing evidence, removed files, or more than 20 affected Note pages trigger the full suite. The targeted source set includes the homepage, all changed generated Note pages, and Notes referencing changed downloadable Markdown. Manual and weekly scheduled audits run the full suite. Post-merge verification hashes the changed Note pages and Markdown against the deployed public response.
+| Verified change | Page link activation (five browser/device modes) | Archive card activation |
+| --- | --- | --- |
+| Article-local | Homepage and affected articles | Not applicable: archive and shared code unchanged |
+| Note-local | Homepage and affected Note pages | Affected cards plus representative regression paths on all three engines; every card if routes cannot be resolved |
+| Shared, mixed, deleted, unknown, manual or weekly | Full page suite | Full 12-shard archive suite |
 
-The scope is printed in each job's logs. Do not treat skipped tests as passed. This change itself must run the full regression suite. Before rollout, verify both targeted and fallback paths with real browser jobs and confirm that publication gates remain required.
+The article proof requires an ancestor base, only changed article HTML plus optional homepage/sitemap, plain-text article cards within the known panel, and exact preservation of unrelated homepage and sitemap bytes. New articles must have a card and sitemap entry. Local assets and unusual card markup conservatively trigger full regression. The Note proof reconstructs the shared homepage/archive from the base shells using candidate data, includes download dependents and checks sitemap changes against affected routes. More than 20 pages or any unrecognized scope uses full regression. All jobs classify from the actual checked-out candidate; never trust PR labels.
+
+The full regression runs on infrastructure changes, weekly and on manual dispatch. The live-publication job verifies exact changed article/Note/Markdown bytes and the homepage/sitemap. Public Notes browser tests remain for Note and full releases. An article-local release does not retest unrelated live Notes.
+
+Required checks keep their names and protections. Do not equate deliberately inapplicable tests with successful execution. Review logs and preview interactions for the changed content; arbitrary article-specific controls require dedicated behavioral tests where warranted. Retry cancelled infrastructure jobs individually rather than repeating successful work. Do not bypass failed checks.
+
+Rollout: this infrastructure PR runs full regression; verify representative article, Note and fallback scope receipts with real browser jobs before declaring the optimized pipeline proven. 

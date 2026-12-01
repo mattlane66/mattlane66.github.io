@@ -39,6 +39,8 @@ ARTICLE_SLUGS = (
     "utility-creates-value-meaning-shapes",
     "what-human-practice-is-for",
 )
+# Preserve the original fixtures and include every newly published article.
+ARTICLE_SLUGS = tuple(sorted(set(ARTICLE_SLUGS) | {p.parent.name for p in (ROOT / "articles").glob("*/index.html")}))
 PAGES.extend((f"/articles/{slug}/", f"article:{slug}") for slug in ARTICLE_SLUGS)
 VIEWPORTS = {
     "desktop": {"width": 1440, "height": 900},
