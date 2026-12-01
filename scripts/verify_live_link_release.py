@@ -8,6 +8,7 @@ with a list of any mismatches.
 import argparse
 import concurrent.futures
 import hashlib
+import subprocess
 import time
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -45,14 +46,25 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--revision", required=True)
     p.add_argument("--attempts", type=int, default=25)
+    p.add_argument("--base", default="")
     args = p.parse_args()
-    expected = {path: digest((ROOT/path).read_bytes()) for path in FILES}
+    files = set(FILES)
+    if args.base and args.base != "0" * 40:
+        # Verify the actual newly published files, not just older examples.
+        changed = subprocess.check_output(["git", "diff", "--name-only", "--no-renames", "-z", args.base, args.revision], cwd=ROOT).decode().split("\0")
+        for path in changed:
+            if ((path.startswith("notes/n/") and path.endswith("/index.html"))
+                    or (path.startswith("assets/") and path.endswith(".md"))):
+                if (ROOT / path).is_file():
+                    files.add(path)
+    files = sorted(files)
+    expected = {path: digest((ROOT/path).read_bytes()) for path in files}
     for attempt in range(args.attempts):
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            outcomes = list(pool.map(lambda p: verify(p, expected[p], args.revision), FILES))
+            outcomes = list(pool.map(lambda p: verify(p, expected[p], args.revision), files))
         errors = [(p,e) for p,e in outcomes if e]
         if not errors:
-            print("LIVE: all", len(FILES), "representative public files match the checked-out revision", flush=True)
+            print("LIVE: all", len(files), "representative and changed public files match the checked-out revision", flush=True)
             return 0
         print("Attempt", attempt+1, errors, flush=True)
         if attempt+1 < args.attempts:

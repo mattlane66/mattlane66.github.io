@@ -21,7 +21,11 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-def sources():
+def sources(selected=None):
+    if selected is not None:
+        for rel in selected:
+            yield rel, "/" + rel.removesuffix("index.html")
+        return
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT).as_posix()
         if rel.startswith(("notes/", "publication-preview/", "google")) or any(x.startswith(".") for x in Path(rel).parts):
@@ -31,7 +35,7 @@ def sources():
         else:
             yield rel, "/" + rel.removesuffix("index.html")
 
-def run(engine, mode, base):
+def run(engine, mode, base, selected=None):
     touch = mode == "touch"
     browser = engine.launch()
     context = browser.new_context(viewport={"width": 390 if touch else 1440, "height": 844 if touch else 900},
@@ -47,6 +51,8 @@ def run(engine, mode, base):
                 route.continue_()
             elif state["loading"]:
                 route.abort()
+            elif req.url.startswith(base+"/assets/") and urlsplit(req.url).path.endswith(".md"):
+                route.continue_()
             elif req.url.startswith(base+"/notes/") or req.url.startswith(SITE+"/notes/"):
                 # The archive's hash routes require the real destination code.
                 if req.url.startswith(base+"/"):
@@ -120,7 +126,7 @@ def run(engine, mode, base):
                 break
             activate(summary)
     try:
-        for path, url in sources():
+        for path, url in sources(selected):
             source = base+url
             try:
                 load(source)
@@ -211,7 +217,11 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--browser", choices=("chromium","webkit","firefox"), required=True)
     parser.add_argument("--mode", choices=("desktop","touch"))
+    parser.add_argument("--publication-base", default="", help="Prove a note-local change; otherwise run the full site regression.")
     args=parser.parse_args()
+    from publication_scope import publication_pages
+    selected = publication_pages(args.publication_base)
+    print("BROWSER AUDIT SCOPE:", selected if selected is not None else "FULL SITE", flush=True)
     server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     base=f"http://127.0.0.1:{server.server_port}"
@@ -223,7 +233,7 @@ def main():
             if args.browser=="firefox" and "touch" in modes:
                 parser.error("Use desktop mode for Firefox; Playwright does not support Firefox mobile emulation.")
             for mode in modes:
-                results[mode]=run(engine,mode,base)
+                results[mode]=run(engine,mode,base,selected)
     finally:
         server.shutdown()
         Path("site-link-navigation.json").write_text(json.dumps(results,indent=2,ensure_ascii=False),encoding="utf-8")

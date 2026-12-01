@@ -290,9 +290,9 @@ def patch_planning_tools() -> None:
     text = text[:style.start()] + block + text[style.start():]
     path.write_text(text, encoding="utf-8")
 
-def sync_home_note_previews(notes: list[dict]) -> None:
+def sync_home_note_previews(notes: list[dict], root: Path = ROOT) -> None:
     """Refresh only the seven homepage Note cards from the newest active Notes."""
-    path = ROOT / "index.html"
+    path = root / "index.html"
     page = path.read_text(encoding="utf-8")
     cards = []
     for i, n in enumerate(notes[:7]):
@@ -313,13 +313,13 @@ def sync_home_note_previews(notes: list[dict]) -> None:
         path.write_text(updated, encoding="utf-8")
 
 
-def sync_home_note_count(total: int) -> None:
+def sync_home_note_count(total: int, root: Path = ROOT) -> None:
     """Keep the homepage CTA in sync with the canonical active Notes collection.
 
     The number is a derived publishing artifact, not an independently edited
     marketing claim. Fail closed if the homepage markup changes unexpectedly.
     """
-    path = ROOT / "index.html"
+    path = root / "index.html"
     page = path.read_text(encoding="utf-8")
     pattern = r'(<a\b[^>]*href="\./notes/[^"]*"[^>]*>Browse all )\d+( Notes →</a>)'
     matches = list(re.finditer(pattern, page))
@@ -421,15 +421,16 @@ def augment_custom_note(source: str, related: str) -> str:
     )
     return source.replace("</main>", related + "</main>", 1)
 
-def main() -> None:
-    patch_planning_tools()
-    text = NOTES_HTML.read_text(encoding="utf-8")
+def sync_archive_and_home(root: Path = ROOT, direct_path: Path = DIRECT, removed_path: Path = REMOVED) -> list[dict]:
+    """Render only generator-owned archive and homepage content."""
+    archive_path = root / "notes" / "index.html"
+    text = archive_path.read_text(encoding="utf-8")
     match = re.search(r"let NOTES=(\[.*?\]);(?=\s*(?:const CATEGORY_KEYS=|const CATS=))", text, re.S)
     if not match:
         raise SystemExit("Could not locate embedded Notes archive")
     notes = json.loads(match.group(1))
 
-    direct = json.loads(DIRECT.read_text(encoding="utf-8"))
+    direct = json.loads(direct_path.read_text(encoding="utf-8"))
     if not isinstance(direct, list):
         raise SystemExit("direct-notes.json must contain a JSON list")
     # Keep the complete direct-Notes fallback available before any network request.
@@ -452,11 +453,9 @@ def main() -> None:
         ident = str(n.get("id") or f"{n['date']}-{n['title']}-{i}")
         ident = re.sub(r"[^a-z0-9_-]+", "-", ident.lower()).strip("-") or f"direct-{i}"
         by_id[ident] = {**n, "id": ident}
-    removed_ids = {str(x) for x in json.loads(REMOVED.read_text(encoding="utf-8"))}
+    removed_ids = {str(x) for x in json.loads(removed_path.read_text(encoding="utf-8"))}
     by_id = {ident: n for ident, n in by_id.items() if ident not in removed_ids}
     notes = sorted(by_id.values(), key=lambda n: (str(n.get("date","")), str(n.get("id",""))), reverse=True)
-    relations = related_notes(notes)
-    note_by_id = {str(n['id']): n for n in notes}
     favorite_match = re.search(r"const FAVORITE_NOTE_IDS=new Set\((\[[^;]*\])\);", text)
     if not favorite_match:
         raise SystemExit("Could not locate curated Favorite Note IDs")
@@ -469,9 +468,17 @@ def main() -> None:
         raise SystemExit(f"Favorite Notes missing from archive: {sorted(missing_favorites)}")
 
     text = render_static_archive(text, notes, favorite_ids)
-    NOTES_HTML.write_text(text, encoding="utf-8")
-    sync_home_note_count(len(notes))
-    sync_home_note_previews(notes)
+    archive_path.write_text(text, encoding="utf-8")
+    sync_home_note_count(len(notes), root)
+    sync_home_note_previews(notes, root)
+    return notes
+
+
+def main() -> None:
+    patch_planning_tools()
+    notes = sync_archive_and_home()
+    relations = related_notes(notes)
+    note_by_id = {str(n["id"]): n for n in notes}
 
     # Preserve authored interactive Notes while rebuilding generated pages.
     # Fail closed when a marked custom page is missing, rather than replacing
