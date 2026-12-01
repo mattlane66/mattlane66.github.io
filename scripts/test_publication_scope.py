@@ -7,6 +7,7 @@ import subprocess
 import unittest
 
 from generate_note_pages import sync_archive_and_home
+from article_order import sort_full_articles
 from publication_scope import allowed, publication_pages, shared_is_generated, scope_kind, archive_matrix
 
 HOME = '<div class="notes-panel"><div class="notes-actions"><a href="./notes/">Browse all 0 Notes →</a></div></div>'
@@ -135,6 +136,28 @@ class ScopeTests(unittest.TestCase):
             (root / "assets/site-theme.css").unlink()
             (root / article).unlink()
             self.assertIsNone(publication_pages(base, root))
+
+
+class ArticleOrderTests(unittest.TestCase):
+    def test_newest_first_stable_and_lossless(self):
+        def card(slug, day):
+            return f'<a class="article-card compact" href="./articles/{slug}/"><span>Series · {day}</span><strong>{slug}</strong><p>Text</p></a>'
+        old = card("old", "2023-11-03")
+        first = card("first", "2026-12-01")
+        second = card("second", "2026-12-01")
+        middle = card("middle", "2023-11-07")
+        prefix = '<main><div class="articles-panel">\n'
+        suffix = '\n</div></div><script>same()</script></main>'
+        original = prefix + old + "\n\n" + first + "\n" + second + "\n" + middle + suffix
+        expected = prefix + first + "\n\n" + second + "\n" + middle + "\n" + old + suffix
+        self.assertEqual(sort_full_articles(original), expected)
+        self.assertEqual(sort_full_articles(expected), expected)
+        with self.assertRaises(ValueError):
+            sort_full_articles(original.replace("2023-11-03", "2023-02-30"))
+        with self.assertRaises(ValueError):
+            sort_full_articles(original.replace("2023-11-03", "unknown"))
+        with self.assertRaises(ValueError):
+            sort_full_articles(original.replace(prefix, prefix + "<script>unsafe()</script>"))
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from markdown_it import MarkdownIt
 from related_notes import related_notes
+from article_order import sort_full_articles
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://mattlane66.github.io"
@@ -477,6 +478,8 @@ def sync_archive_and_home(root: Path = ROOT, direct_path: Path = DIRECT, removed
 def main() -> None:
     patch_planning_tools()
     notes = sync_archive_and_home()
+    home = ROOT / "index.html"
+    home.write_text(sort_full_articles(home.read_text(encoding="utf-8")), encoding="utf-8")
     relations = related_notes(notes)
     note_by_id = {str(n["id"]): n for n in notes}
 
