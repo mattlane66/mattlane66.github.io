@@ -57,6 +57,162 @@ def free_port() -> int:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
 
+def check_invention_article(page) -> None:
+    """Check article teaching controls, including newly added evidence and native details."""
+    def visible(selector):
+        item = page.locator(selector)
+        item.evaluate("""el => {
+            for (let p = el.parentElement; p; p = p.parentElement) {
+                if (p.tagName === 'DETAILS') p.open = true;
+            }
+        }""")
+        item.wait_for(state="visible", timeout=5000)
+        return item
+
+    def includes(selector, expected):
+        actual = page.locator(selector).inner_text()
+        assert expected in actual, f"{selector}: expected {expected!r}, got {actual!r}"
+
+    for scenario, expected in {
+        "independent": "actually declines",
+        "coupled": "residual coordination need",
+        "specialists": "limited coordination requirement",
+        "traditional": "existing coordination mechanisms",
+    }.items():
+        button = visible(f'.quad-btn[data-scenario="{scenario}"]')
+        button.click()
+        assert button.get_attribute("aria-pressed") == "true"
+        assert page.locator('.quad-btn[aria-pressed="true"]').count() == 1
+        includes("#future-result", expected)
+
+    for example, orientation in (("open", "OPEN"), ("focused", "FOCUSED")):
+        visible(f'button[data-example="{example}"]').click()
+        assert page.locator("#orientation").input_value() == orientation
+        includes("#prompt-output", f"Research orientation: {orientation}")
+    visible("#domain").fill("Test a changed situation")
+    visible("#decision").fill("Choose the next investigation")
+    for mode in ("SCOUT", "STANDARD", "FULL"):
+        visible("#mode").select_option(mode)
+        includes("#prompt-output", f"Mode: {mode}")
+    includes("#prompt-output", "Test a changed situation")
+    includes("#prompt-output", "Choose the next investigation")
+    visible("#copy").click()
+    page.wait_for_function(
+        """() => /Copied|Text selected/.test(document.getElementById('copy-status').textContent)""",
+        timeout=5000,
+    )
+
+    for advance, benefit, expected in (
+        ("Home", "Home", "Neither criterion"),
+        ("End", "Home", "Advanced, lower expected benefit"),
+        ("Home", "End", "High benefit, limited advancement"),
+        ("End", "End", "Potential lead-user territory"),
+    ):
+        visible("#advance").press(advance)
+        visible("#benefit").press(benefit)
+        includes("#position-result", expected)
+        assert page.locator("#adv-value").inner_text() == ("0" if advance == "Home" else "10")
+        assert page.locator("#ben-value").inner_text() == ("0" if benefit == "Home" else "10")
+
+    for route, expected in {
+        "ahead": "Pyramid",
+        "need": "Search solution",
+        "rare": "audit the tail",
+        "rival": "discriminating observation",
+        "response": "counterfactual",
+        "population": "population study",
+        "field": "targeted fieldwork",
+    }.items():
+        visible("#route-unknown").select_option(route)
+        includes("#route-result", expected)
+
+    checks = page.locator("#freeze-check input")
+    assert checks.count() == 6
+    for i in range(6):
+        checks.nth(i).evaluate("""el => {
+            for (let p = el.parentElement; p; p = p.parentElement)
+                if (p.tagName === 'DETAILS') p.open = true;
+        }""")
+        checks.nth(i).check()
+        includes("#freeze-result", f"{i + 1} of 6")
+    includes("#freeze-result", "assess evidence and rationales before freezing")
+    checks.first.uncheck()
+    includes("#freeze-result", "Evidence remains open")
+
+    for ground, grade in (("none", "L0_ROLEPLAY"), ("person", "L1_PERSON_GROUNDED"),
+                           ("population", "L2_POPULATION_GROUNDED")):
+        visible("#sim-ground").select_option(ground)
+        includes("#sim-grade", grade)
+    visible("#sim-change").fill("Test a changed condition")
+    includes("#sim-output", "Test a changed condition")
+    visible("#sim-copy").click()
+    page.wait_for_function(
+        """() => /Copied|Text selected/.test(document.getElementById('sim-status').textContent)""",
+        timeout=5000,
+    )
+    for probability, expected in (("low", ["3.840", "7.740", "11.070"]),
+                                  ("high", ["8.215", "11.045", "11.390"])):
+        visible("#diffusion-prob").select_option(probability)
+        assert page.locator("#diffusion-bars output").all_inner_texts() == expected
+    for key, temperature in (("Home", 0.25), ("End", 2.0)):
+        visible("#ssr-temp").press(key)
+        weights = [x ** (1 / temperature) for x in (0, .1, .2, .3, .4)]
+        expected = sum((i + 1) * w for i, w in enumerate(weights)) / sum(weights)
+        includes("#ssr-summary", f"{expected:.2f} / 5")
+    for key, estimate in (("Home", "2.00"), ("End", "3.00")):
+        visible("#ppi-weight").press(key)
+        includes("#ppi-result", estimate)
+
+    for filter_name in ("need", "rival", "gap", "all"):
+        button = visible(f'.filterset button[data-filter="{filter_name}"]')
+        button.click()
+        assert button.get_attribute("aria-pressed") == "true"
+        cards = page.locator("#evidence-items details").evaluate_all(
+            "els => els.map(el => ({kind: el.dataset.kind, hidden: el.hidden}))"
+        )
+        assert cards and all(
+            item["hidden"] == (filter_name != "all" and item["kind"] != filter_name)
+            for item in cards
+        ), f"Incorrect evidence filter: {filter_name}"
+    visible('.filterset button[data-filter="need"]').click()
+    assert page.locator("#case-intent-dec03").get_attribute("hidden") is not None
+    page.evaluate("location.hash = '#case-intent-dec03'")
+    page.locator("#case-intent-dec03").wait_for(state="visible", timeout=5000)
+    assert page.locator("#case-intent-dec03").get_attribute("open") is not None
+    assert page.locator("#case-isolation-dec04").count() == 1
+
+    prev = visible("#inquiry-prev")
+    next_button = visible("#inquiry-next")
+    steps = page.locator("#inquiry-steps > li")
+    assert prev.is_disabled() and steps.count() == 5
+    for i in range(5):
+        includes("#inquiry-progress", f"Step {i + 1} of 5")
+        assert steps.nth(i).is_visible()
+        assert steps.evaluate_all("els => els.filter(el => !el.hidden).length") == 1
+        if i < 4:
+            next_button.click()
+    assert next_button.is_disabled()
+    for i in range(3, -1, -1):
+        prev.click()
+        includes("#inquiry-progress", f"Step {i + 1} of 5")
+    assert prev.is_disabled()
+
+    for ident, expected in (
+        ("cumulative-withdrawal", "Reassess claims that require that report"),
+        ("comparison-trial", "Independent masked adjudicators"),
+        ("arch-program", "does not replace the standalone controller"),
+    ):
+        item = page.locator("#" + ident)
+        summary = visible("#" + ident + " > summary")
+        item.evaluate("el => el.open = false")
+        summary.press("Enter")
+        assert item.get_attribute("open") is not None, f"{ident} not keyboard-operable"
+        includes("#" + ident, expected)
+        summary.press("Enter")
+        assert item.get_attribute("open") is None
+    print("PASS: invention article teaching controls and evidence navigation", flush=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--publication-base", default="")
@@ -635,6 +791,21 @@ def main() -> int:
                                 page.wait_for_function("window.__PLANNING_PORTAL_READY__ === true", timeout=20_000)
                             except PlaywrightTimeoutError:
                                 failures.append(f"{viewport_name} /planning-tools/: runtime did not become ready")
+                        elif name == "article:finding-what-is-worth-inventing":
+                            check_invention_article(page)
+                            if viewport_name == "desktop":
+                                tablet = browser.new_page(viewport={"width": 768, "height": 1024})
+                                tablet_errors = []
+                                tablet.on("pageerror", lambda exc: tablet_errors.append(str(exc)))
+                                try:
+                                    tablet.goto(base + path, wait_until="domcontentloaded", timeout=60_000)
+                                    check_invention_article(tablet)
+                                    assert tablet.evaluate("""() => Math.max(
+                                        document.documentElement.scrollWidth, document.body.scrollWidth
+                                    ) <= document.documentElement.clientWidth + 4"""), "Tablet overflow"
+                                    assert not tablet_errors, tablet_errors
+                                finally:
+                                    tablet.close()
                         elif name == "splice":
                             if page.locator("#next-button").count() and page.locator("#next-button").is_visible():
                                 before = page.locator("#counter").inner_text() if page.locator("#counter").count() else ""
