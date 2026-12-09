@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 390" width="400" height="390" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 410" width="400" height="410" role="img" aria-labelledby="title desc">
 <title id="title">Two directions of invention</title>
-<desc id="desc">Forward reasoning begins with a technological inflection, moves through emerging capability and emerging need. Backward reasoning begins with an imagined future, moves through analogical reasoning and potential enabling capability. Both inform an invention hypothesis, followed by optional behavioral simulation and empirical validation. These are complementary, not necessarily linear paths.</desc>
-<rect width="400" height="390" rx="8" fill="#faf6ed"/>
+<desc id="desc">Forward reasoning begins with a technological inflection, moves through emerging capability and emerging need. Backward reasoning begins with an imagined future, moves through abstraction and analogical reasoning and potential enabling capability. Both inform an invention hypothesis through abductive reasoning, followed by optional behavioral simulation and empirical validation. These are complementary, not necessarily linear paths.</desc>
+<rect width="400" height="410" rx="8" fill="#faf6ed"/>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#615c52" stroke-width="1"/></marker></defs>
 <g font-family="system-ui,sans-serif" fill="#302d28" text-anchor="middle">
 <text x="100" y="23" font-size="14" font-weight="600">Forward reasoning</text><text x="300" y="23" font-size="14" font-weight="600">Backward reasoning</text>
@@ -9,12 +9,12 @@
 <rect x="8" y="55" width="184" height="35" rx="4" fill="none" stroke="#b3aa99"/><text x="100" y="77" font-size="12">Technological inflection</text><path d="M100 91 V106" stroke="#615c52" fill="none" marker-end="url(#arrow)"/>
 <rect x="208" y="55" width="184" height="35" rx="4" fill="none" stroke="#b3aa99"/><text x="300" y="77" font-size="12">Imagined future</text><path d="M300 91 V106" stroke="#615c52" fill="none" marker-end="url(#arrow)"/>
 <rect x="8" y="108" width="184" height="35" rx="4" fill="none" stroke="#b3aa99"/><text x="100" y="130" font-size="12">Emerging capability</text><path d="M100 144 V159" stroke="#615c52" fill="none" marker-end="url(#arrow)"/>
-<rect x="208" y="108" width="184" height="35" rx="4" fill="none" stroke="#b3aa99"/><text x="300" y="130" font-size="12">Analogical reasoning</text><path d="M300 144 V159" stroke="#615c52" fill="none" marker-end="url(#arrow)"/>
+<rect x="208" y="108" width="184" height="35" rx="4" fill="none" stroke="#b3aa99"/><text x="300" y="122" font-size="11.5" font-weight="600">Abstraction and</text><text x="300" y="136" font-size="11.5" font-weight="600">analogical reasoning</text><path d="M300 144 V159" stroke="#615c52" fill="none" marker-end="url(#arrow)"/>
 <rect x="8" y="161" width="184" height="35" rx="4" fill="none" stroke="#b3aa99"/><text x="100" y="183" font-size="12">Emerging need</text>
 <rect x="208" y="161" width="184" height="35" rx="4" fill="none" stroke="#b3aa99"/><text x="300" y="183" font-size="12">Potential enabling capability</text>
-<g stroke="#615c52" fill="none"><path d="M100 197 V213 H300 V197"/><path d="M200 213 V230" marker-end="url(#arrow)"/><path d="M200 268 V281" marker-end="url(#arrow)"/><path d="M200 317 V330" marker-end="url(#arrow)"/></g>
-<rect x="85" y="232" width="230" height="35" rx="4" fill="#e6e5d7" stroke="#85866f"/><text x="200" y="254" font-size="13" font-weight="600">Invention hypothesis</text>
-<rect x="85" y="283" width="230" height="33" rx="4" fill="none" stroke="#b3aa99" stroke-dasharray="4 3"/><text x="200" y="303" font-size="12">Behavioral simulation (optional)</text>
-<rect x="85" y="332" width="230" height="33" rx="4" fill="none" stroke="#b3aa99"/><text x="200" y="352" font-size="12">Empirical validation</text>
-<text x="200" y="381" font-size="10" fill="#615c52">Complementary directions, not necessarily linear sequences.</text>
+<g stroke="#615c52" fill="none"><path d="M100 197 V213 H300 V197"/><path d="M200 213 V230" marker-end="url(#arrow)"/><path d="M200 284 V297" marker-end="url(#arrow)"/><path d="M200 333 V346" marker-end="url(#arrow)"/></g>
+<rect x="85" y="232" width="230" height="51" rx="4" fill="#e6e5d7" stroke="#85866f"/><text x="200" y="251" font-size="13" font-weight="600">Invention hypothesis</text><text x="200" y="269" font-size="11">Abductive reasoning</text>
+<rect x="85" y="299" width="230" height="33" rx="4" fill="none" stroke="#b3aa99" stroke-dasharray="4 3"/><text x="200" y="319" font-size="12">Behavioral simulation (optional)</text>
+<rect x="85" y="348" width="230" height="33" rx="4" fill="none" stroke="#b3aa99"/><text x="200" y="368" font-size="12">Empirical validation</text>
+<text x="200" y="397" font-size="10" fill="#615c52">Complementary directions, not necessarily linear sequences.</text>
 </g></svg>
