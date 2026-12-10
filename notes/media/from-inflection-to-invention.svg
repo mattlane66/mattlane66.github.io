@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 410" width="400" height="410" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 410" width="520" height="533" role="img" aria-labelledby="title desc">
 <title id="title">Two directions of invention</title>
 <desc id="desc">Forward reasoning begins with a technological inflection, moves through emerging capability and emerging need. Backward reasoning begins with an imagined future, moves through abstraction and analogical reasoning and potential enabling capability. Both inform an invention hypothesis through abductive reasoning, followed by optional behavioral simulation and empirical validation. These are complementary, not necessarily linear paths.</desc>
-<rect width="400" height="410" rx="8" fill="#faf6ed"/>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#615c52" stroke-width="1"/></marker></defs>
 <g font-family="system-ui,sans-serif" fill="#302d28" text-anchor="middle">
 <text x="100" y="23" font-size="14" font-weight="600">Forward reasoning</text><text x="300" y="23" font-size="14" font-weight="600">Backward reasoning</text>
