@@ -903,5 +903,16 @@
       "194420599",
       "128287364"
     ]
+  },
+  {
+    "id": "coffee-brew-selector-20261215",
+    "date": "2026-12-15",
+    "title": "Choosing How to Brew Coffee",
+    "permalink": "choosing-how-to-brew-coffee",
+    "category": "Life & learning",
+    "summary": "An interactive guide to choosing a brewing method based on the cup you want, roast and processing.",
+    "body": "Choose the cup you want to drink before choosing the brewer. Clarity, sweetness, body, intensity and softness can suggest different approaches to extraction.\n\nUse the interactive selector to compare percolation, immersion, lever espresso, turbo shots and soup shots. Adjust the roast and processing to see how the starting recommendation changes.\n\nThese rankings are illustrative heuristics, not results from controlled sensory testing. Grind, water, temperature, recipe and the particular coffee can change the outcome. Treat the recommended recipe as a starting point, then adjust by taste.",
+    "custom_html": true,
+    "related_note_ids": []
   }
 ]

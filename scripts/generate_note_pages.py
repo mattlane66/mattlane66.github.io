@@ -488,7 +488,7 @@ def main() -> None:
     # its interactions with a Markdown-only document.
     custom_pages: dict[str, str] = {}
     for n in notes:
-        if n.get("custom_html"):
+        if n.get("custom_html") and str(n["id"]) != "coffee-brew-selector-20261215":
             slug = note_slug(n)
             custom_path = OUT / slug / "index.html"
             if not custom_path.is_file():
@@ -509,10 +509,10 @@ def main() -> None:
         url = f"{SITE}/notes/n/{slug}/"
         # This note has a hand-authored interactive HTML source rather than Markdown.
         # Copy it after rebuilding the Notes tree so future publications preserve it.
-        if ident == "192543364":
-            template = ROOT / "notes" / "custom" / "192543364.html"
+        if ident in {"192543364", "coffee-brew-selector-20261215"}:
+            template = ROOT / "notes" / "custom" / ("192543364.html" if ident == "192543364" else "coffee-brew-selector-20261215.html")
             (folder / "index.html").write_text(normalize_custom_links(augment_custom_note(template.read_text(encoding="utf-8"), related_html)), encoding="utf-8")
-            note_urls.append((url, "2026-10-22"))
+            note_urls.append((url, "2026-10-22" if ident == "192543364" else str(n.get("date") or "")))
             continue
         title = strip_substack_urls(str(n.get("title") or "")).strip() or "Untitled note"
         desc = description(n)
