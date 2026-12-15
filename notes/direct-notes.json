@@ -903,5 +903,15 @@
       "194420599",
       "128287364"
     ]
+  },
+  {
+    "id": "when-interaction-is-the-work-20261215",
+    "date": "2026-12-15",
+    "title": "When Interaction Is the Work",
+    "permalink": "when-interaction-is-the-work",
+    "category": "AI & future work",
+    "summary": "For some tasks, interaction is an obstacle between intention and outcome. For others, it's how intention takes shape.",
+    "body": "For decades, using a computer has meant telling it what to do, one operation at a time.\n\nAI changes what we have to specify. We can tell a computer what we want and let it determine how to accomplish it.\n\nConsider two instructions:\n\n**“Move this audio region 20 milliseconds earlier.”**  \nThe human decides what to do. The computer executes it.\n\n**“Make the timing feel tighter.”**  \nThe human specifies the outcome. The computer decides what to change, and the human judges the result.\n\nBoth instructions can be spoken or typed. What matters is who determines the operations.\n\nHanding off an outcome assumes we can say what we want. But sometimes we don't know what we want until we begin interacting. A musician plays to discover a melody. A designer moves things around to discover a composition.\n\nThe future of computing isn't a question of which input method we use. It's a question of which work to hand off, and which work helps us discover what we want.\n\nFor some tasks, interaction is an obstacle between intention and outcome. For others, it's how intention takes shape.",
+    "related_note_ids": []
   }
 ]
