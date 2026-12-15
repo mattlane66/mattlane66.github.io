@@ -488,7 +488,7 @@ def main() -> None:
     # its interactions with a Markdown-only document.
     custom_pages: dict[str, str] = {}
     for n in notes:
-        if n.get("custom_html"):
+        if n.get("custom_html") and str(n["id"]) != "coffee-brew-selector-20261215":
             slug = note_slug(n)
             custom_path = OUT / slug / "index.html"
             if not custom_path.is_file():
