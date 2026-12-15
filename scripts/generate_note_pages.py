@@ -512,7 +512,7 @@ def main() -> None:
         if ident in {"192543364", "coffee-brew-selector-20261215"}:
             template = ROOT / "notes" / "custom" / ("192543364.html" if ident == "192543364" else "coffee-brew-selector-20261215.html")
             (folder / "index.html").write_text(normalize_custom_links(augment_custom_note(template.read_text(encoding="utf-8"), related_html)), encoding="utf-8")
-            note_urls.append((url, str(n.get("date") or "")))
+            note_urls.append((url, "2026-10-22" if ident == "192543364" else str(n.get("date") or "")))
             continue
         title = strip_substack_urls(str(n.get("title") or "")).strip() or "Untitled note"
         desc = description(n)
