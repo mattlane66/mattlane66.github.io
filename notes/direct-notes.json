@@ -903,5 +903,18 @@
       "194420599",
       "128287364"
     ]
+  },
+  {
+    "id": "principle-of-asymmetric-experimentation-20261216",
+    "date": "2026-12-16",
+    "title": "Principle of asymmetric experimentation",
+    "permalink": "principle-of-asymmetric-experimentation",
+    "category": "Judgment & knowledge",
+    "body": "Pursue underappreciated opportunities where the potential gains justify the expected losses, and no single failure compromises the ability to try again.\n\nThe implicit premise is that a series of favorable asymmetric bets can produce exceptional returns even when most fail.",
+    "related_note_ids": [
+      "ai-native-product-economics-20261025",
+      "from-inflection-to-invention-20261209",
+      "opportunity-judgment-loop-20261002"
+    ]
   }
 ]
