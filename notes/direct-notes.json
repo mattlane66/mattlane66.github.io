@@ -925,5 +925,16 @@
     "category": "AI & future work",
     "body": "You cannot grok with Grok.",
     "related_note_ids": []
+  },
+  {
+    "id": "imagination-as-a-measurable-skill-20261219",
+    "date": "2026-12-19",
+    "title": "Imagination as a Measurable Skill",
+    "permalink": "imagination-as-a-measurable-skill",
+    "category": "Judgment & knowledge",
+    "body": "We should demonstrate that humans can produce, but stop measuring their value by how well they operate the machinery of production.\n\nAs AI takes on more execution, we need to pay closer attention to how people see, pose questions, connect ideas, explain, and imagine.\n\n**Imagination is the ability to conceive possibilities that do not yet exist, but could.**\n\nWe can examine it along four dimensions:\n\n- **Originality:** How different is a possibility from what already exists?\n- **Generativity:** How many meaningfully different possibilities can someone conceive?\n- **Coherence:** Could the possibility work under plausible conditions?\n- **Consequentiality:** What would become possible if it were realized?\n\nImagination and creativity are not quite the same. Imagination conceives possibilities. Creativity develops them into something valuable.\n\nTo assess imagination, we might present people with unfamiliar situations and ask them to envision alternatives. But we would need to distinguish their ability to imagine from their verbal fluency, accumulated knowledge, or skill at directing AI.\n\nAnd there is a harder problem.\n\nHow do we recognize someone's ability to imagine something valuable before anyone knows its value?\n\n**The abilities we most need to recognize may be the ones our existing measures are least equipped to see.**",
+    "related_note_ids": [
+      "six-practices-transformational-creativity-20261119"
+    ]
   }
 ]
