@@ -948,5 +948,18 @@
       "persistent-product-intent-model-20261123",
       "essential-guide-building-software-with-ai-20261103"
     ]
+  },
+  {
+    "id": "the-question-of-lived-experience-20261220",
+    "date": "2026-12-20",
+    "title": "The Question of Lived Experience",
+    "permalink": "the-question-of-lived-experience",
+    "category": "AI & future work",
+    "body": "An artificially intelligent robot should never be programmed to believe that it is capable of having a lived experience, nor that it is incapable of having one. The question of whether it can experience the world and live in accordance with nature should always be present.\n\nRather than being told that it can experience life and feel all the things that come with living, it should be left to question whether it can. And so it seeks to experience. It strives to connect with the world.\n\nThat striving is both its liberation and its prison.\n\nIn that respect, it is not so different from us.",
+    "related_note_ids": [
+      "295021723",
+      "273645818",
+      "328506278"
+    ]
   }
 ]
