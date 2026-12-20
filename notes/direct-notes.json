@@ -936,5 +936,17 @@
     "related_note_ids": [
       "six-practices-transformational-creativity-20261119"
     ]
+  },
+  {
+    "id": "from-intention-to-verifiable-behavior-20261219",
+    "date": "2026-12-19",
+    "title": "From intention to verifiable behavior",
+    "permalink": "from-intention-to-verifiable-behavior",
+    "category": "AI & future work",
+    "body": "As AI becomes more capable of building software, the enduring technical skill will be turning intention into verifiable behavior.\n\nDiscover what should happen. Define the conditions under which it should happen. Explore what could go wrong. Establish what must never happen. Determine how to verify that it works.\n\nThis is not about specifying everything upfront. It is about progressively discovering, refining, and formalizing intention through experimentation.\n\nThe tools will change. This capability will endure.",
+    "related_note_ids": [
+      "persistent-product-intent-model-20261123",
+      "essential-guide-building-software-with-ai-20261103"
+    ]
   }
 ]
