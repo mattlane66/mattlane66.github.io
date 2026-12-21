@@ -975,5 +975,18 @@
       "299848006",
       "85946687"
     ]
+  },
+  {
+    "id": "critical-path-of-discovery-20261221",
+    "date": "2026-12-21",
+    "title": "The Critical Path of Discovery",
+    "permalink": "the-critical-path-of-discovery",
+    "category": "AI & future work",
+    "body": "![Original handwritten diagram contrasting known work executed in parallel in time T with unknown work resolved through successive discoveries in time T × N.](/assets/notes/critical-path-of-discovery.png)\n\nWhen the work is known, we can divide it among people or agents and execute in parallel.\n\nWhen the work is unknown, what we learn from one action often determines what action to take next. We cannot distribute work we do not yet know needs to be done.\n\nExecution scales through parallelism. Discovery accelerates through shorter feedback loops.\n\nThe critical path of invention is not a sequence of tasks. It is a sequence of things that must be learned.",
+    "related_note_ids": [
+      "shaping-a-buildable-path-20261019",
+      "from-inflection-to-invention-20261209",
+      "from-intention-to-verifiable-behavior-20261219"
+    ]
   }
 ]
