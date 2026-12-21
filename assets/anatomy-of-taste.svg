@@ -1,1 +1,291 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" role="img" aria-labelledby="title desc"><title id="title">The Anatomy of Taste</title><desc id="desc">Four mutually reinforcing capacities: perception, discrimination, discernment and judgment. Every pair is connected by bidirectional arrows. Accountable to reality.</desc><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6" fill="#586e75"/></marker></defs><g stroke="#586e75" stroke-width="2" fill="none" marker-start="url(#a)" marker-end="url(#a)"><path d="M354 120 H386"/><path d="M562 235 V414"/><path d="M386 530 H354"/><path d="M178 414 V235"/><path d="M330 235 L410 414"/><path d="M430 235 L350 414"/></g><g font-family="Inter,Helvetica Neue,Inter,Helvetica,Arial,sans-serif" fill="#16161d"><rect x="8" y="8" width="340" height="220" rx="0" fill="none" stroke="#cfc8b7"/><text x="26" y="42" font-size="27" font-weight="700">Perception</text><text x="26" y="72" font-size="20" font-style="italic">What do I notice?</text><path d="M26 86h304" stroke="#cfc8b7"/><text x="26" y="113" font-size="19">Intuitive sensitivity</text><text x="26" y="137" font-size="19">Attention and awareness</text><text x="26" y="161" font-size="19">Subtle differences</text><text x="26" y="185" font-size="19">Spatial awareness</text></g><g font-family="Inter,Helvetica Neue,Inter,Helvetica,Arial,sans-serif" fill="#16161d"><rect x="392" y="8" width="340" height="220" rx="0" fill="none" stroke="#cfc8b7"/><text x="410" y="42" font-size="27" font-weight="700">Discrimination</text><text x="410" y="72" font-size="20" font-style="italic">What precisely is it?</text><path d="M410 86h304" stroke="#cfc8b7"/><text x="410" y="113" font-size="19">Precision of language</text><text x="410" y="137" font-size="19">Isolation of variables</text><text x="410" y="161" font-size="19">Comparative distinctions</text><text x="410" y="185" font-size="19">Texture, rhythm, proportion</text></g><g font-family="Inter,Helvetica Neue,Inter,Helvetica,Arial,sans-serif" fill="#16161d"><rect x="392" y="420" width="340" height="220" rx="0" fill="none" stroke="#cfc8b7"/><text x="410" y="454" font-size="27" font-weight="700">Discernment</text><text x="410" y="484" font-size="20" font-style="italic">Which differences matter?</text><path d="M410 498h304" stroke="#cfc8b7"/><text x="410" y="525" font-size="19">Context and purpose</text><text x="410" y="549" font-size="19">Standards and conventions</text><text x="410" y="573" font-size="19">Relevance and significance</text><text x="410" y="597" font-size="19">Signal and noise</text></g><g font-family="Inter,Helvetica Neue,Inter,Helvetica,Arial,sans-serif" fill="#16161d"><rect x="8" y="420" width="340" height="220" rx="0" fill="none" stroke="#cfc8b7"/><text x="26" y="454" font-size="27" font-weight="700">Judgment</text><text x="26" y="484" font-size="20" font-style="italic">What is better and why?</text><path d="M26 498h304" stroke="#cfc8b7"/><text x="26" y="525" font-size="19">Hierarchy of values</text><text x="26" y="549" font-size="19">Intentionality and restraint</text><text x="26" y="573" font-size="19">Coherence and tension</text><text x="26" y="597" font-size="19">Explicitness and implication</text><text x="26" y="621" font-size="19">Trade-offs and invention</text></g><rect x="268" y="286" width="224" height="82" rx="41" fill="#fff8e7" stroke="#6c71c4" stroke-width="2"/><g fill="#16161d" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif"><text x="380" y="319" font-size="27" font-weight="700">Taste</text><text x="380" y="344" font-size="17">Disciplined judgment</text></g><text x="380" y="653" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#586e75" letter-spacing="2">ACCOUNTABLE TO REALITY</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" role="img" aria-labelledby="title desc"><title id="title">The Anatomy of Taste</title><desc id="desc">Four mutually reinforcing capacities: perception, discrimination, discernment and judgment. Every pair is connected by bidirectional arrows. Accountable to reality.</desc><metadata><![CDATA[Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2020-2024 The Atkinson Hyperlegible Mono Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next-mono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+]]></metadata><defs><style>@font-face{font-family:'Atkinson Hyperlegible Mono';font-style:normal;font-weight:400;src:url(data:font/woff;base64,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) format('woff');}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:italic;font-weight:400;src:url(data:font/woff;base64,d09GRgABAAAAAAxAABAAAAAAEWgAAgBCAAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAKKAAAABwAAAAcACcAGUdQT1MAAApEAAABXwAAArqFWp0RR1NVQgAAC6QAAABdAAAAcp72rytPUy8yAAAB5AAAAEkAAABgX4dbhFNUQVQAAAwEAAAAPAAAAETnZMwcY21hcAAAApwAAABbAAAAfAKKAnJnYXNwAAAKIAAAAAgAAAAIAAAAEGdseWYAAAM4AAAFlwAAB5w/x7VcaGVhZAAAAWwAAAA2AAAANiwwTQJoaGVhAAABpAAAACEAAAAkCCcFJmhtdHgAAAIwAAAAagAAAGou7gM/bG9jYQAAAwAAAAA4AAAAOBoUG/9tYXhwAAAByAAAABoAAAAgACIAQ25hbWUAAAjQAAABOAAAAwRP12ktcG9zdAAACggAAAAVAAAAIP+pADhwcmVwAAAC+AAAAAcAAAAHaAaMhQABAAAAAgBC3w/7nV8PPPUAAwPoAAAAAOJQGGUAAAAA507xTf/Y/14DnwLNAAIABgACAAAAAAAAeJxjYGRgYL7x7wiQjPh/4z8H83zmFwxXGZCBFADBywhUAAAAeJxjYGRgYJBm0GdgYhACYhAPAYB8AAmVAGYAAHicY2BhEmWcwMDKwMDUxRTx/wODN4hm8GKMY7BgZGJABYzIHD9/P1eGRgYFhkrmG/+OMDAwP2GcDVPD+IFpDpBSYGAGAIGLDboAAAACD//9AYgAAgNYAGsCDQAIAjcAEwHlACECMwAgAhoAIgE6AC8CKAAUAPwAKQD8ACkA/AApAQcAIANNABMCJgATAiQAIgI3//EBXQAUAdcACQFGADoCrABEAcH/2AEYAAAB4ABTAAAAegB8AAB4nGNgYGBiYGBgBmIRIMkIplkYMoC0GIMAUISNQYHBnsGTIZwhjSGToYChhKGcofL/f6A8TDwRqDqHoQgi/v/7/5v/d/xf/X/R/4VAuOD/vP9zwaZiAQBlOBzqALgB/4WwBI0AAAAAAAAYADUAeQCwAN8BGgFRAXQBmgGlAbUBwAHZAhMCOAJqAqACugL/AyIDPgNeA14DogO4A854nGVVW2gbRxSdGdW7fsh6eCWtJUuWtCvtWrIsS7uSVpItWS/L8lNOpCiu7TjYedVp+vjsI20JbaEf7U8+WgqBQL7aQqHQQiEfLYH0x6WlLRRSCoU29AX5cGhCglvLvbuyjeOAZme1zJ1zz73nzCCMCEL4I3IFdSEkKzLDK16a18k0Ma48v2LEDm0qE1O5vL1ZhqXoaYR0V2G9HtbrZAbLDCNjXqd707HcifEq+89a8+v13n/Jle2fiKiN04Td/htw2nfu4Z/xQ+RBgwixnCDEY4mErCQEnqNoMUtkyWajaYpieZGiRCmRUBSKslps1wbKocYHL5JuOSsWDUcs+Wqg1PAYrIZOPE36nvTw4/GujnfeSOmdqWCxLnakClygNxjrja6UzhRWPJO8VHSOxQdxYkTgEeTB7NwjNnITMQj+tnGCSPOMrINUAN9qMRBRypJ4DLIyEEDHptgxfTD7Xj3jXJCScwF3fm0qUgoyI+lwcdA6qk+EF8jN5m9CSF4alZ85OVIJTx7lR2eiszU+W4B6eYH1bWDdv8dZI8rSwh6ALCUUlqLu5JeGhfKp0dJJy6w+LUTGg5ZMzpe3zAYv6JWTo+lnj8u5uIPnwhNVb2bOybvTEeDiAS7zwMWGhEf3B0YURbcqeZDOd8kqUDhVjNUM+fpzbSZSpZzHe1QqmaRGSy8vj6g8YiEc2n5gX82XhVBFmjnGZQotZoDKASoNnHqR9xFUG+2lbHuEdN6EypGitktrcbFyKjN9WmSal0igwHM5tjp45nMcesI1GoqUQvrE6lj6QkOafXUmM+G2ut1yCEcGxvyBnKq4YXhcIt8gCygO9CkrgCXTqmhomHTDizVjzdbljnDHDcl+a7vlrPHsIv64uB6ReiZ6ueVis6buAtH4P6iUtsteu2kdz7T0p7O8W8+wDSVa6TcU6mOGQDJbN6egs79y0dBCofkt9uWnj80376OdHRSAvcxkgwiqaxCFHHYVAb6iP/EmatvNUxdYGje+fx5SaZr2omhyfT/K7lWjPPC+BXmpfoJKKmrjbMDvSjKp73il/jJt9TmN9niQzGx/ybFTEMGAA71QfV5jwmpM2Mf47L8w57M6Ry02XOnyL8SHSi7o+5hBlOI1Jq3ylJS6OYk3p33Dw3IsvE+12mjex75SRaOsYeItwLQcwLQdArE3UpGJ1vat6sGuh4vX0g6GncyHtfO49e7mTkjCxJlsa0pHxkPWTE576pW1bAoEo6yOqdNUqFzlMvOh8hyfmUdk5+7OCrEBhuZwej9fFYFX/a48AmN8O0P1Le56uxSrdye+OmDwa+TytDC0a+5EeOuXQ/5WdfU63tL6x8h0loC1QZmW9TxmMjPBnqV1SxRvnnAN95EaObv8u9rzDjgTbkDMUKsCoqKZJgEpieLusQjpts4I7QhkWTV7iroVauS6j7ZPh/tjXmkwruSSi9LAVEpf7cz77FHvABcvVJJLelcq4BoM9vgcLt5otqSGogWODfP9vFPvstvd3WZ2JBKbEtVM0vBYIBe0vmrqU/0la77SVPj9WK67c6xurDvqjnPGc5l2JtJvso/K2F+8eLHYvC26VUWW4Fj9AZS/eycw6k8Hd8JTvrr1s3nbpwsPqrYbeLP5Fn5BGyZ8ufkswju3dlbwHYgzQZcU9dhQtGgMbRowhcUBo2WyIW0sNX/sC0n+a1NOdxDfbl7Cr23/NZywgpZqoCUd+RBxKIyQAueCstvX3fukn6hFow3ESDi1rFBV+HCV6nAlBv0prijF5o1HzOUVWawkvcFpmRfMbdRknyD0wfiiT0iGrUxA8gSjo5JdHuetYtonTaadjKvf6trQFsEA/i+ROfQHua76mjkA9InN47GxbjeZ0ybW5oG1F2HtQ7JxeO11u99vd/h8ZE6bHHb///suivUAeJylUstKw0AUPZNUQS39AFdZaiFtLMWFilBF0E2VUnRrlJhWa6bkAfoLXflt/Q4/wYUnd6ZWg24qw82cufeec08yAbCFGVyo2gaAD4bBCl2eDHZQV4HFLobqyOIaTtSbxWvYVnOL13Gs3i1uYN9pGqyAunNrsbvUVJtoOBOcQmOKV6QYI8YIOTx0EEj4FnWZG7IWce+x44m9CTIyE2bOyZ6ylmLCZ8zanSAPfT5fRPGKVY1Hnu/l3EPBfcRcSh0POzI5p06GA7S5Sp2yo6BaiyyNZ8lqrlj0H2R+TkYbYcWVT+bvrnxWjavdld7lghEyN6anDp0FXHs4ZP2ScUZUVf1Lc6Ho/9Bc7ft+V7iW3ozY8Jcu/+esekNauMnXPZiuSNQjzizvNsYN8eLPGsiUgp0h0k8h335AeJxjYGZg+P8FiDcxWDBgAQBimwPgAAAAAAEAAf//AA8AAQAAAAwAAAAAAAAAAgACAAEACgABAAwAFgABeJx9Us1OAkEM/maAXQEXTEQjib6AT+DJk/Hk0RfwQDxgOBBf0BfwYuLNxBANMVn/AqwSXOvXzgQu6kzazrRfu+23AweggX0coHJ0fHKKzvmw10fn4uxygA6qjEIEinL93nCANT2ZVOF5cxTv3hTpE3+INjY0B6k8m4XcRftp+l2uaSpoyDj4NC5zypPFC4tXpUSXdpOeBaW0LiEzbMs37QflIebllNdgrf4V9Yh1cvy75D7Wfon3R9MLuaWeII3eklMCNe1ZSqvZ1i6REBMQY/WYhLlHVtdbT4V2tKykeio3dq5ZzSTGisiqTl7YXJlMQ1zm7Enla4WVCXWLlz1lhUI+sUVOc+wqP4abRfsLD5KTwZC5+jehl3Q5yd/L83uBkxR15mXYodX+u1jnS0gYd5HBzHCwb+nMjrvJN1NnFU90K+ZlzEvji9Ld4qkW8xJuR2zCrCZrV4hu/wC7oJMLAHicY2BkYGDgYvBhiGJgcnHzCWHgy0ksyWOQYGABijP8/w8iGVgdo1wVGJScg0KApLdjFJAMcQSxQ4K8gSRYHcgcxpz85BwGDhALjFmgNAcQszEwAUlGBi4AEs0PZAAAAHicY2BkYGTgYGBiYGAQAZMqDEzl6RkljEBmZkliDiMzUJ4FKMcMFGBi5GKcAKT2ANkgfQxgWQYAuyIFMQ==) format('woff');}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400;src:url(data:font/woff;base64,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) format('woff');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url(data:font/woff;base64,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) format('woff');}
+.heading{font-family:Inter,sans-serif}
+.reading{font-family:'Atkinson Hyperlegible Next',sans-serif}
+.annotation{font-family:'Atkinson Hyperlegible Mono',monospace}</style><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6" fill="#586e75"/></marker></defs><g stroke="#586e75" stroke-width="2" fill="none" marker-start="url(#a)" marker-end="url(#a)"><path d="M354 120 H386"/><path d="M562 235 V414"/><path d="M386 530 H354"/><path d="M178 414 V235"/><path d="M330 235 L410 414"/><path d="M430 235 L350 414"/></g><g fill="#16161d"><rect x="8" y="8" width="340" height="220" rx="0" fill="none" stroke="#cfc8b7"/><text x="26" y="42" font-size="27" font-weight="700" class="heading">Perception</text><text x="26" y="72" font-size="20" font-style="italic" class="reading">What do I notice?</text><path d="M26 86h304" stroke="#cfc8b7"/><text x="26" y="113" font-size="19" class="reading">Intuitive sensitivity</text><text x="26" y="137" font-size="19" class="reading">Attention and awareness</text><text x="26" y="161" font-size="19" class="reading">Subtle differences</text><text x="26" y="185" font-size="19" class="reading">Spatial awareness</text></g><g fill="#16161d"><rect x="392" y="8" width="340" height="220" rx="0" fill="none" stroke="#cfc8b7"/><text x="410" y="42" font-size="27" font-weight="700" class="heading">Discrimination</text><text x="410" y="72" font-size="20" font-style="italic" class="reading">What precisely is it?</text><path d="M410 86h304" stroke="#cfc8b7"/><text x="410" y="113" font-size="19" class="reading">Precision of language</text><text x="410" y="137" font-size="19" class="reading">Isolation of variables</text><text x="410" y="161" font-size="19" class="reading">Comparative distinctions</text><text x="410" y="185" font-size="19" class="reading">Texture, rhythm, proportion</text></g><g fill="#16161d"><rect x="392" y="420" width="340" height="220" rx="0" fill="none" stroke="#cfc8b7"/><text x="410" y="454" font-size="27" font-weight="700" class="heading">Discernment</text><text x="410" y="484" font-size="20" font-style="italic" class="reading">Which differences matter?</text><path d="M410 498h304" stroke="#cfc8b7"/><text x="410" y="525" font-size="19" class="reading">Context and purpose</text><text x="410" y="549" font-size="19" class="reading">Standards and conventions</text><text x="410" y="573" font-size="19" class="reading">Relevance and significance</text><text x="410" y="597" font-size="19" class="reading">Signal and noise</text></g><g fill="#16161d"><rect x="8" y="420" width="340" height="220" rx="0" fill="none" stroke="#cfc8b7"/><text x="26" y="454" font-size="27" font-weight="700" class="heading">Judgment</text><text x="26" y="484" font-size="20" font-style="italic" class="reading">What is better and why?</text><path d="M26 498h304" stroke="#cfc8b7"/><text x="26" y="525" font-size="19" class="reading">Hierarchy of values</text><text x="26" y="549" font-size="19" class="reading">Intentionality and restraint</text><text x="26" y="573" font-size="19" class="reading">Coherence and tension</text><text x="26" y="597" font-size="19" class="reading">Explicitness and implication</text><text x="26" y="621" font-size="19" class="reading">Trade-offs and invention</text></g><rect x="268" y="286" width="224" height="82" rx="41" fill="#fff8e7" stroke="#6c71c4" stroke-width="2"/><g fill="#16161d" text-anchor="middle"><text x="380" y="319" font-size="27" font-weight="700" class="heading">Taste</text><text x="380" y="344" font-size="17" class="reading">Disciplined judgment</text></g><text x="380" y="653" font-size="12" text-anchor="middle" fill="#586e75" letter-spacing="2" class="annotation">ACCOUNTABLE TO REALITY</text></svg>
