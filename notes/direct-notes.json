@@ -988,5 +988,18 @@
       "from-inflection-to-invention-20261209",
       "from-intention-to-verifiable-behavior-20261219"
     ]
+  },
+  {
+    "id": "anatomy-of-problem-solving-20261221",
+    "date": "2026-12-21",
+    "title": "An Anatomy of Problem-Solving",
+    "permalink": "an-anatomy-of-problem-solving",
+    "category": "Judgment & knowledge",
+    "body": "Four disciplines help us understand and change complex systems. Each develops a distinct intellectual capability.\n\n![Judgment establishes purpose, objectives and constraints. Systems science: understand the whole; discern consequential relationships. Operations research: determine how to intervene; constrained selection and sequencing under uncertainty. Causal inference: establish what makes a difference; causal credit assignment. Control theory: steer toward the desired outcome; corrective intervention through feedback. Reciprocal arrows connect systems science to operations research and causal inference, operations research to control theory and causal inference, and causal inference to control theory. Purposeful intervention in complex systems.](/assets/anatomy-of-problem-solving.svg)\n\nThese disciplines are mutually reinforcing. Understanding informs intervention. Intervention produces evidence. Evidence changes our understanding and subsequent decisions.\n\nBut none of these disciplines can tell us what is worth achieving. That requires judgment.\n\nAs intelligence becomes increasingly abundant, knowing how to direct it toward purposeful ends becomes an increasingly important human capability.",
+    "related_note_ids": [
+      "rational-agency-science-20261110",
+      "judgment-is-not-a-step-20261111",
+      "critical-path-of-discovery-20261221"
+    ]
   }
 ]
