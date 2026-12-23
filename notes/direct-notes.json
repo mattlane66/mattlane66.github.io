@@ -1008,7 +1008,7 @@
     "title": "Prototyping vs. Shaping",
     "permalink": "prototyping-vs-shaping",
     "category": "Products & systems",
-    "body": "**Prototyping makes an idea tangible. Shaping makes it buildable.**\n\nWhen you shape a prototype, you work out which requirements it must satisfy, how it should work, where its boundaries lie, and which uncertainties need to be resolved. This gives agents the context they need to turn an exploratory artifact into a product that can be built, verified, and shipped under real-world constraints.\n\nThe distinction is that prototyping explores what is possible, while shaping determines what is worth building and how to make it viable.",
+    "body": "**Prototyping makes an idea tangible. Shaping makes it buildable.**\n\nWhen you shape a prototype, you work out which requirements it must satisfy, how it should work, where its boundaries lie, and which uncertainties need to be resolved. This gives agents the context they need to turn an exploratory artifact into a product that can be built, verified, and shipped under real-world constraints.\n\nPrototyping explores what something might be like. Shaping determines what is worth building and how to satisfy the requirements within a defined set of constraints.",
     "related_note_ids": [
       "shaping-a-buildable-path-20261019",
       "persistent-product-intent-model-20261123",
