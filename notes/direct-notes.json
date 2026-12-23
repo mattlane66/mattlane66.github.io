@@ -1014,5 +1014,17 @@
       "persistent-product-intent-model-20261123",
       "from-intention-to-verifiable-behavior-20261219"
     ]
+  },
+  {
+    "id": "making-complexity-work-20261223",
+    "date": "2026-12-23",
+    "title": "Making Complexity Work",
+    "category": "Products & systems",
+    "body": "The challenge is not to eliminate complexity, but to eliminate unnecessary complexity without destroying valuable relationships.\n\nSix of Christopher Alexander’s properties of living structure can guide us in strategy, design, and development:\n\n- **Strong centers.** Identify where value is created, what enables it, and what depends on it. Strengthen those relationships.\n- **Levels of scale.** Organize decisions and details at different levels of resolution. Connect each level to the ones above and below it.\n- **Local symmetries.** Apply the same pattern where conditions are similar. Allow differences where conditions differ.\n- **Deep interlock and ambiguity.** Find opportunities for parts to serve complementary purposes and strengthen one another.\n- **The void.** Deliberately leave areas free of detail, activity, or intervention where filling them would detract from what surrounds them.\n- **Simplicity and inner calm.** Remove elements, distinctions, and interactions that serve no necessary purpose. Preserve those that do.\n\nMake changes incrementally. After each change, examine what became stronger, what became weaker, and what was lost.\n\nThe measure of simplicity is not how little remains, but how little remains that need not be there.\n\nThe principles above are applied interpretations of Alexander’s spatial and architectural principles, rather than literal restatements of his theory.\n\n**Sources:** Christopher Alexander, [*The Phenomenon of Life*](https://topologicalmedialab.net/xinwei/classes/readings/Alexander/Nature%20of%20Order/1_Life/15_properties.pdf), his [interview on wholeness](https://www.livingneighborhoods.org/library/battle-for.pdf), and the documented [structure-preserving transformations](https://dreamsongs.com/Files/urbansci-526122-nice-appendix.pdf#page=24).",
+    "related_note_ids": [
+      "anatomy-of-problem-solving-20261221",
+      "designing-for-understanding-20261128",
+      "shaping-a-buildable-path-20261019"
+    ]
   }
 ]
