@@ -1,9 +1,179 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fff8e7"><title>Designing the Multimodal Interface — Matt Lane</title><meta name="description" content="The work determines the interface. The intention, situation and person&#39;s abilities determine the interaction."><link rel="icon" href="/favicon.svg?v=20260930" type="image/svg+xml"><link rel="canonical" href="https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/"><meta property="og:type" content="article"><meta property="og:site_name" content="Matt Lane"><meta property="og:url" content="https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/"><meta property="og:title" content="Designing the Multimodal Interface — Matt Lane"><meta property="og:description" content="The work determines the interface. The intention, situation and person&#39;s abilities determine the interaction."><meta property="og:image" content="https://mattlane66.github.io/assets/working-form-flow-crisp-v3.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/#article","headline":"Designing the Multimodal Interface","description":"The work determines the interface. The intention, situation and person's abilities determine the interaction.","url":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/","datePublished":"2026-12-24","author":{"@type":"Person","name":"Matt Lane","url":"https://mattlane66.github.io/"},"mainEntityOfPage":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/"}</script><style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&display=swap');
-:root{color-scheme:light;--font-ui:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--font-reading:"Atkinson Hyperlegible Next",Arial,sans-serif;--font-data:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,monospace;--paper:#fff8e7;--white:#fdf6e3;--ink:#16161d;--muted:#586e75;--line:#cfc8b7;--blue:#0c5b82;--red:#a83c16;--category-accent:#2aa198;--solarized-base2:#eee8d5;--max:900px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}.top{border-bottom:1px solid var(--line)}.topin{height:58px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;text-decoration:none;letter-spacing:-.02em}.back{font-size:12px;color:var(--muted);text-decoration:none}main.wrap{padding:clamp(58px,9vw,110px) 0 100px}main.wrap::before{content:"";display:block;width:104px;height:5px;background:var(--category-accent);margin-bottom:28px}.meta{font:11px/1.5 var(--font-data);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}.category-name::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--category-accent);vertical-align:middle;margin:-2px 8px 0 0}h1{font-size:clamp(42px,7vw,78px);line-height:.96;letter-spacing:-.055em;margin:0 0 34px}.body{font-family:var(--font-reading);font-size:19px;line-height:1.67;max-width:760px;overflow-wrap:anywhere}.body p{margin:0 0 1.1em}.body figure{margin:1.6em 0 1.8em;padding:16px 0;border-block:1px solid var(--line)}figcaption{font:14px/1.5 var(--font-reading);color:var(--muted);margin-top:12px}svg{display:block;width:100%;height:auto;max-width:530px;margin:auto;font-family:var(--font-ui)}svg .node{fill:var(--white);stroke:var(--muted);stroke-width:1}svg .edge{stroke:var(--muted);stroke-width:1.2;fill:none}svg .label{font-size:12px;fill:var(--ink)}svg .minor{font-size:10px;fill:var(--muted)}svg .problem{stroke:var(--red);stroke-width:1.8;fill:none}svg .problem-label{fill:var(--red);font-size:11px;font-weight:600}.trip{display:grid;grid-template-columns:1fr 30px 1fr;gap:12px;align-items:center;font:15px/1.45 var(--font-reading)}.panel{border:1px solid var(--line);background:var(--white);padding:14px;min-width:0}.panel-title{font:600 11px/1.3 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}.stop{border-left:1px solid var(--line);padding:6px 0 10px 12px;margin-left:4px}.stop:last-child{padding-bottom:2px}.stop time,.stop .small{display:block;color:var(--muted);font-size:12px}.stop.conflict{border:1.5px solid var(--red);margin:2px 0 4px;padding:8px 10px;color:var(--red)}.action{padding:8px 0;border-bottom:1px solid var(--line)}.action:last-child{border:0}.impact{font-size:13px;color:var(--muted);margin-top:12px}.connector{color:var(--blue);font-size:25px;text-align:center}.body table{width:100%;table-layout:fixed;border-collapse:collapse;font:0.84em/1.5 var(--font-reading)}.body th,.body td{padding:12px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.body th{border-bottom:2px solid var(--ink);background:var(--solarized-base2);font-family:var(--font-ui);font-weight:700}.body th:first-child{width:36%}.body th:nth-child(2){width:34%}.body tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:12px}@media(max-width:640px){.body{font-size:18px;line-height:1.62}.body table{font-size:0.79em}.body th,.body td{padding:9px 8px}}@media(max-width:520px){.trip{grid-template-columns:1fr;gap:6px}.connector{transform:rotate(90deg);line-height:1.1}.body table{table-layout:auto}.body th:first-child,.body th:nth-child(2){width:auto}h1{font-size:clamp(39px,10vw,52px)}}
-
-.body h2{font:750 clamp(24px,4vw,34px)/1.15 var(--font-ui);letter-spacing:-.035em;margin:2em 0 .65em}.body h3{font:700 21px/1.25 var(--font-ui);letter-spacing:-.025em;margin:1.7em 0 .6em}.body h4{font:700 14px/1.25 var(--font-ui);margin:0 0 12px}.body table{table-layout:fixed}.body table th:first-child{width:28%}.body th[scope=row]{font-family:var(--font-ui);font-weight:600;background:transparent;border-bottom:1px solid var(--line)}.body td{line-height:1.5}.diagram{font:15px/1.45 var(--font-reading);font-variant-numeric:tabular-nums}.small-label{font:500 11px/1.4 var(--font-data);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:12px}.flow,.views{display:flex;align-items:center;gap:8px}.node{border:1px solid var(--line);padding:12px 8px;text-align:center;background:var(--white);flex:1;min-width:0;font:600 13px/1.3 var(--font-ui)}.node small{font:400 11px/1.4 var(--font-reading);color:var(--muted)}.accent{border-color:var(--blue);background:#e5e9de}.arrow,.transfer,.down{color:var(--blue);text-align:center}.transfer{font:12px/1.25 var(--font-reading)}.transfer span{font-size:21px}.down{padding:6px}.backend,.feedback,.translation{font:12px/1.4 var(--font-data);text-align:center;padding:10px 4px;color:var(--muted)}.feedback{color:var(--blue)}.translation{color:var(--red)}.note-caption{font:14px/1.45 var(--font-reading);color:var(--muted);margin:12px 0!important}hr{border:0;border-top:1px solid var(--line);margin:20px 0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.stack{display:grid;gap:5px;text-align:center;color:var(--muted)}.session{padding:14px;border:1px solid var(--blue);background:var(--white);min-width:0}.track{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.track:last-child{border:0}.album{display:block;width:25px;height:25px;flex:none}.a0{background:#a27854}.a1{background:#688b8b}.a2{background:#7c8170}.scene{margin:1.5em 0}.scene>.small-label{margin:6px 0}.scene .diagram{margin:12px 0 16px}.quote{font-style:italic;margin:10px 0!important}.panel{padding:16px}.panel p{margin:10px 0}.panel fieldset{border:0;margin:10px 0;padding:0;min-width:0}.panel legend{font-weight:600}.panel .check{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.panel input[type=checkbox],.panel input[type=radio]{width:18px;height:18px;flex:none;accent-color:var(--blue)}.panel input[type=range]{display:block;width:100%;margin:12px 0;accent-color:var(--blue);min-height:30px}.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.panel output{font:600 16px var(--font-data);color:var(--blue)}button{font:600 14px/1.4 var(--font-ui);padding:10px 13px;min-height:44px;border:1px solid var(--blue);background:var(--paper);color:var(--blue);cursor:pointer;border-radius:3px;max-width:100%;white-space:normal}button:hover{background:#e5e9de}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button[hidden],[hidden]{display:none!important}.status{font:14px/1.5 var(--font-reading);color:var(--blue);min-height:0;margin:8px 0 0!important}.status:empty{display:none}.meter{height:9px;background:var(--line);margin:10px 0}.meter div{height:100%;width:50%;background:var(--blue);transition:width .15s}.warning{border-left:3px solid var(--red);padding:12px;background:var(--paper)}.record-shelf{display:flex;align-items:end;gap:5px;justify-content:center;border-bottom:4px solid var(--line);padding:8px}.record{width:65px;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--ink)}.record span{width:60%;aspect-ratio:1;border:1px solid var(--white);border-radius:50%;background:var(--ink)}.body ol{padding-left:1.3em}.body li{margin:.55em 0}.body table th,.body table td{overflow-wrap:break-word}.body figure.diagram{max-width:100%}@media(max-width:520px){.flow{gap:4px}.node{padding:8px 4px;font-size:11px}.transfer{font-size:10px}.two{gap:7px}.panel{padding:10px}.body table th:first-child{width:30%}.views{display:grid;grid-template-columns:1fr 1fr}.record{width:min(55px,18%)}.scene .small-label{font-size:10px}}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8e7">
+<title>Designing the Multimodal Interface — Matt Lane</title>
+<meta name="description" content="Scrubbing through a song can help you decide what you want. Writing down the timestamp is a job for the player.">
+<link rel="icon" href="/favicon.svg?v=20260930" type="image/svg+xml">
+<link rel="canonical" href="https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Matt Lane">
+<meta property="og:url" content="https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/">
+<meta property="og:title" content="Designing the Multimodal Interface — Matt Lane">
+<meta property="og:description" content="Scrubbing through a song can help you decide what you want. Writing down the timestamp is a job for the player.">
+<meta property="og:image" content="https://mattlane66.github.io/assets/working-form-flow-crisp-v3.jpg">
+<meta property="og:image:alt" content="Matt Lane product strategy and interaction map">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/#article","headline":"Designing the Multimodal Interface","description":"Scrubbing through a song can help you decide what you want. Writing down the timestamp is a job for the player.","url":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/","datePublished":"2026-12-24","author":{"@type":"Person","name":"Matt Lane","url":"https://mattlane66.github.io/"},"mainEntityOfPage":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/"}</script>
+<link rel="stylesheet" href="/assets/site-theme.css?v=20261012">
+<style>
+*{box-sizing:border-box}
+:root{--burnt:#9c4017;--inkblue:#0c5b82;--tint:#e4ede8;--olive:#17645e;--faint:#d9d2c0}
+body,h1,h2,h3,p,figure,ol{margin:0}
+body{background:var(--paper);color:var(--ink)}
+.wrap{width:min(900px,calc(100% - 44px));margin:auto}
+.top{border-bottom:1px solid var(--line)}
+.topin,.pair,.actions,figcaption,.stamp,.toggle,.track,.axis{display:flex;align-items:center;gap:10px}
+.topin,.pair,.axis{justify-content:space-between}
+.topin{min-height:58px}
+a{color:inherit;text-underline-offset:3px}
+.top a{text-decoration:none}
+.top a:hover{text-decoration:underline}
+.brand{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.back,footer{font-size:13px;color:var(--muted)}
+main{padding:clamp(38px,5vw,68px) 0}
+.meta,.stamp,.notice,.tag,.sub,output,.axis,.sample time,#vol{font:500 13px/1.45 var(--font-data);font-variant-numeric:tabular-nums;color:var(--muted)}
+.meta,.tag{text-transform:uppercase;font-size:12px;letter-spacing:.065em}
+h1,h2,h3{font-family:var(--font-ui);letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(39px,6.9vw,76px);font-weight:800;letter-spacing:-.055em;line-height:.99;max-width:865px;margin:20px 0 32px}
+h2{font-size:clamp(28px,4vw,38px);font-weight:760;line-height:1.12;margin:1.6em 0 .46em}
+h3{line-height:1.14;font-size:clamp(23px,3vw,28px);font-weight:730;letter-spacing:-.032em}
+body[data-note-category] article.body{max-width:none;line-height:1.5}
+.opening,.intro,.after{max-width:740px}
+p+p{margin-top:.78em}
+.lead{font-size:clamp(22px,2.35vw,27px);line-height:1.3;letter-spacing:-.012em;text-wrap:pretty}
+.test{margin-top:1.2em;padding-left:19px;border-left:3px solid var(--category-accent);line-height:1.4}
+.notice{margin:16px 0 24px;max-width:710px}
+.scene,.interlude{display:grid;grid-template-columns:1fr 1fr;gap:38px clamp(32px,6vw,66px);padding:36px 0;border-top:1px solid var(--line);align-items:center}
+.scene:first-of-type{border-color:var(--ink)}
+.scene>*,.interlude>*{min-width:0}
+.stamp{font-size:14px;line-height:1.4;color:var(--inkblue);margin-bottom:11px;font-weight:600}
+.stamp time{flex:none;font-weight:500;color:var(--muted);padding-right:11px;border-right:1px solid #aca99e}
+.story p{margin-top:12px;line-height:1.43;text-wrap:pretty}
+.words{font-weight:600;font-size:1.1em;line-height:1.35}
+.photo{margin:0}
+.shot{overflow:hidden;position:relative;aspect-ratio:1.62;background:#e9e0cd}
+.shot img{position:absolute;width:202%;height:auto;max-width:none;display:block}
+.cook img,.records img{top:-2%}
+.cook img,.hands img{left:-.5%}
+.wash img,.records img{right:-.5%}
+.wash img,.hands img{bottom:-2%}
+.photo figcaption{padding:13px 0 3px;flex-wrap:wrap;gap:8px 12px;font:600 15px/1.25 var(--font-ui)}
+.photo .tag{margin-right:auto}
+.art{height:28px;width:28px;display:inline-block;flex:none}
+.sun{background:radial-gradient(circle at 50% 64%,#a24118 0 43%,transparent 45%),#ead0ad;border-bottom:5px double #20384a}
+.stripes{background:repeating-linear-gradient(-45deg,#232b42 0 7px,#e4d1b5 7px 11px)}
+.arch{background:radial-gradient(ellipse at 74% 100%,#103439 0 26%,#267879 28% 47%,#e5cfaf 49% 65%,#173b40 67%)}
+.art.focus{outline:2px solid var(--inkblue);outline-offset:3px}
+.panel{padding:clamp(16px,2.4vw,24px);border:1px solid var(--faint);border-radius:6px;background:#fffdf5;font:400 16px/1.35 var(--font-reading)}
+.pair strong{font:700 17px/1.35 var(--font-ui);letter-spacing:-.025em}
+.sub{margin-left:auto}
+.photo strong+.sub{margin:0}
+small,.panel figcaption,#reason{font:400 15px/1.4 var(--font-reading);display:block;color:#4f6468;margin-top:13px}
+output,#vol{color:var(--inkblue);font-weight:650;font-size:15px}
+button,.choices span{font:600 14px/1.28 var(--font-ui);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;color:var(--inkblue);background:transparent;border:1px solid #8fa8ac;border-radius:5px;touch-action:manipulation}
+button.primary,.choices input:checked+span{background:var(--inkblue);border-color:var(--inkblue);color:white}
+button:disabled{color:#596866;background:#f2eee2;border-color:#ddd6c9;cursor:default}
+button.link{color:var(--inkblue);font-size:13px;border:0;padding-inline:3px;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){button:enabled:hover,.choices label:hover span{box-shadow:0 0 0 1px var(--inkblue)}.track:hover{background:#f2efdf}}
+input{accent-color:var(--inkblue)}
+input[type="checkbox"]{width:20px;height:20px;flex:none;cursor:pointer;margin:0}
+label{cursor:pointer}
+fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+legend{font-weight:600;margin-bottom:10px;padding:0}
+.choices{display:flex;gap:6px;flex-wrap:wrap}
+.choices label{position:relative;flex:auto;display:flex}
+.choices input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.choices span{width:100%;padding-inline:9px;font-size:13px;text-align:center}
+.choices input:focus-visible+span,.wave:focus-within,.pin:focus-within{outline:2px solid var(--inkblue);outline-offset:4px}
+.wave{position:relative;height:86px;margin:17px 0 3px;isolation:isolate}
+.wave svg,.mini svg,.curve svg{width:100%;height:100%;display:block;color:#477e8f}
+.wave input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;appearance:none;touch-action:pan-y}
+.wave input::-webkit-slider-thumb{appearance:none;height:86px;width:3.333%}
+.wave input::-moz-range-thumb{height:86px;width:10px;border:0}
+#band{position:absolute;top:0;bottom:0;width:3.33333%;border-inline:2px solid var(--burnt);background:#d3682544}
+#band:before{content:"";position:absolute;background:var(--burnt);width:13px;height:7px;left:50%;top:0;transform:translate(-50%,-60%);border-radius:2px}
+.sample{display:grid;grid-template-columns:6em 1fr 2.6em;gap:12px;align-items:center;margin-top:8px;font-size:16px}
+.sample time{text-align:right}
+.mini{position:relative;height:32px}
+.mini i{position:absolute;top:-2%;width:14%;height:107%;border:2px solid var(--burnt);border-radius:53% 46% 52% 47%;transform:translateX(-50%) rotate(-9deg);background:#d368251c}
+#firstMark{max-width:36px}
+.resolved .mini i{opacity:0}
+@media(prefers-reduced-motion:no-preference){.resolved .mini i{transition:opacity .45s .18s}}
+#choice:not(:empty){color:var(--olive);margin-top:10px;font-size:15px}
+#reference{font:500 14px/1.6 var(--font-data);white-space:pre-wrap}
+.embedded .top,.embedded .meta,.embedded footer{display:none}
+.embedded body[data-note-category] main.wrap{padding:24px 0 46px}
+.embedded body[data-note-category] main.wrap::before{margin-bottom:18px}
+.embedded h1{margin-top:0}
+.curve{height:155px;position:relative;touch-action:none;cursor:crosshair}
+.line{fill:none;stroke:var(--olive);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fill-curve{fill:#268f801b}
+.pin{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;cursor:ns-resize}
+.pin:before{content:"";background:var(--olive);border-radius:50%;width:13px;height:13px;border:2px solid #fffdf5;outline:1px solid var(--olive)}
+.pin input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;pointer-events:none}
+.stages b{display:block;font:400 13px/1.5 var(--font-reading);color:var(--muted)}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font:600 14px/1.4 var(--font-reading);color:#315c59;margin-top:6px}
+.toggle{font-weight:600;min-height:44px}
+.room fieldset{margin:12px 0 20px}
+.room fieldset:disabled .choices span{color:#596866;background:#f3efe7;cursor:default;border-color:#dcd6ca}
+.meter{height:7px;border-radius:8px;margin-top:7px;background:var(--faint)}
+.meter i{display:block;background:var(--olive);height:100%;border-radius:8px}
+#reason{min-height:2.8em;margin:12px 0}
+#tracks,.summary{margin:14px 0;border-top:1px solid var(--faint)}
+.track{min-height:44px;border-bottom:1px solid var(--faint);user-select:none}
+.track[hidden]{display:none}
+.track:has(:checked){background:var(--tint)}
+.summary{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin-bottom:4px;padding:15px 0;border-bottom:1px solid var(--faint)}
+.summary>span{color:var(--muted)}
+.trace{display:block;width:100%;height:50px;margin-bottom:6px}
+#plan{font-size:15px}
+.pattern button{margin-top:12px}
+.after{border-top:1px solid var(--ink);padding-top:44px}
+.after h2:first-child{margin-top:0}
+.group{padding:20px 0;display:grid;grid-template-columns:155px 1fr;gap:16px;border-top:1px solid var(--line)}
+.group h3{font-size:18px;letter-spacing:-.02em;line-height:1.6}
+.group ol{padding-left:1.6em}
+.group li::marker{color:var(--inkblue);font:550 15px var(--font-data)}
+.group li+li{margin-top:12px}
+.closing{border-top:1px solid var(--line);margin-top:12px;padding-top:24px}
+.closing p:first-child{font-size:1.14em;line-height:1.36}
+.related-thinking a{font:18px/1.4 var(--font-reading)!important}
+footer{padding:24px 0 36px;border-top:1px solid var(--line)}
+@media(max-width:740px){
+ .wrap{width:min(560px,calc(100% - 36px))}
+ .scene,.interlude,.group{grid-template-columns:minmax(0,1fr);gap:19px}
+ .scene,.interlude{padding:29px 0}
+ .group{gap:9px}
+ 
+ .notice{font-size:12px;margin:12px 0 18px}
+ .opening+h2{margin-top:1.15em}
+ h1{font-size:clamp(32px,9.4vw,53px);margin:15px 0 24px}
+ .story p{margin-top:10px}
+ .stamp{margin-bottom:9px;font-size:13px}
+ .stages b{font-size:12px}
+ .after{padding-top:28px}
+ .photo figcaption{font-size:14px}
+ .tag,.sub{font-size:12px}
+ .test{padding-left:14px}
+}
+@media(max-width:369px){
+ .photo figcaption{gap:8px;font-size:13px}
+ .pair strong{font-size:15px}
+ .sample{grid-template-columns:5.3em 1fr 2.3em;font-size:15px}
+ .stages{font-size:13px}
+ .summary{gap:9px}
+ .choices span{font-size:12px}
+}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .top,footer,.notice{display:none}
+ main{padding:0}
+ .story,.photo,.panel,.group,.closing{break-inside:avoid}
+ h2,h3{break-after:avoid}
+}
 
 </style><style id="generated-related-style">
 .related-thinking{border-top:1px solid var(--line,#cfccc1);margin-top:42px;padding-top:22px;max-width:760px}
@@ -12,4 +182,445 @@
 .related-thinking li{padding:0!important;margin:0!important}
 .related-thinking a{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .related-thinking a:hover{color:var(--blue,#173dff)}
-</style></head><body data-note-category="products"><header class="top"><div class="wrap topin"><a target="_top" class="brand" href="/notes/">Matt Lane · Notes</a><a target="_top" class="back" href="/notes/">← All notes</a></div></header><main class="wrap"><div class="meta">2026-12-24 · <span class="category-name">Products &amp; systems</span></div><h1>Designing the Multimodal Interface</h1><article class="body"><p>Imagine asking a music service for something soulful to listen to while making dinner. A listening session appears. Scrub through a track to find an interesting passage. Circle three passages to find music with similar characteristics. Sketch how the energy should change throughout the evening.</p><p>Rather than navigating an application to produce an artifact, navigate the artifact to accomplish the work.</p><p>Conversation becomes one means of interaction, not the interface itself.</p><figure class="diagram" aria-label="Application-centric and work-centric interaction"><div class="small-label">Application-centric</div><div class="flow"><div class="node">Intention</div><span class="arrow" aria-hidden="true">→</span><div class="node">Application</div><span class="arrow" aria-hidden="true">→</span><div class="node">Operations</div><span class="arrow" aria-hidden="true">→</span><div class="node">Outcome</div></div><p class="note-caption">The person translates intention into operations.</p><hr><div class="small-label">Work-centric</div><div class="flow"><div class="node">Human intention</div><div class="transfer">Multimodal<br>interaction<br><span aria-hidden="true">↔</span></div><div class="node accent">The work<br><small>Artifact as interface</small></div></div><div class="backend">Intelligence coordinates execution</div></figure><p><strong>The work determines the interface. The intention, situation and person&#39;s abilities determine the interaction.</strong></p><h2>Productive interaction and unnecessary translation</h2><p>Not all interaction is friction.</p><figure class="diagram" aria-label="Productive interaction versus unnecessary translation"><div class="small-label">Productive interaction</div><div class="flow"><div class="node">Intention</div><span class="arrow" aria-hidden="true">→</span><div class="node">Interaction</div><span class="arrow" aria-hidden="true">→</span><div class="node">Feedback</div></div><div class="feedback">↶ Feedback develops intention</div><p>Scrubbing audio, rearranging a diagram or sketching a route can help a person discover what they want.</p><hr><div class="small-label">Unnecessary translation</div><div class="flow"><div class="node">Intention</div><span class="arrow" aria-hidden="true">→</span><div class="node">Translate</div><span class="arrow" aria-hidden="true">→</span><div class="node">Operate</div><span class="arrow" aria-hidden="true">→</span><div class="node">Result</div></div><div class="translation">Work intelligence could perform</div><p>Navigating menus, transcribing information or verbally describing an obvious spatial reference can impose work the person need not perform.</p></figure><p>The distinction provides a test for interface design: which interactions help people form, express or refine their intentions, and which merely translate those intentions into computer operations?</p><p><strong>Preserve the former. Automate the latter.</strong></p><h2>Choosing how to interact</h2><table><thead><tr><th scope="col">Modality</th><th scope="col">When it is preferable</th></tr></thead><tbody><tr><th scope="row">Speak</th><td>When goals and constraints are easier to explain than translate into operations.</td></tr><tr><th scope="row">Mouth silently</th><td>When verbal expression is natural but speaking aloud is undesirable, given reliable silent speech recognition.</td></tr><tr><th scope="row">Manipulate</th><td>When discovery or refinement depends on immediate perceptual feedback.</td></tr><tr><th scope="row">Type</th><td>When exact words, values, expressions or familiar shortcuts matter.</td></tr><tr><th scope="row">Mark</th><td>When communicating about an existing representation without altering it.</td></tr><tr><th scope="row">Draw</th><td>When constructing a representation helps develop an idea.</td></tr><tr><th scope="row">Look</th><td>When eye tracking can establish attention without interrupting another activity.</td></tr><tr><th scope="row">Show</th><td>When capturing a whole is easier than identifying and describing its constituent parts.</td></tr><tr><th scope="row">Gesture</th><td>When acting without contact or enacting a spatial transformation is preferable to manipulating controls or specifying parameters.</td></tr></tbody></table><p>Marking refers to a representation; drawing creates or develops one. Looking establishes what a person is attending to; showing supplies information for the system to interpret.</p><p>These modes of interaction allow a person to express intention, develop intention through feedback, or delegate adaptation to changing circumstances.</p><h2>A work-centric music service</h2><p>Imagine a version of Spotify organized around the listening experience rather than the features used to assemble it.</p><figure class="diagram" aria-label="Application-centric versus work-centric music service"><div class="two"><section class="panel"><h4>Application-centric</h4><div class="stack"><div class="node">Search</div><span aria-hidden="true">↓</span><div class="node">Browse</div><span aria-hidden="true">↓</span><div class="node">Artist</div><span aria-hidden="true">↓</span><div class="node">Album</div><span aria-hidden="true">↓</span><div class="node">Add to queue</div></div><p class="note-caption">Navigate features to assemble a listening experience.</p></section><section class="panel"><h4>Work-centric</h4><div class="node">“Something soulful for making dinner.”</div><div class="down" aria-hidden="true">↓</div><div class="session"><b>Listening session</b><div class="track"><span class="album a0" aria-hidden="true"></span>Playing</div><div class="track"><span class="album a1" aria-hidden="true"></span>Up next</div><div class="track"><span class="album a2" aria-hidden="true"></span>Later</div></div><p class="note-caption">Generate a listening experience and operate on it directly.</p></section></div></figure><p>Imagine coming home on a Friday evening, preparing dinner and having friends over. The interface adapts throughout the evening, while the underlying listening session remains continuous.</p><p class="note-caption">Interactive examples are simulations. No audio playback or sensor access.</p><section class="scene"><h3>1. Start with an intention</h3><div class="small-label">18:00 · Arriving home</div><p class="quote">“Something soulful while I&#39;m making dinner. Keep it relaxed, but pick up the energy when friends arrive.”</p><figure class="diagram" aria-label="Start with an intention"><div class="session"><strong>Friday evening</strong><div class="track">Soul · Jazz-funk · Neo-soul</div><div class="track"><span><b>Cooking</b><br><small>Warm and relaxed</small></span></div><div class="track"><span><b>Guests arriving</b><br><small>More energetic and rhythmic</small></span></div><div class="track"><span><b>Dinner</b><br><small>Supports conversation</small></span></div></div></figure><p><strong>Speak:</strong> You know the atmosphere you want, but not the individual tracks needed to create it. The system generates a listening session.</p></section><section class="scene"><h3>2. Find something you cannot yet describe</h3><div class="small-label">18:15 · Preparing dinner</div><p class="quote">“Find more music with this kind of bass.”</p><figure class="diagram" aria-label="Find something you cannot yet describe"><div class="panel"><strong>Current track</strong><div class="small-label">Illustrative waveform · no playback</div><svg role="img" aria-label="Illustrative waveform, not a recording" viewBox="0 0 320 56"><rect x="8" y="25.5" width="2" height="5" rx="1" fill="var(--muted)" opacity=".5"/><rect x="11.4" y="13.589275966081082" width="2" height="28.821448067837835" rx="1" fill="var(--muted)" opacity=".5"/><rect x="14.8" y="13.996450238738648" width="2" height="28.007099522522704" rx="1" fill="var(--muted)" opacity=".5"/><rect x="18.2" y="25.29456064980253" width="2" height="5.410878700394938" rx="1" fill="var(--muted)" opacity=".5"/><rect x="21.6" y="16.196820850347102" width="2" height="23.6063582993058" rx="1" fill="var(--muted)" opacity=".5"/><rect x="25" y="17.37181874877104" width="2" height="21.25636250245792" rx="1" fill="var(--muted)" opacity=".5"/><rect x="28.4" y="25.253639786699814" width="2" height="5.492720426600368" rx="1" fill="var(--muted)" opacity=".5"/><rect x="31.8" y="21.099377770817338" width="2" height="13.801244458365323" rx="1" fill="var(--muted)" opacity=".5"/><rect x="35.2" y="22.90001321205882" width="2" height="10.199973575882359" rx="1" fill="var(--muted)" opacity=".5"/><rect x="38.599999999999994" y="25.47120914155355" width="2" height="5.0575817168929005" rx="1" fill="var(--muted)" opacity=".5"/><rect x="42" y="23.990821382946514" width="2" height="8.018357234106972" rx="1" fill="var(--muted)" opacity=".5"/><rect x="45.4" y="21.805892109102093" width="2" height="12.388215781795815" rx="1" fill="var(--muted)" opacity=".5"/><rect x="48.8" y="25.074541563807575" width="2" height="5.8509168723848495" rx="1" fill="var(--muted)" opacity=".5"/><rect x="52.199999999999996" y="18.590330034020745" width="2" height="18.819339931958506" rx="1" fill="var(--muted)" opacity=".5"/><rect x="55.6" y="16.355018594170236" width="2" height="23.289962811659528" rx="1" fill="var(--muted)" opacity=".5"/><rect x="59" y="24.524153886570566" width="2" height="6.951692226858864" rx="1" fill="var(--muted)" opacity=".5"/><rect x="62.4" y="15.053741782055564" width="2" height="25.892516435888872" rx="1" fill="var(--muted)" opacity=".5"/><rect x="65.8" y="13.165611004437272" width="2" height="29.668777991125456" rx="1" fill="var(--muted)" opacity=".5"/><rect x="69.19999999999999" y="24.094651609382463" width="2" height="7.810696781235075" rx="1" fill="var(--muted)" opacity=".5"/><rect x="72.6" y="14.232548607286219" width="2" height="27.534902785427562" rx="1" fill="var(--muted)" opacity=".5"/><rect x="76" y="13.094720736210498" width="2" height="29.810558527579005" rx="1" fill="var(--muted)" opacity=".5"/><rect x="79.39999999999999" y="24.004536426603273" width="2" height="7.990927146793455" rx="1" fill="var(--muted)" opacity=".5"/><rect x="82.8" y="16.269869333134686" width="2" height="23.46026133373063" rx="1" fill="var(--muted)" opacity=".5"/><rect x="86.2" y="16.207662691983245" width="2" height="23.58467461603351" rx="1" fill="var(--muted)" opacity=".5"/><rect x="89.6" y="24.390217545671888" width="2" height="7.219564908656228" rx="1" fill="var(--muted)" opacity=".5"/><rect x="93" y="20.580603735037528" width="2" height="14.838792529924948" rx="1" fill="var(--muted)" opacity=".5"/><rect x="96.39999999999999" y="21.749318107714018" width="2" height="12.501363784571964" rx="1" fill="var(--muted)" opacity=".5"/><rect x="99.8" y="25.242333411231755" width="2" height="5.515333177536489" rx="1" fill="var(--muted)" opacity=".5"/><rect x="103.2" y="24.982125972779336" width="2" height="6.035748054441331" rx="1" fill="var(--muted)" opacity=".5"/><rect x="106.6" y="22.67231644366308" width="2" height="10.655367112673835" rx="1" fill="var(--muted)" opacity=".5"/><rect x="110" y="24.614405782371527" width="2" height="6.771188435256944" rx="1" fill="var(--muted)" opacity=".5"/><rect x="113.39999999999999" y="19.82123458264131" width="2" height="16.357530834717377" rx="1" fill="var(--muted)" opacity=".5"/><rect x="116.8" y="16.73505008751429" width="2" height="22.52989982497142" rx="1" fill="var(--muted)" opacity=".5"/><rect x="120.2" y="23.486979182456288" width="2" height="9.02604163508742" rx="1" fill="var(--muted)" opacity=".5"/><rect x="123.6" y="16.232288799313128" width="2" height="23.535422401373744" rx="1" fill="var(--muted)" opacity=".5"/><rect x="127" y="12.97280090902616" width="2" height="30.05439818194768" rx="1" fill="var(--muted)" opacity=".5"/><rect x="130.39999999999998" y="22.731535894818904" width="2" height="10.536928210362195" rx="1" fill="var(--muted)" opacity=".5"/><rect x="133.8" y="15.076954733716049" width="2" height="25.846090532567903" rx="1" fill="var(--muted)" opacity=".5"/><rect x="137.2" y="12.377778404248538" width="2" height="31.244443191502924" rx="1" fill="var(--muted)" opacity=".5"/><rect x="140.6" y="22.64479934966475" width="2" height="10.710401300670494" rx="1" fill="var(--muted)" opacity=".5"/><rect x="144" y="16.575926460912928" width="2" height="22.848147078174144" rx="1" fill="var(--muted)" opacity=".5"/><rect x="147.4" y="15.138099110513245" width="2" height="25.72380177897351" rx="1" fill="var(--muted)" opacity=".5"/><rect x="150.79999999999998" y="23.36170794036465" width="2" height="9.276584119270703" rx="1" fill="var(--muted)" opacity=".5"/><rect x="154.2" y="20.271150534753588" width="2" height="15.457698930492821" rx="1" fill="var(--muted)" opacity=".5"/><rect x="157.6" y="20.58039581975606" width="2" height="14.83920836048788" rx="1" fill="var(--muted)" opacity=".5"/><rect x="161" y="24.79226778196658" width="2" height="6.415464436066845" rx="1" fill="var(--muted)" opacity=".5"/><rect x="164.4" y="25.162329752248606" width="2" height="5.675340495502789" rx="1" fill="var(--muted)" opacity=".5"/><rect x="167.79999999999998" y="23.66549648113898" width="2" height="8.669007037722038" rx="1" fill="var(--muted)" opacity=".5"/><rect x="171.2" y="24.378929253493222" width="2" height="7.242141493013555" rx="1" fill="var(--muted)" opacity=".5"/><rect x="174.6" y="21.0222396980477" width="2" height="13.955520603904604" rx="1" fill="var(--muted)" opacity=".5"/><rect x="178" y="17.320166902687816" width="2" height="21.359666194624367" rx="1" fill="var(--muted)" opacity=".5"/><rect x="181.4" y="22.62446017102273" width="2" height="10.751079657954541" rx="1" fill="var(--muted)" opacity=".5"/><rect x="184.79999999999998" y="17.493842203977273" width="2" height="21.01231559204545" rx="1" fill="var(--muted)" opacity=".5"/><rect x="188.2" y="13.014493424573136" width="2" height="29.97101315085373" rx="1" fill="var(--muted)" opacity=".5"/><rect x="191.6" y="21.451484765238224" width="2" height="13.09703046952355" rx="1" fill="var(--muted)" opacity=".5"/><rect x="195" y="16.097405540114515" width="2" height="23.805188919770966" rx="1" fill="var(--muted)" opacity=".5"/><rect x="198.4" y="11.868796725791455" width="2" height="32.26240654841709" rx="1" fill="var(--muted)" opacity=".5"/><rect x="201.79999999999998" y="21.256734718762686" width="2" height="13.486530562474627" rx="1" fill="var(--muted)" opacity=".5"/><rect x="205.2" y="17.109044509557933" width="2" height="21.78191098088413" rx="1" fill="var(--muted)" opacity=".5"/><rect x="208.6" y="14.20030378898601" width="2" height="27.59939242202798" rx="1" fill="var(--muted)" opacity=".5"/><rect x="212" y="22.200184428319712" width="2" height="11.599631143360575" rx="1" fill="var(--muted)" opacity=".5"/><rect x="215.4" y="20.185630685259586" width="2" height="15.628738629480829" rx="1" fill="var(--muted)" opacity=".5"/><rect x="218.79999999999998" y="19.435564523276316" width="2" height="17.128870953447368" rx="1" fill="var(--muted)" opacity=".5"/><rect x="222.2" y="24.136128661674682" width="2" height="7.727742676650635" rx="1" fill="var(--muted)" opacity=".5"/><rect x="225.6" y="24.47423739381825" width="2" height="7.051525212363503" rx="1" fill="var(--muted)" opacity=".5"/><rect x="229" y="24.748056525652796" width="2" height="6.503886948694408" rx="1" fill="var(--muted)" opacity=".5"/><rect x="232.4" y="24.373555421099706" width="2" height="7.252889157800588" rx="1" fill="var(--muted)" opacity=".5"/><rect x="235.79999999999998" y="22.152126891398886" width="2" height="11.695746217202226" rx="1" fill="var(--muted)" opacity=".5"/><rect x="239.2" y="18.086842362672563" width="2" height="19.826315274654878" rx="1" fill="var(--muted)" opacity=".5"/><rect x="242.6" y="21.961301865413837" width="2" height="12.077396269172326" rx="1" fill="var(--muted)" opacity=".5"/><rect x="246" y="18.79748019497379" width="2" height="18.40503961005242" rx="1" fill="var(--muted)" opacity=".5"/><rect x="249.4" y="13.286616749056916" width="2" height="29.426766501886167" rx="1" fill="var(--muted)" opacity=".5"/><rect x="252.79999999999998" y="20.292575109901378" width="2" height="15.414849780197246" rx="1" fill="var(--muted)" opacity=".5"/><rect x="256.2" y="17.263029634093378" width="2" height="21.473940731813247" rx="1" fill="var(--muted)" opacity=".5"/><rect x="259.6" y="11.584128252391473" width="2" height="32.831743495217054" rx="1" fill="var(--muted)" opacity=".5"/><rect x="263" y="19.882714350852353" width="2" height="16.23457129829529" rx="1" fill="var(--muted)" opacity=".5"/><rect x="266.4" y="17.855761548740766" width="2" height="20.288476902518468" rx="1" fill="var(--muted)" opacity=".5"/><rect x="269.8" y="13.427155937949387" width="2" height="29.145688124101227" rx="1" fill="var(--muted)" opacity=".5"/><rect x="273.2" y="20.942213410281582" width="2" height="14.115573179436836" rx="1" fill="var(--muted)" opacity=".5"/><rect x="276.59999999999997" y="20.331201832647846" width="2" height="15.337596334704308" rx="1" fill="var(--muted)" opacity=".5"/><rect x="280" y="18.356394257533353" width="2" height="19.287211484933295" rx="1" fill="var(--muted)" opacity=".5"/><rect x="283.4" y="23.295961001376494" width="2" height="9.408077997247013" rx="1" fill="var(--muted)" opacity=".5"/><rect x="286.8" y="23.979669818447242" width="2" height="8.040660363105516" rx="1" fill="var(--muted)" opacity=".5"/><rect x="290.2" y="25.12035775213385" width="2" height="5.7592844957323015" rx="1" fill="var(--muted)" opacity=".5"/><rect x="293.59999999999997" y="24.596014912999042" width="2" height="6.807970174001914" rx="1" fill="var(--muted)" opacity=".5"/><rect x="297" y="23.172121119394422" width="2" height="9.655757761211156" rx="1" fill="var(--muted)" opacity=".5"/><rect x="300.4" y="19.005554315437102" width="2" height="17.988891369125795" rx="1" fill="var(--muted)" opacity=".5"/><rect x="303.8" y="21.515550446344644" width="2" height="12.968899107310712" rx="1" fill="var(--muted)" opacity=".5"/><rect x="307.2" y="20.100966783367394" width="2" height="15.79806643326521" rx="1" fill="var(--muted)" opacity=".5"/><rect x="310.59999999999997" y="13.777515746319226" width="2" height="28.444968507361548" rx="1" fill="var(--muted)" opacity=".5"/><line id="playhead" x1="138" x2="138" y1="0" y2="56" stroke="var(--blue)" stroke-width="2"/></svg><label for="scrub">Scrub passage <output id="time">1:44</output></label><input id="scrub" type="range" min="0" max="240" value="104"><div class="between"><small>0:00</small><small>4:00</small></div><button type="button" id="ref">Use this passage as a reference</button><p class="status" id="passage" aria-live="polite"></p></div></figure><p><strong>Manipulate + speak:</strong> You remember hearing an interesting bass sound but don&#39;t know where it occurred. Scrubbing helps you find it. Speech establishes what to do with it.</p></section><section class="scene"><h3>3. Refer to specific musical characteristics</h3><div class="small-label">18:25 · Refining the session</div><p class="quote">“Whatever these three passages have in common, I want more of that.”</p><figure class="diagram" aria-label="Refer to specific musical characteristics"><svg role="img" aria-label="Temporary marks refer to three passages on three separate waveforms" viewBox="0 0 320 196"><text x="8" y="8" fill="var(--ink)" font-size="10">Track A</text><rect x="8" y="25.5" width="2" height="5" rx="1" fill="var(--muted)" opacity=".5"/><rect x="11.4" y="13.589275966081082" width="2" height="28.821448067837835" rx="1" fill="var(--muted)" opacity=".5"/><rect x="14.8" y="13.996450238738648" width="2" height="28.007099522522704" rx="1" fill="var(--muted)" opacity=".5"/><rect x="18.2" y="25.29456064980253" width="2" height="5.410878700394938" rx="1" fill="var(--muted)" opacity=".5"/><rect x="21.6" y="16.196820850347102" width="2" height="23.6063582993058" rx="1" fill="var(--muted)" opacity=".5"/><rect x="25" y="17.37181874877104" width="2" height="21.25636250245792" rx="1" fill="var(--muted)" opacity=".5"/><rect x="28.4" y="25.253639786699814" width="2" height="5.492720426600368" rx="1" fill="var(--muted)" opacity=".5"/><rect x="31.8" y="21.099377770817338" width="2" height="13.801244458365323" rx="1" fill="var(--muted)" opacity=".5"/><rect x="35.2" y="22.90001321205882" width="2" height="10.199973575882359" rx="1" fill="var(--muted)" opacity=".5"/><rect x="38.599999999999994" y="25.47120914155355" width="2" height="5.0575817168929005" rx="1" fill="var(--muted)" opacity=".5"/><rect x="42" y="23.990821382946514" width="2" height="8.018357234106972" rx="1" fill="var(--muted)" opacity=".5"/><rect x="45.4" y="21.805892109102093" width="2" height="12.388215781795815" rx="1" fill="var(--muted)" opacity=".5"/><rect x="48.8" y="25.074541563807575" width="2" height="5.8509168723848495" rx="1" fill="var(--muted)" opacity=".5"/><rect x="52.199999999999996" y="18.590330034020745" width="2" height="18.819339931958506" rx="1" fill="var(--muted)" opacity=".5"/><rect x="55.6" y="16.355018594170236" width="2" height="23.289962811659528" rx="1" fill="var(--muted)" opacity=".5"/><rect x="59" y="24.524153886570566" width="2" height="6.951692226858864" rx="1" fill="var(--muted)" opacity=".5"/><rect x="62.4" y="15.053741782055564" width="2" height="25.892516435888872" rx="1" fill="var(--muted)" opacity=".5"/><rect x="65.8" y="13.165611004437272" width="2" height="29.668777991125456" rx="1" fill="var(--muted)" opacity=".5"/><rect x="69.19999999999999" y="24.094651609382463" width="2" height="7.810696781235075" rx="1" fill="var(--muted)" opacity=".5"/><rect x="72.6" y="14.232548607286219" width="2" height="27.534902785427562" rx="1" fill="var(--muted)" opacity=".5"/><rect x="76" y="13.094720736210498" width="2" height="29.810558527579005" rx="1" fill="var(--muted)" opacity=".5"/><rect x="79.39999999999999" y="24.004536426603273" width="2" height="7.990927146793455" rx="1" fill="var(--muted)" opacity=".5"/><rect x="82.8" y="16.269869333134686" width="2" height="23.46026133373063" rx="1" fill="var(--muted)" opacity=".5"/><rect x="86.2" y="16.207662691983245" width="2" height="23.58467461603351" rx="1" fill="var(--muted)" opacity=".5"/><rect x="89.6" y="24.390217545671888" width="2" height="7.219564908656228" rx="1" fill="var(--muted)" opacity=".5"/><rect x="93" y="20.580603735037528" width="2" height="14.838792529924948" rx="1" fill="var(--muted)" opacity=".5"/><rect x="96.39999999999999" y="21.749318107714018" width="2" height="12.501363784571964" rx="1" fill="var(--muted)" opacity=".5"/><rect x="99.8" y="25.242333411231755" width="2" height="5.515333177536489" rx="1" fill="var(--muted)" opacity=".5"/><rect x="103.2" y="24.982125972779336" width="2" height="6.035748054441331" rx="1" fill="var(--muted)" opacity=".5"/><rect x="106.6" y="22.67231644366308" width="2" height="10.655367112673835" rx="1" fill="var(--muted)" opacity=".5"/><rect x="110" y="24.614405782371527" width="2" height="6.771188435256944" rx="1" fill="var(--muted)" opacity=".5"/><rect x="113.39999999999999" y="19.82123458264131" width="2" height="16.357530834717377" rx="1" fill="var(--muted)" opacity=".5"/><rect x="116.8" y="16.73505008751429" width="2" height="22.52989982497142" rx="1" fill="var(--muted)" opacity=".5"/><rect x="120.2" y="23.486979182456288" width="2" height="9.02604163508742" rx="1" fill="var(--muted)" opacity=".5"/><rect x="123.6" y="16.232288799313128" width="2" height="23.535422401373744" rx="1" fill="var(--muted)" opacity=".5"/><rect x="127" y="12.97280090902616" width="2" height="30.05439818194768" rx="1" fill="var(--muted)" opacity=".5"/><rect x="130.39999999999998" y="22.731535894818904" width="2" height="10.536928210362195" rx="1" fill="var(--muted)" opacity=".5"/><rect x="133.8" y="15.076954733716049" width="2" height="25.846090532567903" rx="1" fill="var(--muted)" opacity=".5"/><rect x="137.2" y="12.377778404248538" width="2" height="31.244443191502924" rx="1" fill="var(--muted)" opacity=".5"/><rect x="140.6" y="22.64479934966475" width="2" height="10.710401300670494" rx="1" fill="var(--muted)" opacity=".5"/><rect x="144" y="16.575926460912928" width="2" height="22.848147078174144" rx="1" fill="var(--muted)" opacity=".5"/><rect x="147.4" y="15.138099110513245" width="2" height="25.72380177897351" rx="1" fill="var(--muted)" opacity=".5"/><rect x="150.79999999999998" y="23.36170794036465" width="2" height="9.276584119270703" rx="1" fill="var(--muted)" opacity=".5"/><rect x="154.2" y="20.271150534753588" width="2" height="15.457698930492821" rx="1" fill="var(--muted)" opacity=".5"/><rect x="157.6" y="20.58039581975606" width="2" height="14.83920836048788" rx="1" fill="var(--muted)" opacity=".5"/><rect x="161" y="24.79226778196658" width="2" height="6.415464436066845" rx="1" fill="var(--muted)" opacity=".5"/><rect x="164.4" y="25.162329752248606" width="2" height="5.675340495502789" rx="1" fill="var(--muted)" opacity=".5"/><rect x="167.79999999999998" y="23.66549648113898" width="2" height="8.669007037722038" rx="1" fill="var(--muted)" opacity=".5"/><rect x="171.2" y="24.378929253493222" width="2" height="7.242141493013555" rx="1" fill="var(--muted)" opacity=".5"/><rect x="174.6" y="21.0222396980477" width="2" height="13.955520603904604" rx="1" fill="var(--muted)" opacity=".5"/><rect x="178" y="17.320166902687816" width="2" height="21.359666194624367" rx="1" fill="var(--muted)" opacity=".5"/><rect x="181.4" y="22.62446017102273" width="2" height="10.751079657954541" rx="1" fill="var(--muted)" opacity=".5"/><rect x="184.79999999999998" y="17.493842203977273" width="2" height="21.01231559204545" rx="1" fill="var(--muted)" opacity=".5"/><rect x="188.2" y="13.014493424573136" width="2" height="29.97101315085373" rx="1" fill="var(--muted)" opacity=".5"/><rect x="191.6" y="21.451484765238224" width="2" height="13.09703046952355" rx="1" fill="var(--muted)" opacity=".5"/><rect x="195" y="16.097405540114515" width="2" height="23.805188919770966" rx="1" fill="var(--muted)" opacity=".5"/><rect x="198.4" y="11.868796725791455" width="2" height="32.26240654841709" rx="1" fill="var(--muted)" opacity=".5"/><rect x="201.79999999999998" y="21.256734718762686" width="2" height="13.486530562474627" rx="1" fill="var(--muted)" opacity=".5"/><rect x="205.2" y="17.109044509557933" width="2" height="21.78191098088413" rx="1" fill="var(--muted)" opacity=".5"/><rect x="208.6" y="14.20030378898601" width="2" height="27.59939242202798" rx="1" fill="var(--muted)" opacity=".5"/><rect x="212" y="22.200184428319712" width="2" height="11.599631143360575" rx="1" fill="var(--muted)" opacity=".5"/><rect x="215.4" y="20.185630685259586" width="2" height="15.628738629480829" rx="1" fill="var(--muted)" opacity=".5"/><rect x="218.79999999999998" y="19.435564523276316" width="2" height="17.128870953447368" rx="1" fill="var(--muted)" opacity=".5"/><rect x="222.2" y="24.136128661674682" width="2" height="7.727742676650635" rx="1" fill="var(--muted)" opacity=".5"/><rect x="225.6" y="24.47423739381825" width="2" height="7.051525212363503" rx="1" fill="var(--muted)" opacity=".5"/><rect x="229" y="24.748056525652796" width="2" height="6.503886948694408" rx="1" fill="var(--muted)" opacity=".5"/><rect x="232.4" y="24.373555421099706" width="2" height="7.252889157800588" rx="1" fill="var(--muted)" opacity=".5"/><rect x="235.79999999999998" y="22.152126891398886" width="2" height="11.695746217202226" rx="1" fill="var(--muted)" opacity=".5"/><rect x="239.2" y="18.086842362672563" width="2" height="19.826315274654878" rx="1" fill="var(--muted)" opacity=".5"/><rect x="242.6" y="21.961301865413837" width="2" height="12.077396269172326" rx="1" fill="var(--muted)" opacity=".5"/><rect x="246" y="18.79748019497379" width="2" height="18.40503961005242" rx="1" fill="var(--muted)" opacity=".5"/><rect x="249.4" y="13.286616749056916" width="2" height="29.426766501886167" rx="1" fill="var(--muted)" opacity=".5"/><rect x="252.79999999999998" y="20.292575109901378" width="2" height="15.414849780197246" rx="1" fill="var(--muted)" opacity=".5"/><rect x="256.2" y="17.263029634093378" width="2" height="21.473940731813247" rx="1" fill="var(--muted)" opacity=".5"/><rect x="259.6" y="11.584128252391473" width="2" height="32.831743495217054" rx="1" fill="var(--muted)" opacity=".5"/><rect x="263" y="19.882714350852353" width="2" height="16.23457129829529" rx="1" fill="var(--muted)" opacity=".5"/><rect x="266.4" y="17.855761548740766" width="2" height="20.288476902518468" rx="1" fill="var(--muted)" opacity=".5"/><rect x="269.8" y="13.427155937949387" width="2" height="29.145688124101227" rx="1" fill="var(--muted)" opacity=".5"/><rect x="273.2" y="20.942213410281582" width="2" height="14.115573179436836" rx="1" fill="var(--muted)" opacity=".5"/><rect x="276.59999999999997" y="20.331201832647846" width="2" height="15.337596334704308" rx="1" fill="var(--muted)" opacity=".5"/><rect x="280" y="18.356394257533353" width="2" height="19.287211484933295" rx="1" fill="var(--muted)" opacity=".5"/><rect x="283.4" y="23.295961001376494" width="2" height="9.408077997247013" rx="1" fill="var(--muted)" opacity=".5"/><rect x="286.8" y="23.979669818447242" width="2" height="8.040660363105516" rx="1" fill="var(--muted)" opacity=".5"/><rect x="290.2" y="25.12035775213385" width="2" height="5.7592844957323015" rx="1" fill="var(--muted)" opacity=".5"/><rect x="293.59999999999997" y="24.596014912999042" width="2" height="6.807970174001914" rx="1" fill="var(--muted)" opacity=".5"/><rect x="297" y="23.172121119394422" width="2" height="9.655757761211156" rx="1" fill="var(--muted)" opacity=".5"/><rect x="300.4" y="19.005554315437102" width="2" height="17.988891369125795" rx="1" fill="var(--muted)" opacity=".5"/><rect x="303.8" y="21.515550446344644" width="2" height="12.968899107310712" rx="1" fill="var(--muted)" opacity=".5"/><rect x="307.2" y="20.100966783367394" width="2" height="15.79806643326521" rx="1" fill="var(--muted)" opacity=".5"/><rect x="310.59999999999997" y="13.777515746319226" width="2" height="28.444968507361548" rx="1" fill="var(--muted)" opacity=".5"/><text x="8" y="73" fill="var(--ink)" font-size="10">Track B</text><rect x="8" y="84.13491801222023" width="2" height="17.730163975559545" rx="1" fill="var(--muted)" opacity=".5"/><rect x="11.4" y="90.272881283238" width="2" height="5.454237433524007" rx="1" fill="var(--muted)" opacity=".5"/><rect x="14.8" y="87.67070173705582" width="2" height="10.658596525888344" rx="1" fill="var(--muted)" opacity=".5"/><rect x="18.2" y="89.77659791335658" width="2" height="6.446804173286834" rx="1" fill="var(--muted)" opacity=".5"/><rect x="21.6" y="90.46219729582269" width="2" height="5.0756054083546305" rx="1" fill="var(--muted)" opacity=".5"/><rect x="25" y="87.12227486732382" width="2" height="11.755450265352337" rx="1" fill="var(--muted)" opacity=".5"/><rect x="28.4" y="85.27674563990796" width="2" height="15.446508720184074" rx="1" fill="var(--muted)" opacity=".5"/><rect x="31.8" y="90.43529581838453" width="2" height="5.129408363230935" rx="1" fill="var(--muted)" opacity=".5"/><rect x="35.2" y="81.88252887396177" width="2" height="22.234942252076458" rx="1" fill="var(--muted)" opacity=".5"/><rect x="38.599999999999994" y="80.55481656924061" width="2" height="24.89036686151876" rx="1" fill="var(--muted)" opacity=".5"/><rect x="42" y="90.38796888990237" width="2" height="5.2240622201952664" rx="1" fill="var(--muted)" opacity=".5"/><rect x="45.4" y="78.91876627768578" width="2" height="28.16246744462845" rx="1" fill="var(--muted)" opacity=".5"/><rect x="48.8" y="78.30089066755129" width="2" height="29.398218664897424" rx="1" fill="var(--muted)" opacity=".5"/><rect x="52.199999999999996" y="90.14155412574604" width="2" height="5.716891748507908" rx="1" fill="var(--muted)" opacity=".5"/><rect x="55.6" y="78.93700878383264" width="2" height="28.125982432334734" rx="1" fill="var(--muted)" opacity=".5"/><rect x="59" y="79.1435351054069" width="2" height="27.71292978918619" rx="1" fill="var(--muted)" opacity=".5"/><rect x="62.4" y="90.00216075025641" width="2" height="5.995678499487183" rx="1" fill="var(--muted)" opacity=".5"/><rect x="65.8" y="81.87241875412474" width="2" height="22.255162491750518" rx="1" fill="var(--muted)" opacity=".5"/><rect x="69.19999999999999" y="82.92201949019734" width="2" height="20.15596101960531" rx="1" fill="var(--muted)" opacity=".5"/><rect x="72.6" y="90.115127647968" width="2" height="5.769744704064007" rx="1" fill="var(--muted)" opacity=".5"/><rect x="76" y="86.92115593641348" width="2" height="12.15768812717303" rx="1" fill="var(--muted)" opacity=".5"/><rect x="79.39999999999999" y="88.71374868601787" width="2" height="8.572502627964276" rx="1" fill="var(--muted)" opacity=".5"/><rect x="82.8" y="90.4706114091366" width="2" height="5.058777181726812" rx="1" fill="var(--muted)" opacity=".5"/><rect x="86.2" y="88.2397749315487" width="2" height="9.520450136902614" rx="1" fill="var(--muted)" opacity=".5"/><rect x="89.6" y="85.9398717239137" width="2" height="14.120256552172604" rx="1" fill="var(--muted)" opacity=".5"/><rect x="93" y="89.83476155260774" width="2" height="6.330476894784523" rx="1" fill="var(--muted)" opacity=".5"/><rect x="96.39999999999999" y="83.10474759002321" width="2" height="19.790504819953583" rx="1" fill="var(--muted)" opacity=".5"/><rect x="99.8" y="80.66459010360973" width="2" height="24.670819792780556" rx="1" fill="var(--muted)" opacity=".5"/><rect x="103.2" y="89.17183033634802" width="2" height="7.656339327303955" rx="1" fill="var(--muted)" opacity=".5"/><rect x="106.6" y="79.95549848002186" width="2" height="26.08900303995627" rx="1" fill="var(--muted)" opacity=".5"/><rect x="110" y="77.83514407734013" width="2" height="30.329711845319732" rx="1" fill="var(--muted)" opacity=".5"/><rect x="113.39999999999999" y="88.73311938182344" width="2" height="8.533761236353115" rx="1" fill="var(--muted)" opacity=".5"/><rect x="116.8" y="79.539949324946" width="2" height="26.920101350108016" rx="1" fill="var(--muted)" opacity=".5"/><rect x="120.2" y="78.21576248549412" width="2" height="29.568475029011754" rx="1" fill="var(--muted)" opacity=".5"/><rect x="123.6" y="88.74152889006334" width="2" height="8.516942219873332" rx="1" fill="var(--muted)" opacity=".5"/><rect x="127" y="81.89467173483924" width="2" height="22.210656530321533" rx="1" fill="var(--muted)" opacity=".5"/><rect x="130.39999999999998" y="81.75365174539611" width="2" height="22.492696509207775" rx="1" fill="var(--muted)" opacity=".5"/><rect x="133.8" y="89.30634131114529" width="2" height="7.3873173777094125" rx="1" fill="var(--muted)" opacity=".5"/><rect x="137.2" y="86.3531111812859" width="2" height="13.293777637428201" rx="1" fill="var(--muted)" opacity=".5"/><rect x="140.6" y="87.58129486663984" width="2" height="10.837410266720322" rx="1" fill="var(--muted)" opacity=".5"/><rect x="144" y="90.36699672224783" width="2" height="5.266006555504344" rx="1" fill="var(--muted)" opacity=".5"/><rect x="147.4" y="89.26698359600577" width="2" height="7.466032807988448" rx="1" fill="var(--muted)" opacity=".5"/><rect x="150.79999999999998" y="86.77019610773144" width="2" height="12.459607784537134" rx="1" fill="var(--muted)" opacity=".5"/><rect x="154.2" y="89.3125559153062" width="2" height="7.374888169387598" rx="1" fill="var(--muted)" opacity=".5"/><rect x="157.6" y="84.3493431756244" width="2" height="17.301313648751215" rx="1" fill="var(--muted)" opacity=".5"/><rect x="161" y="80.99931123872726" width="2" height="24.00137752254548" rx="1" fill="var(--muted)" opacity=".5"/><rect x="164.4" y="88.09213938876134" width="2" height="9.815721222477332" rx="1" fill="var(--muted)" opacity=".5"/><rect x="167.79999999999998" y="81.12185939439281" width="2" height="23.75628121121436" rx="1" fill="var(--muted)" opacity=".5"/><rect x="171.2" y="77.59844221650698" width="2" height="30.803115566986023" rx="1" fill="var(--muted)" opacity=".5"/><rect x="174.6" y="87.35735612159829" width="2" height="11.285287756803417" rx="1" fill="var(--muted)" opacity=".5"/><rect x="178" y="80.3487924346529" width="2" height="25.302415130694175" rx="1" fill="var(--muted)" opacity=".5"/><rect x="181.4" y="77.46646958254044" width="2" height="31.067060834919126" rx="1" fill="var(--muted)" opacity=".5"/><rect x="184.79999999999998" y="87.40199574413732" width="2" height="11.196008511725351" rx="1" fill="var(--muted)" opacity=".5"/><rect x="188.2" y="82.14996719479663" width="2" height="21.700065610406725" rx="1" fill="var(--muted)" opacity=".5"/><rect x="191.6" y="80.67057418112249" width="2" height="24.65885163775502" rx="1" fill="var(--muted)" opacity=".5"/><rect x="195" y="88.32583525012782" width="2" height="9.348329499744365" rx="1" fill="var(--muted)" opacity=".5"/><rect x="198.4" y="85.98968551931482" width="2" height="14.020628961370361" rx="1" fill="var(--muted)" opacity=".5"/><rect x="201.79999999999998" y="86.42053713632822" width="2" height="13.158925727343554" rx="1" fill="var(--muted)" opacity=".5"/><rect x="205.2" y="89.98091592682043" width="2" height="6.038168146359146" rx="1" fill="var(--muted)" opacity=".5"/><rect x="208.6" y="90.16674084501315" width="2" height="5.6665183099736955" rx="1" fill="var(--muted)" opacity=".5"/><rect x="212" y="87.73571911914803" width="2" height="10.528561761703926" rx="1" fill="var(--muted)" opacity=".5"/><rect x="215.4" y="89.01277899377914" width="2" height="7.974442012441736" rx="1" fill="var(--muted)" opacity=".5"/><rect x="218.79999999999998" y="85.57396928213466" width="2" height="14.852061435730691" rx="1" fill="var(--muted)" opacity=".5"/><rect x="222.2" y="81.5439065099965" width="2" height="22.912186980006986" rx="1" fill="var(--muted)" opacity=".5"/><rect x="225.6" y="87.18067109972725" width="2" height="11.638657800545502" rx="1" fill="var(--muted)" opacity=".5"/><rect x="229" y="82.38040884883313" width="2" height="21.239182302333734" rx="1" fill="var(--muted)" opacity=".5"/><rect x="232.4" y="77.59622898517598" width="2" height="30.807542029648033" rx="1" fill="var(--muted)" opacity=".5"/><rect x="235.79999999999998" y="86.05554789722454" width="2" height="13.888904205550924" rx="1" fill="var(--muted)" opacity=".5"/><rect x="239.2" y="81.33992814154024" width="2" height="23.320143716919514" rx="1" fill="var(--muted)" opacity=".5"/><rect x="242.6" y="76.92031925505495" width="2" height="32.15936148989012" rx="1" fill="var(--muted)" opacity=".5"/><rect x="246" y="86.02451214579213" width="2" height="13.95097570841575" rx="1" fill="var(--muted)" opacity=".5"/><rect x="249.4" y="82.63415380655292" width="2" height="20.731692386894178" rx="1" fill="var(--muted)" opacity=".5"/><rect x="252.79999999999998" y="79.71079035241458" width="2" height="26.57841929517084" rx="1" fill="var(--muted)" opacity=".5"/><rect x="256.2" y="87.20446598567952" width="2" height="11.591068028640947" rx="1" fill="var(--muted)" opacity=".5"/><rect x="259.6" y="85.84717731083445" width="2" height="14.305645378331084" rx="1" fill="var(--muted)" opacity=".5"/><rect x="263" y="85.27376268456608" width="2" height="15.452474630867844" rx="1" fill="var(--muted)" opacity=".5"/><rect x="266.4" y="89.38455339222034" width="2" height="7.230893215559318" rx="1" fill="var(--muted)" opacity=".5"/><rect x="269.8" y="90.09381837021638" width="2" height="5.812363259567244" rx="1" fill="var(--muted)" opacity=".5"/><rect x="273.2" y="88.79994732936514" width="2" height="8.400105341269724" rx="1" fill="var(--muted)" opacity=".5"/><rect x="276.59999999999997" y="88.94266820307593" width="2" height="8.114663593848164" rx="1" fill="var(--muted)" opacity=".5"/><rect x="280" y="86.73702616229671" width="2" height="12.525947675406567" rx="1" fill="var(--muted)" opacity=".5"/><rect x="283.4" y="82.27637249471856" width="2" height="21.44725501056289" rx="1" fill="var(--muted)" opacity=".5"/><rect x="286.8" y="86.4635814997161" width="2" height="13.0728370005678" rx="1" fill="var(--muted)" opacity=".5"/><rect x="290.2" y="83.69072699228535" width="2" height="18.61854601542931" rx="1" fill="var(--muted)" opacity=".5"/><rect x="293.59999999999997" y="77.82623383444795" width="2" height="30.34753233110412" rx="1" fill="var(--muted)" opacity=".5"/><rect x="297" y="84.86653375904484" width="2" height="16.266932481910317" rx="1" fill="var(--muted)" opacity=".5"/><rect x="300.4" y="82.48375072592687" width="2" height="21.032498548146275" rx="1" fill="var(--muted)" opacity=".5"/><rect x="303.8" y="76.59531412110955" width="2" height="32.809371757780895" rx="1" fill="var(--muted)" opacity=".5"/><rect x="307.2" y="84.65134157704424" width="2" height="16.69731684591153" rx="1" fill="var(--muted)" opacity=".5"/><rect x="310.59999999999997" y="83.33549748175" width="2" height="19.3290050365" rx="1" fill="var(--muted)" opacity=".5"/><text x="8" y="138" fill="var(--ink)" font-size="10">Track C</text><rect x="8" y="150.2023825328445" width="2" height="15.595234934310996" rx="1" fill="var(--muted)" opacity=".5"/><rect x="11.4" y="149.03905510972052" width="2" height="17.921889780558978" rx="1" fill="var(--muted)" opacity=".5"/><rect x="14.8" y="154.69088482015425" width="2" height="6.618230359691507" rx="1" fill="var(--muted)" opacity=".5"/><rect x="18.2" y="145.3061488680457" width="2" height="25.38770226390859" rx="1" fill="var(--muted)" opacity=".5"/><rect x="21.6" y="145.12334398553327" width="2" height="25.75331202893347" rx="1" fill="var(--muted)" opacity=".5"/><rect x="25" y="154.610688264054" width="2" height="6.778623471892011" rx="1" fill="var(--muted)" opacity=".5"/><rect x="28.4" y="143.06541454401412" width="2" height="29.86917091197178" rx="1" fill="var(--muted)" opacity=".5"/><rect x="31.8" y="143.79374397798924" width="2" height="28.41251204402155" rx="1" fill="var(--muted)" opacity=".5"/><rect x="35.2" y="154.8229759448597" width="2" height="6.3540481102805995" rx="1" fill="var(--muted)" opacity=".5"/><rect x="38.599999999999994" y="144.00493353197277" width="2" height="27.99013293605446" rx="1" fill="var(--muted)" opacity=".5"/><rect x="42" y="145.45248627739062" width="2" height="25.095027445218783" rx="1" fill="var(--muted)" opacity=".5"/><rect x="45.4" y="155.15800374720703" width="2" height="5.6839925055859215" rx="1" fill="var(--muted)" opacity=".5"/><rect x="48.8" y="147.83274376564867" width="2" height="20.33451246870267" rx="1" fill="var(--muted)" opacity=".5"/><rect x="52.199999999999996" y="149.73579426884177" width="2" height="16.528411462316445" rx="1" fill="var(--muted)" opacity=".5"/><rect x="55.6" y="155.42724698882455" width="2" height="5.145506022350873" rx="1" fill="var(--muted)" opacity=".5"/><rect x="59" y="153.52820333201618" width="2" height="8.943593335967641" rx="1" fill="var(--muted)" opacity=".5"/><rect x="62.4" y="155.4079744997771" width="2" height="5.184051000445777" rx="1" fill="var(--muted)" opacity=".5"/><rect x="65.8" y="155.49780314277245" width="2" height="5.004393714455106" rx="1" fill="var(--muted)" opacity=".5"/><rect x="69.19999999999999" y="151.38537574548815" width="2" height="13.229248509023712" rx="1" fill="var(--muted)" opacity=".5"/><rect x="72.6" y="149.45933901467401" width="2" height="17.081321970651985" rx="1" fill="var(--muted)" opacity=".5"/><rect x="76" y="155.34270599943173" width="2" height="5.31458800113653" rx="1" fill="var(--muted)" opacity=".5"/><rect x="79.39999999999999" y="146.45644112540737" width="2" height="23.08711774918529" rx="1" fill="var(--muted)" opacity=".5"/><rect x="82.8" y="144.95184745128202" width="2" height="26.096305097435984" rx="1" fill="var(--muted)" opacity=".5"/><rect x="86.2" y="155.05010518155453" width="2" height="5.8997896368909535" rx="1" fill="var(--muted)" opacity=".5"/><rect x="89.6" y="143.90961971591864" width="2" height="28.18076056816273" rx="1" fill="var(--muted)" opacity=".5"/><rect x="93" y="143.07518290966414" width="2" height="29.849634180671714" rx="1" fill="var(--muted)" opacity=".5"/><rect x="96.39999999999999" y="154.788376787727" width="2" height="6.423246424546004" rx="1" fill="var(--muted)" opacity=".5"/><rect x="99.8" y="144.34031826055323" width="2" height="27.319363478893536" rx="1" fill="var(--muted)" opacity=".5"/><rect x="103.2" y="144.3603297003853" width="2" height="27.27934059922937" rx="1" fill="var(--muted)" opacity=".5"/><rect x="106.6" y="154.7392445439969" width="2" height="6.5215109120062165" rx="1" fill="var(--muted)" opacity=".5"/><rect x="110" y="147.5759605723004" width="2" height="20.84807885539921" rx="1" fill="var(--muted)" opacity=".5"/><rect x="113.39999999999999" y="148.5303212213072" width="2" height="18.939357557385613" rx="1" fill="var(--muted)" opacity=".5"/><rect x="116.8" y="155.02210478614248" width="2" height="5.9557904277150415" rx="1" fill="var(--muted)" opacity=".5"/><rect x="120.2" y="152.73608085876455" width="2" height="10.527838282470892" rx="1" fill="var(--muted)" opacity=".5"/><rect x="123.6" y="154.558297108892" width="2" height="6.88340578221603" rx="1" fill="var(--muted)" opacity=".5"/><rect x="127" y="155.3636323045582" width="2" height="5.272735390883589" rx="1" fill="var(--muted)" opacity=".5"/><rect x="130.39999999999998" y="152.52819139492698" width="2" height="10.943617210146044" rx="1" fill="var(--muted)" opacity=".5"/><rect x="133.8" y="150.07881044518592" width="2" height="15.842379109628155" rx="1" fill="var(--muted)" opacity=".5"/><rect x="137.2" y="154.55652400468742" width="2" height="6.88695199062516" rx="1" fill="var(--muted)" opacity=".5"/><rect x="140.6" y="147.6803699661792" width="2" height="20.63926006764161" rx="1" fill="var(--muted)" opacity=".5"/><rect x="144" y="145.01385026802294" width="2" height="25.97229946395413" rx="1" fill="var(--muted)" opacity=".5"/><rect x="147.4" y="153.80219901783718" width="2" height="8.395601964325628" rx="1" fill="var(--muted)" opacity=".5"/><rect x="150.79999999999998" y="144.92364058488747" width="2" height="26.15271883022507" rx="1" fill="var(--muted)" opacity=".5"/><rect x="154.2" y="142.56873698176508" width="2" height="30.86252603646981" rx="1" fill="var(--muted)" opacity=".5"/><rect x="157.6" y="153.3803708802705" width="2" height="9.239258239458994" rx="1" fill="var(--muted)" opacity=".5"/><rect x="161" y="144.9011436227747" width="2" height="26.19771275445058" rx="1" fill="var(--muted)" opacity=".5"/><rect x="164.4" y="143.40827359908505" width="2" height="29.18345280182989" rx="1" fill="var(--muted)" opacity=".5"/><rect x="167.79999999999998" y="153.51107312570426" width="2" height="8.97785374859151" rx="1" fill="var(--muted)" opacity=".5"/><rect x="171.2" y="147.54645707913164" width="2" height="20.90708584173673" rx="1" fill="var(--muted)" opacity=".5"/><rect x="174.6" y="147.35945668470515" width="2" height="21.28108663058968" rx="1" fill="var(--muted)" opacity=".5"/><rect x="178" y="154.26981239578632" width="2" height="7.46037520842736" rx="1" fill="var(--muted)" opacity=".5"/><rect x="181.4" y="152.11889364131716" width="2" height="11.76221271736566" rx="1" fill="var(--muted)" opacity=".5"/><rect x="184.79999999999998" y="153.44536334502018" width="2" height="9.109273309959658" rx="1" fill="var(--muted)" opacity=".5"/><rect x="188.2" y="155.45935091009096" width="2" height="5.081298179818075" rx="1" fill="var(--muted)" opacity=".5"/><rect x="191.6" y="153.59007959102533" width="2" height="8.819840817949363" rx="1" fill="var(--muted)" opacity=".5"/><rect x="195" y="150.87246434028916" width="2" height="14.25507131942167" rx="1" fill="var(--muted)" opacity=".5"/><rect x="198.4" y="153.97376845681697" width="2" height="8.05246308636605" rx="1" fill="var(--muted)" opacity=".5"/><rect x="201.79999999999998" y="148.936600652657" width="2" height="18.126798694685977" rx="1" fill="var(--muted)" opacity=".5"/><rect x="205.2" y="145.30349557424714" width="2" height="25.393008851505734" rx="1" fill="var(--muted)" opacity=".5"/><rect x="208.6" y="152.68283542723583" width="2" height="10.63432914552836" rx="1" fill="var(--muted)" opacity=".5"/><rect x="212" y="146.0754090876065" width="2" height="23.84918182478703" rx="1" fill="var(--muted)" opacity=".5"/><rect x="215.4" y="142.2890920509434" width="2" height="31.421815898113238" rx="1" fill="var(--muted)" opacity=".5"/><rect x="218.79999999999998" y="151.99541351986457" width="2" height="12.00917296027086" rx="1" fill="var(--muted)" opacity=".5"/><rect x="222.2" y="145.67225197432964" width="2" height="24.655496051340737" rx="1" fill="var(--muted)" opacity=".5"/><rect x="225.6" y="142.6280455069964" width="2" height="30.743908986007206" rx="1" fill="var(--muted)" opacity=".5"/><rect x="229" y="152.19494518223382" width="2" height="11.610109635532357" rx="1" fill="var(--muted)" opacity=".5"/><rect x="232.4" y="147.74960004529908" width="2" height="20.50079990940185" rx="1" fill="var(--muted)" opacity=".5"/><rect x="235.79999999999998" y="146.26440792639164" width="2" height="23.47118414721671" rx="1" fill="var(--muted)" opacity=".5"/><rect x="239.2" y="153.3394647574104" width="2" height="9.32107048517918" rx="1" fill="var(--muted)" opacity=".5"/><rect x="242.6" y="151.70125535458925" width="2" height="12.597489290821512" rx="1" fill="var(--muted)" opacity=".5"/><rect x="246" y="152.29409067786162" width="2" height="11.411818644276792" rx="1" fill="var(--muted)" opacity=".5"/><rect x="249.4" y="155.21913295682856" width="2" height="5.561734086342865" rx="1" fill="var(--muted)" opacity=".5"/><rect x="252.79999999999998" y="154.53304466765056" width="2" height="6.933910664698885" rx="1" fill="var(--muted)" opacity=".5"/><rect x="256.2" y="151.8095137451961" width="2" height="12.380972509607798" rx="1" fill="var(--muted)" opacity=".5"/><rect x="259.6" y="153.6108193737456" width="2" height="8.778361252508763" rx="1" fill="var(--muted)" opacity=".5"/><rect x="263" y="150.18281045030864" width="2" height="15.634379099382755" rx="1" fill="var(--muted)" opacity=".5"/><rect x="266.4" y="145.80741208572059" width="2" height="24.385175828558836" rx="1" fill="var(--muted)" opacity=".5"/><rect x="269.8" y="151.72496121905385" width="2" height="12.55007756189229" rx="1" fill="var(--muted)" opacity=".5"/><rect x="273.2" y="147.32836245516893" width="2" height="21.343275089662143" rx="1" fill="var(--muted)" opacity=".5"/><rect x="276.59999999999997" y="142.24347803700968" width="2" height="31.513043925980654" rx="1" fill="var(--muted)" opacity=".5"/><rect x="280" y="150.6751641458778" width="2" height="14.649671708244407" rx="1" fill="var(--muted)" opacity=".5"/><rect x="283.4" y="146.63155556058948" width="2" height="22.736888878821052" rx="1" fill="var(--muted)" opacity=".5"/><rect x="286.8" y="142.04575259322175" width="2" height="31.908494813556487" rx="1" fill="var(--muted)" opacity=".5"/><rect x="290.2" y="150.8313020013965" width="2" height="14.33739599720702" rx="1" fill="var(--muted)" opacity=".5"/><rect x="293.59999999999997" y="148.1830424667861" width="2" height="19.633915066427814" rx="1" fill="var(--muted)" opacity=".5"/><rect x="297" y="145.28393701914706" width="2" height="25.432125961705896" rx="1" fill="var(--muted)" opacity=".5"/><rect x="300.4" y="152.2606449590001" width="2" height="11.478710081999765" rx="1" fill="var(--muted)" opacity=".5"/><rect x="303.8" y="151.5011207709907" width="2" height="12.997758458018582" rx="1" fill="var(--muted)" opacity=".5"/><rect x="307.2" y="151.1466583699954" width="2" height="13.70668326000916" rx="1" fill="var(--muted)" opacity=".5"/><rect x="310.59999999999997" y="154.68349282154307" width="2" height="6.633014356913884" rx="1" fill="var(--muted)" opacity=".5"/><rect x="78" y="8" width="72" height="39" rx="10" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><rect x="182" y="73" width="65" height="39" rx="10" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><rect x="42" y="138" width="89" height="39" rx="10" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 3" fill="none"/></svg></figure><p><strong>Mark + speak:</strong> Temporarily indicate passages across multiple recordings without having to remember their timestamps or possess the musical vocabulary to describe what you hear.</p></section><section class="scene"><h3>4. Shape an experience that adapts to the room</h3><div class="small-label">18:40 · Defining the evening&#39;s progression</div><p class="quote">“Bring the energy up when people arrive, then give the conversation room to breathe.”</p><figure class="diagram" aria-label="Shape an experience that adapts to the room"><svg role="img" aria-label="Sketch of higher energy at arrival, lower during dinner" viewBox="0 0 340 158"><text x="10" y="14" font-size="11" fill="var(--muted)">Desired energy</text><path d="M30 35H330" stroke="var(--line)"/><path d="M30 60H330" stroke="var(--line)"/><path d="M30 85H330" stroke="var(--line)"/><path d="M30 110H330" stroke="var(--line)"/><path d="M30 110Q80 108 135 43Q175 15 215 68Q265 84 330 80" stroke="var(--blue)" stroke-width="2.8" fill="none" stroke-linecap="round"/><g font-size="11" fill="var(--ink)"><text x="30" y="137">Cooking</text><text x="160" y="137" text-anchor="middle">Arrival</text><text x="330" y="137" text-anchor="end">Dinner</text></g><text x="180" y="152" text-anchor="middle" font-size="10" fill="var(--muted)">Stages, not clock time</text></svg><div class="panel"><label class="check"><input type="checkbox" id="ambient" checked> Adapt to conversation</label><fieldset id="room"><legend>Simulate changes in the room</legend><label class="check"><input type="radio" name="room" value="quiet" > Nobody is talking</label><label class="check"><input type="radio" name="room" value="comfortable" checked> Comfortable conversation</label><label class="check"><input type="radio" name="room" value="strained" > People are struggling to hear</label><label class="check"><input type="radio" name="room" value="laughter" > Everyone bursts into laughter</label></fieldset><div class="between"><b>Music level</b><output id="vol">50%</output></div><div class="meter" aria-hidden="true"><div id="fill"></div></div><p id="selection" aria-live="polite">Music at a comfortable conversational level.</p><div id="error" class="warning" hidden><b>Misinterpretation</b><p>The system mistook laughter for difficulty hearing and lowered the music.</p><button type="button" id="correct">That was laughter. Restore the volume.</button></div><p class="status" id="correction" aria-live="polite"></p></div></figure><p><strong>Draw + speak + ambient context:</strong> You sketch a desired energy trajectory across stages of the evening without having to determine when each begins or ends. With permission, the system can sense when music competes with conversation and adapt accordingly. If it mistakes laughter for difficulty hearing, you can correct the interpretation. Ambient sensing supplies context, not new instructions. Managing the acoustic environment need not require transcribing or retaining private conversations.</p></section><section class="scene"><h3>5. Make a precise change directly</h3><div class="small-label">18:45 · Preparing the queue</div><figure class="diagram" aria-label="Make a precise change directly"><div class="panel"><fieldset id="queue"><legend>Queue</legend><label class="check track" data-track="0"><input type="checkbox" value="0" > Track A</label><label class="check track" data-track="1"><input type="checkbox" value="1" checked> Track B</label><label class="check track" data-track="2"><input type="checkbox" value="2" checked> Track C</label><label class="check track" data-track="3"><input type="checkbox" value="3" > Track D</label><label class="check track" data-track="4"><input type="checkbox" value="4" > Track E</label></fieldset><div class="between"><small id="count">2 selected</small><button type="button" id="remove">Remove selected</button></div><p class="small-label">Desktop: Shift + Click selects a range; Delete removes it.</p><button type="button" id="undo" hidden>Undo removal</button><p id="queue-status" class="status" aria-live="polite"></p></div></figure><p><strong>Touch or click + keyboard:</strong> When you know precisely which objects to change, executing an operation directly can be faster than explaining it. Agent-first does not mean agent-mediated. Familiar, deterministic controls remain valuable.</p></section><section class="scene"><h3>6. Bring the physical world into the session</h3><div class="small-label">19:00 · A friend is browsing your records</div><p class="quote">“Can you build on some of these?”</p><figure class="diagram" aria-label="Bring the physical world into the session"><div class="record-shelf" aria-hidden="true"><div class="record a0"><span></span></div><div class="record a1"><span></span></div><div class="record a2"><span></span></div><div class="record a0"><span></span></div><div class="record a1"><span></span></div></div><div class="down" aria-hidden="true">↓</div><div class="panel"><b>Recognizable albums and artists</b><p class="note-caption">Compare identified records with the listening session. Propose relevant additions.</p></div></figure><p><strong>Show + speak:</strong> Capturing the collection is easier than identifying and listing its constituent records. Speech establishes what to do with that information.</p></section><section class="scene"><h3>7. Interact without interrupting another activity</h3><div class="small-label">19:10 · Cooking</div><figure class="diagram" aria-label="Interact without interrupting another activity"><div class="two"><div class="panel"><h4>Gesture</h4><svg role="img" aria-label="A hand movement lowers the volume" viewBox="0 0 160 86"><path d="M25 15V66m-6-7 6 7 6-7" stroke="var(--blue)" stroke-width="2" fill="none"/><path d="M55 42h70" stroke="var(--line)" stroke-width="5"/><circle cx="80" cy="42" r="6" fill="var(--blue)"/><text x="90" y="65" text-anchor="middle" font-size="11" fill="var(--ink)">Volume</text></svg><small>Hands occupied while cooking.</small></div><div class="panel"><h4>Look + speak</h4><svg role="img" aria-label="Gaze towards upcoming track identifies subject of question" viewBox="0 0 160 86"><path d="M6 27Q23 8 40 27Q23 46 6 27Z" stroke="var(--muted)" fill="none"/><circle cx="23" cy="27" r="5" fill="var(--blue)"/><path d="M40 27L91 48" stroke="var(--blue)" stroke-dasharray="4 3"/><rect x="91" y="33" width="65" height="30" rx="3" stroke="var(--blue)" fill="var(--white)"/><text x="123" y="51" text-anchor="middle" font-size="10" fill="var(--ink)">Up next</text></svg><small>“Who produced that one?”</small></div></div></figure><p><strong>Gesture; look + speak:</strong> Lower the volume with a hand movement while cooking, without touching the display or speaking over the music. Look at an upcoming track on an eye-tracking-enabled display and ask, “Who produced that one?” Your hands are occupied. The circumstances make contactless interaction and attention-based references useful.</p></section><section class="scene"><h3>8. Adapt to a quieter environment</h3><div class="small-label">22:15 · Cleaning up after dinner</div><figure class="diagram" aria-label="Adapt to a quieter environment"><div class="panel"><div class="small-label">Silent speech recognition · explicitly enabled</div><p>Headphones on · hands occupied · quiet room</p><p class="quote">“Keep playing music like the last two tracks for another twenty minutes.”</p></div></figure><p><strong>Mouth silently:</strong> Wearing headphones while washing dishes, you want to express a relatively complex request without touching a device or disturbing someone resting nearby.</p></section><section class="scene"><h3>9. Teach the system what made the evening work</h3><div class="small-label">22:30 · The evening ends</div><p class="quote">“This worked really well. Remember how the music changed throughout the evening for next time.”</p><figure class="diagram" aria-label="Teach the system what made the evening work"><div class="session"><b>Friday evening</b><div class="track"><span><b>Cooking</b><br><small>Warm and soulful</small></span></div><div class="track"><span><b>Guests arriving</b><br><small>Rhythmic and energetic</small></span></div><div class="track"><span><b>Dinner</b><br><small>Instrumental and unobtrusive</small></span></div><div class="track"><span><b>After dinner</b><br><small>Relaxed</small></span></div><button type="button" id="save">Save as a listening pattern</button><p class="status" id="saved" aria-live="polite"></p></div></figure><p><strong>Demonstrate + explain:</strong> Rather than saving only a static playlist, you teach the system a reusable pattern based on what happened and why it worked. Demonstration combines modalities. The specific recordings may change, while the intended experience remains consistent.</p></section><h2>Adaptive representations</h2><p>Throughout the evening, the same listening session takes different forms according to what the person is trying to accomplish.</p><figure class="diagram" aria-label="One listening session viewed as a queue, waveform, energy curve or constraints"><div class="node accent"><strong>The listening session</strong><br><small>Tracks · Sequence · Preferences · Constraints · Context</small></div><div class="down" aria-hidden="true">↓</div><div class="views"><div class="node">Queue</div><div class="node">Waveform</div><div class="node">Energy curve</div><div class="node">Constraints</div></div></figure><p>The established conceptual model of a music service remains useful. Tracks, artists, albums, queues and playlists do not disappear. The person no longer needs to navigate a predetermined hierarchy of features to assemble an experience.</p><p>The interface is adaptive, but the underlying work is continuous.</p><h2>Evoking modalities</h2><p>People should not have to select an input mode every time their intention changes.</p><ul><li>Movable objects should be directly manipulable.</li><li>Precisely specifiable values should be editable in place.</li><li>Temporary marks and persistent drawings should be distinguishable through conventions such as hold-to-mark, fading ink and anchored strokes.</li><li>Sensor availability and activation should be visible.</li><li>Essential outcomes should be accessible through alternative modalities.</li></ul><p>Use context to interpret inputs together, but resolve ambiguity in proportion to the consequences of being wrong.</p><p>Remove a track with immediate feedback and undo. Seek explicit authorization before making a purchase or changing a paid subscription.</p><h2>Design principles</h2><h3>Architecture</h3><ol><li><b>Organize around the work.</b> Adapt representations and controls to what the person is trying to accomplish. Coordinate changes across dependent parts of the work.</li><li><b>Choose the output independently of the input.</b> A spoken question may be best answered by a waveform, map or comparison table.</li></ol><h3>Interaction</h3><ol><li><b>Fit the interaction to the intention, situation and person&#39;s abilities.</b> Let people combine and switch modalities without interrupting their thinking.</li><li><b>Preserve productive interaction.</b> Retain direct human control wherever it contributes to discovery, judgment, precision or enjoyment.</li></ol><h3>Intelligence</h3><ol><li><b>Interpret and adapt within established boundaries.</b> Combine intentional inputs with relevant context. Make interpretations and consequences visible, correctable and, where possible, reversible.</li><li><b>Separate interpretation from authorization.</b> Attention, expression and exploration do not, by themselves, constitute permission to execute consequential actions.</li></ol><p><strong>The work determines the interface. The intention and situation determine the interaction. Intelligence coordinates execution.</strong></p><p>The objective is not to replace one interface with another. It is to eliminate unnecessary translation between human intention and computer operations while preserving the interactions through which people discover what they want.</p></article><aside class="related-thinking" aria-label="Related thinking"><h2>Related thinking</h2><ul><li><a target="_top" href="/notes/n/navigate-the-work-not-the-application/">Navigate the Work, Not the Application</a></li><li><a target="_top" href="/notes/n/making-complexity-work-making-complexity-work-20261223/">Making Complexity Work</a></li><li><a target="_top" href="/notes/n/from-intention-to-verifiable-behavior/">From intention to verifiable behavior</a></li></ul></aside></main><footer><div class="wrap">© 2026 Matt Lane</div></footer><script>(()=>{const $=id=>document.getElementById(id);const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');const scrub=$('scrub');function scrubUpdate(){const n=Number(scrub.value);$('time').textContent=fmt(n);$('playhead').setAttribute('x1',n/240*320);$('playhead').setAttribute('x2',n/240*320)}scrub.addEventListener('input',scrubUpdate);scrubUpdate();$('ref').addEventListener('click',()=>{$('passage').textContent='Passage at '+fmt(Number(scrub.value))+' selected.'});let corrected=false;function ambientUpdate(){const enabled=$('ambient').checked;const room=document.querySelector('input[name=room]:checked').value;$('room').disabled=!enabled;const volume=!enabled?65:room==='quiet'?70:room==='comfortable'||corrected?50:30;$('vol').textContent=volume+'%';$('fill').style.width=volume+'%';$('selection').textContent=!enabled?'Follow the original preferences.':room==='quiet'?'Soulful and energetic.':room==='comfortable'||corrected?'Music at a comfortable conversational level.':'Favor unobtrusive instrumental music.';$('error').hidden=!enabled||room!=='laughter'||corrected;$('correction').textContent=enabled&&room==='laughter'&&corrected?'Volume restored. Interpretation corrected for this event.':''}document.querySelectorAll('input[name=room],#ambient').forEach(el=>el.addEventListener('change',()=>{corrected=false;ambientUpdate()}));$('correct').addEventListener('click',()=>{corrected=true;ambientUpdate()});ambientUpdate();const items=Array.from(document.querySelectorAll('[data-track]'));let prior=[],last=-1;const active=()=>items.filter(el=>!el.hidden&&el.querySelector('input').checked);function queueUpdate(){$('count').textContent=active().length+' selected';$('remove').disabled=!active().length;$('undo').hidden=!prior.length}items.forEach((el,i)=>{const inp=el.querySelector('input');inp.addEventListener('click',e=>{if(e.shiftKey&&last>=0){items.slice(Math.min(i,last),Math.max(i,last)+1).forEach(row=>{if(!row.hidden)row.querySelector('input').checked=true})}last=i;queueUpdate()});inp.addEventListener('change',queueUpdate)});function remove(){const chosen=active();if(!chosen.length)return;prior=chosen;chosen.forEach(el=>{el.hidden=true;el.querySelector('input').checked=false});$('queue-status').textContent=chosen.length+' removed from proposal.';queueUpdate();$('remove').disabled?$('undo').focus():$('remove').focus()}$('remove').addEventListener('click',remove);$('queue').addEventListener('keydown',e=>{if(e.key==='Delete'){e.preventDefault();remove()}});$('undo').addEventListener('click',()=>{prior.forEach(el=>{el.hidden=false;el.querySelector('input').checked=true});prior=[];$('queue-status').textContent='Removal undone.';queueUpdate();$('remove').focus()});queueUpdate();$('save').addEventListener('click',()=>{$('save').disabled=true;$('save').textContent='Pattern saved in this simulation';$('saved').textContent='Illustrative pattern saved for this session only.'})})();</script></body></html>
+</style></head>
+<body data-note-category="products">
+<noscript><style>
+.notice,button,.wave input,.pin input,#receipt,#reason,.actions,#queue small,.panel figcaption{display:none}
+label,input{pointer-events:none}
+</style></noscript>
+<header class="top"><div class="wrap topin"><a class="brand" target="_top" href="/notes/">Matt Lane · Notes</a><a class="back" target="_top" href="/notes/">← All notes</a></div></header>
+<main class="wrap">
+<div class="meta"><time datetime="2026-12-24">2026-12-24</time> · <span class="category-name">Products &amp; systems</span></div>
+<h1>Designing the Multimodal Interface</h1>
+<article class="body">
+<div class="opening">
+<p class="lead">The hard part of “Play more like this” is the word “this.”</p>
+<p>Do I mean the song? The singer’s phrasing? The sound of the bass just before she comes in?</p>
+<p>I might scrub back through the song three times before I know. I’d like to keep that part. The player already knows where I stopped.</p>
+<p class="test"><strong>If you remove an interaction, do you spare someone a chore or take away a chance to discover what they want?</strong></p>
+</div>
+<h2>One Friday evening</h2>
+<p class="intro">Imagine a version of Spotify where you plan the music for dinner with friends. You start by talking. The listening session becomes the interface.</p>
+<div class="notice">Try the controls below. These examples use no audio or sensors.</div>
+<section class="scene" aria-labelledby="scene1">
+<div class="story"><div class="stamp"><time datetime="18:00">18:00</time><span>Speak</span></div>
+<h3 id="scene1">Start with the occasion</h3>
+<p class="words">“Something soulful while I cook. Pick it up a little when people get here.”</p>
+<p>You can describe the atmosphere long before you can name the songs. The player assembles a queue.</p>
+</div>
+<figure class="photo">
+<div class="shot cook"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="A host prepares dinner in a kitchen beside a turntable and speaker at dusk."></div>
+<figcaption><span class="tag">Now playing</span><strong>Low Light</strong><span class="sub">Kitchen</span></figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene2">
+<div class="story"><div class="stamp"><time datetime="18:15">18:15</time><span>Scrub + speak</span></div>
+<h3 id="scene2">Find the sound</h3>
+<p>You catch the tail end of a bass line. You drag back through the track, overshoot, then inch forward until you hear it again.</p>
+<p class="words">“More music with this kind of bass.”</p>
+<p>Your finger supplies the example. Your voice tells the player what to do with it.</p>
+</div>
+<figure class="panel">
+<div class="pair"><strong>Low Light</strong><output id="span" for="scrub">1:44–1:52</output></div>
+<div class="wave"><svg aria-hidden="true" viewBox="0 0 360 68" preserveAspectRatio="none"><path d="M1.5 22v24 M4.5 15v38 M7.5 13v42 M10.5 11v46 M13.5 13v42 M16.5 5v58 M19.5 18v32 M22.5 22v24 M25.5 22v24 M28.5 22v24 M31.5 20v28 M34.5 19v30 M37.5 20v28 M40.5 17v34 M43.5 19v30 M46.5 19v30 M49.5 27v14 M52.5 31v6 M55.5 32v4 M58.5 32v4 M61.5 32v4 M64.5 30v8 M67.5 25v18 M70.5 23v22 M73.5 23v22 M76.5 14v40 M79.5 13v42 M82.5 19v30 M85.5 16v36 M88.5 20v28 M91.5 11v46 M94.5 8v52 M97.5 4v60 M100.5 2v64 M103.5 8v52 M106.5 2v64 M109.5 2v64 M112.5 2v64 M115.5 12v44 M118.5 20v28 M121.5 18v32 M124.5 25v18 M127.5 21v26 M130.5 26v16 M133.5 21v26 M136.5 20v28 M139.5 24v20 M142.5 22v24 M145.5 25v18 M148.5 29v10 M151.5 29v10 M154.5 31v6 M157.5 29v10 M160.5 28v12 M163.5 26v16 M166.5 18v32 M169.5 18v32 M172.5 6v56 M175.5 14v40 M178.5 17v34 M181.5 17v34 M184.5 18v32 M187.5 15v38 M190.5 19v30 M193.5 20v28 M196.5 14v40 M199.5 21v26 M202.5 19v30 M205.5 14v40 M208.5 18v32 M211.5 28v12 M214.5 32v4 M217.5 32v4 M220.5 32v4 M223.5 32v4 M226.5 32v4 M229.5 32v4 M232.5 30v8 M235.5 27v14 M238.5 25v18 M241.5 23v22 M244.5 26v16 M247.5 23v22 M250.5 21v26 M253.5 21v26 M256.5 24v20 M259.5 13v42 M262.5 8v52 M265.5 16v36 M268.5 7v54 M271.5 2v64 M274.5 2v64 M277.5 4v60 M280.5 15v38 M283.5 18v32 M286.5 18v32 M289.5 25v18 M292.5 21v26 M295.5 24v20 M298.5 16v36 M301.5 17v34 M304.5 23v22 M307.5 25v18 M310.5 26v16 M313.5 27v14 M316.5 30v8 M319.5 29v10 M322.5 24v20 M325.5 22v24 M328.5 9v50 M331.5 5v58 M334.5 2v64 M337.5 3v62 M340.5 3v62 M343.5 13v42 M346.5 11v46 M349.5 14v40 M352.5 14v40 M355.5 19v30 M358.5 5v58" stroke="currentColor" stroke-width="1.9"/></svg>
+<div id="band" style="left:43.333%"></div>
+<input aria-label="Start of eight-second passage in Low Light" id="scrub" type="range" min="0" max="232" value="104" step="1">
+</div>
+<div class="axis"><span>0:00</span><span>4:00</span></div>
+<figcaption>Drag to choose eight seconds. Watch the first mark below move with you.</figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene3">
+<div class="story"><div class="stamp"><time datetime="18:25">18:25</time><span>Mark + speak</span></div>
+<h3 id="scene3">Compare three passages</h3>
+<p>You circle passages in three tracks with a pen. “Whatever these have in common, I want more of that.”</p>
+<p>Do you mean the roundness of the bass or the offbeat rhythm? Pick one and the circles fade.</p>
+</div>
+<div class="panel" id="compare">
+<div class="tag">Three passages</div>
+<div class="sample"><span>Low Light</span><div class="mini"><svg aria-hidden="true" viewBox="0 0 360 68" preserveAspectRatio="none"><path d="M1.5 22v24 M4.5 15v38 M7.5 13v42 M10.5 11v46 M13.5 13v42 M16.5 5v58 M19.5 18v32 M22.5 22v24 M25.5 22v24 M28.5 22v24 M31.5 20v28 M34.5 19v30 M37.5 20v28 M40.5 17v34 M43.5 19v30 M46.5 19v30 M49.5 27v14 M52.5 31v6 M55.5 32v4 M58.5 32v4 M61.5 32v4 M64.5 30v8 M67.5 25v18 M70.5 23v22 M73.5 23v22 M76.5 14v40 M79.5 13v42 M82.5 19v30 M85.5 16v36 M88.5 20v28 M91.5 11v46 M94.5 8v52 M97.5 4v60 M100.5 2v64 M103.5 8v52 M106.5 2v64 M109.5 2v64 M112.5 2v64 M115.5 12v44 M118.5 20v28 M121.5 18v32 M124.5 25v18 M127.5 21v26 M130.5 26v16 M133.5 21v26 M136.5 20v28 M139.5 24v20 M142.5 22v24 M145.5 25v18 M148.5 29v10 M151.5 29v10 M154.5 31v6 M157.5 29v10 M160.5 28v12 M163.5 26v16 M166.5 18v32 M169.5 18v32 M172.5 6v56 M175.5 14v40 M178.5 17v34 M181.5 17v34 M184.5 18v32 M187.5 15v38 M190.5 19v30 M193.5 20v28 M196.5 14v40 M199.5 21v26 M202.5 19v30 M205.5 14v40 M208.5 18v32 M211.5 28v12 M214.5 32v4 M217.5 32v4 M220.5 32v4 M223.5 32v4 M226.5 32v4 M229.5 32v4 M232.5 30v8 M235.5 27v14 M238.5 25v18 M241.5 23v22 M244.5 26v16 M247.5 23v22 M250.5 21v26 M253.5 21v26 M256.5 24v20 M259.5 13v42 M262.5 8v52 M265.5 16v36 M268.5 7v54 M271.5 2v64 M274.5 2v64 M277.5 4v60 M280.5 15v38 M283.5 18v32 M286.5 18v32 M289.5 25v18 M292.5 21v26 M295.5 24v20 M298.5 16v36 M301.5 17v34 M304.5 23v22 M307.5 25v18 M310.5 26v16 M313.5 27v14 M316.5 30v8 M319.5 29v10 M322.5 24v20 M325.5 22v24 M328.5 9v50 M331.5 5v58 M334.5 2v64 M337.5 3v62 M340.5 3v62 M343.5 13v42 M346.5 11v46 M349.5 14v40 M352.5 14v40 M355.5 19v30 M358.5 5v58" stroke="currentColor" stroke-width="1.9"/></svg><i style="left:45.000%" id="firstMark"></i></div><time id="firstTime">1:44</time></div>
+<div class="sample"><span>Window Seat</span><div class="mini"><svg aria-hidden="true" viewBox="0 0 360 68" preserveAspectRatio="none"><path d="M1.5 10v48 M4.5 8v52 M7.5 3v62 M10.5 2v64 M13.5 14v40 M16.5 12v44 M19.5 14v40 M22.5 20v28 M25.5 25v18 M28.5 29v10 M31.5 27v14 M34.5 22v24 M37.5 27v14 M40.5 25v18 M43.5 21v26 M46.5 27v14 M49.5 30v8 M52.5 32v4 M55.5 32v4 M58.5 32v4 M61.5 30v8 M64.5 24v20 M67.5 16v36 M70.5 14v40 M73.5 17v34 M76.5 6v56 M79.5 16v36 M82.5 16v36 M85.5 16v36 M88.5 9v50 M91.5 16v36 M94.5 8v52 M97.5 15v38 M100.5 14v40 M103.5 15v38 M106.5 2v64 M109.5 2v64 M112.5 18v32 M115.5 22v24 M118.5 28v12 M121.5 27v14 M124.5 30v8 M127.5 31v6 M130.5 26v16 M133.5 23v22 M136.5 21v26 M139.5 23v22 M142.5 17v34 M145.5 19v30 M148.5 22v24 M151.5 25v18 M154.5 19v30 M157.5 17v34 M160.5 15v38 M163.5 5v58 M166.5 7v54 M169.5 9v50 M172.5 13v42 M175.5 5v58 M178.5 10v48 M181.5 16v36 M184.5 15v38 M187.5 21v26 M190.5 28v12 M193.5 24v20 M196.5 28v12 M199.5 23v22 M202.5 25v18 M205.5 24v20 M208.5 26v16 M211.5 31v6 M214.5 32v4 M217.5 32v4 M220.5 32v4 M223.5 32v4 M226.5 31v6 M229.5 27v14 M232.5 25v18 M235.5 13v42 M238.5 20v28 M241.5 17v34 M244.5 20v28 M247.5 14v40 M250.5 20v28 M253.5 23v22 M256.5 22v24 M259.5 18v32 M262.5 11v46 M265.5 18v32 M268.5 18v32 M271.5 8v52 M274.5 14v40 M277.5 23v22 M280.5 26v16 M283.5 30v8 M286.5 31v6 M289.5 30v8 M292.5 29v10 M295.5 27v14 M298.5 24v20 M301.5 21v26 M304.5 18v32 M307.5 15v38 M310.5 19v30 M313.5 22v24 M316.5 26v16 M319.5 22v24 M322.5 13v42 M325.5 12v44 M328.5 2v64 M331.5 2v64 M334.5 5v58 M337.5 5v58 M340.5 9v50 M343.5 6v56 M346.5 19v30 M349.5 20v28 M352.5 15v38 M355.5 21v26 M358.5 14v40" stroke="currentColor" stroke-width="1.9"/></svg><i style="left:22.330%"></i></div><time>0:42</time></div>
+<div class="sample"><span>In Between</span><div class="mini"><svg aria-hidden="true" viewBox="0 0 360 68" preserveAspectRatio="none"><path d="M1.5 19v30 M4.5 10v48 M7.5 10v48 M10.5 14v40 M13.5 20v28 M16.5 19v30 M19.5 26v16 M22.5 32v4 M25.5 32v4 M28.5 32v4 M31.5 32v4 M34.5 31v6 M37.5 27v14 M40.5 28v12 M43.5 22v24 M46.5 26v16 M49.5 27v14 M52.5 29v10 M55.5 23v22 M58.5 23v22 M61.5 17v34 M64.5 14v40 M67.5 18v32 M70.5 9v50 M73.5 3v62 M76.5 11v46 M79.5 2v64 M82.5 10v48 M85.5 17v34 M88.5 11v46 M91.5 22v24 M94.5 13v42 M97.5 17v34 M100.5 15v38 M103.5 17v34 M106.5 16v36 M109.5 21v26 M112.5 25v18 M115.5 23v22 M118.5 30v8 M121.5 30v8 M124.5 31v6 M127.5 26v16 M130.5 20v28 M133.5 16v36 M136.5 10v48 M139.5 10v48 M142.5 6v56 M145.5 17v34 M148.5 13v42 M151.5 9v50 M154.5 19v30 M157.5 9v50 M160.5 7v54 M163.5 12v44 M166.5 11v46 M169.5 9v50 M172.5 11v46 M175.5 5v58 M178.5 19v30 M181.5 27v14 M184.5 31v6 M187.5 32v4 M190.5 32v4 M193.5 32v4 M196.5 32v4 M199.5 29v10 M202.5 26v16 M205.5 28v12 M208.5 26v16 M211.5 28v12 M214.5 30v8 M217.5 31v6 M220.5 31v6 M223.5 27v14 M226.5 18v32 M229.5 19v30 M232.5 10v48 M235.5 12v44 M238.5 15v38 M241.5 17v34 M244.5 7v54 M247.5 12v44 M250.5 20v28 M253.5 19v30 M256.5 20v28 M259.5 17v34 M262.5 14v40 M265.5 19v30 M268.5 13v42 M271.5 15v38 M274.5 22v24 M277.5 25v18 M280.5 31v6 M283.5 32v4 M286.5 32v4 M289.5 29v10 M292.5 28v12 M295.5 25v18 M298.5 11v46 M301.5 7v54 M304.5 10v48 M307.5 4v60 M310.5 18v32 M313.5 16v36 M316.5 16v36 M319.5 13v42 M322.5 16v36 M325.5 15v38 M328.5 8v52 M331.5 2v64 M334.5 2v64 M337.5 2v64 M340.5 11v46 M343.5 20v28 M346.5 18v32 M349.5 26v16 M352.5 28v12 M355.5 30v8 M358.5 28v12" stroke="currentColor" stroke-width="1.9"/></svg><i style="left:63.178%"></i></div><time>2:39</time></div>
+<fieldset><legend>What should carry over?</legend>
+<div class="choices">
+<label><input type="radio" name="quality" value="round bass tone" checked><span>Round bass tone</span></label>
+<label><input type="radio" name="quality" value="offbeat rhythm"><span>Offbeat rhythm</span></label>
+</div>
+</fieldset><div id="choice" role="status"></div></div>
+</section>
+
+<section class="scene" aria-labelledby="scene4">
+<div class="story"><div class="stamp"><time datetime="18:40">18:40</time><span>Draw + speak</span></div>
+<h3 id="scene4">Sketch the evening</h3>
+<p>With the same pen, sketch a gradual rise, a short peak as friends arrive and a long, low stretch over dinner.</p>
+<p class="words">“Follow this shape. I’ll tell you when we sit down.”</p>
+<p>This line stays. Raise the peak and the player picks livelier songs at the same volume.</p>
+</div>
+<figure class="panel">
+<div class="pair"><strong>Musical energy</strong><button type="button" id="reset" class="link">Reset sketch</button></div>
+<div class="curve" id="draw">
+<svg aria-hidden="true" viewBox="0 0 300 128" preserveAspectRatio="none">
+<path d="M0 14H300M0 64H300M0 114H300" stroke="#cec8b8" stroke-dasharray="3 3" fill="none"/>
+<path class="fill-curve" d="M0 99 L50 83 L150 29 L250 97 L300 97 V124 H0Z"/>
+<path class="line" d="M0 99 L50 83 L150 29 L250 97 L300 97"/>
+</svg>
+<label class="pin" style="left:16.6667%;top:62.500%"><input type="range" min="0" max="6" value="2" aria-label="Cooking energy"></label>
+<label class="pin" style="left:50.0000%;top:22.656%"><input type="range" min="0" max="6" value="5" aria-label="Arrivals energy"></label>
+<label class="pin" style="left:83.3333%;top:75.781%"><input type="range" min="0" max="6" value="1" aria-label="Dinner energy"></label>
+</div>
+<div class="stages"><span>Cooking<b>Easy</b></span><span>Arrivals<b>Lively</b></span><span>Dinner<b>Gentle</b></span></div>
+<figcaption>Draw your own line, or move the points with the arrow keys. Dinner can start whenever you’re ready.</figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene5">
+<div class="story"><div class="stamp"><time datetime="18:45">18:45</time><span>Touch or click · Keyboard</span></div>
+<h3 id="scene5">Take two songs out</h3>
+<p>You spot two songs you played for these friends last week. You could read both titles aloud, but your finger is already on the first one.</p>
+<p>Tap both and choose Remove. On a laptop, select the first, Shift-click the second and press Delete.</p>
+</div>
+<div class="panel" id="queue">
+<div class="pair"><strong>Up next</strong><span class="sub" id="remaining" role="status">5 tracks</span></div>
+<div id="tracks">
+<label class="track"><input type="checkbox"><span>Window Seat</span><span class="sub">3:26</span></label>
+<label class="track"><input type="checkbox" checked><span>Half a Block</span><span class="sub">3:54</span></label>
+<label class="track"><input type="checkbox" checked><span>Saturday Coat</span><span class="sub">2:41</span></label>
+<label class="track"><input type="checkbox"><span>In Between</span><span class="sub">4:18</span></label>
+<label class="track"><input type="checkbox"><span>Still Warm</span><span class="sub">3:05</span></label>
+</div>
+<div class="actions"><button class="primary" id="remove">Remove 2</button><button id="undo" disabled>Undo</button></div>
+<small>Select any tracks. Undo puts them back in order.</small>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="scene6">
+<div class="story"><div class="stamp"><time datetime="19:00">19:00</time><span>Show + speak</span></div>
+<h3 id="scene6">Bring in a friend’s picks</h3>
+<p>A friend pulls three records off your shelf. You take one photo.</p>
+<p class="words">“Work in something from each of these after dinner.”</p>
+<p>The player identifies three albums. You can correct one match without having to type in the other two.</p>
+</div>
+<figure class="photo">
+<div class="shot records"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="Three records with a rust-colored sun, diagonal blue stripes and green arches laid out on a wooden table."></div>
+<figcaption><span class="tag">Found in one photo</span><span class="art sun"></span><span class="art stripes"></span><span class="art arch"></span></figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene7">
+<div class="story"><div class="stamp"><time datetime="19:10">19:10</time><span>Gesture · Look + speak</span></div>
+<h3 id="scene7">Keep flour off the screen</h3>
+<p>As your friend talks, you lower your palm until you can hear her comfortably. You can listen as you adjust.</p>
+<p>With eye tracking on, a highlight follows your gaze from cover to cover. “Who produced that one?”</p>
+</div>
+<figure class="photo">
+<div class="shot hands"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="The host holds a floury hand palm down beside a screen showing the three album covers."></div>
+<figcaption><span class="tag">Eye tracking on</span><span class="art stripes focus"></span><strong>In view</strong></figcaption>
+</figure>
+</section>
+
+<section class="interlude" aria-labelledby="room-title">
+<div class="story"><div class="stamp"><time datetime="19:50">19:50</time><span>Ambient context</span></div>
+<h3 id="room-title">Make room for talk</h3>
+<p>At dinner, voices rise over the vocals. You’ve allowed the player to lower the volume and cue instrumentals when that happens. The mic light stays on while it listens. The player keeps no audio or transcript.</p>
+<p>Someone tells a joke. The player mistakes laughter for raised voices. You see why the music dipped and restore the previous setting.</p>
+</div>
+<div class="panel room">
+<label class="toggle"><input id="auto" type="checkbox">Simulate room sensing</label>
+<fieldset id="situations" disabled><legend>What’s happening at the table?</legend>
+<div class="choices">
+<label><input type="radio" name="room" value="quiet" checked><span>Quiet</span></label>
+<label><input type="radio" name="room" value="talk"><span>Raised voices</span></label>
+<label><input type="radio" name="room" value="laugh"><span>Laughter</span></label>
+</div>
+</fieldset>
+<div class="pair"><span class="tag" id="mic">Mic off · Volume</span><span id="vol">70%</span></div>
+<div class="meter"><i id="bar" style="width:70%"></i></div>
+<div id="reason" role="status">Room sensing is off. Try raised voices, then laughter.</div>
+<button id="restore" disabled>Restore previous setting</button>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="scene8">
+<div class="story"><div class="stamp"><time datetime="22:15">22:15</time><span>Mouth silently or type</span></div>
+<h3 id="scene8">Keep the kitchen quiet</h3>
+<p>Someone’s asleep. You have headphones on and both hands in the sink.</p>
+<p class="words">“Another twenty minutes like the last two songs, then stop.”</p>
+<p>If your device can reliably read your lips, you could mouth the request. With a free hand, you could type it.</p>
+</div>
+<figure class="photo">
+<div class="shot wash"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="The host washes dishes wearing headphones in the quiet kitchen."></div>
+<figcaption><span class="tag">Headphones</span><strong>20 min</strong><span class="sub">Stop at 22:35</span></figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene9">
+<div class="story"><div class="stamp"><time datetime="22:35">22:35</time><span>Demonstrate + explain</span></div>
+<h3 id="scene9">Save what worked</h3>
+<p class="words">“Do that again next time. Different songs.”</p>
+<p>What does “that” mean this time? You’ve demonstrated a pattern. Now explain what mattered.</p>
+<p class="words">“Keep the shape of the evening. The instrumentals worked because we could hear each other.”</p>
+</div>
+<div class="panel pattern">
+<div class="pair"><strong>Friday dinner</strong><span id="state" class="tag">Draft</span></div>
+<div class="summary">
+<span>Listen for</span><b id="tone">Round bass tone</b>
+<span>Example</span><span id="reference">Low Light  1:44–1:52</span>
+<span>Energy</span><div><svg class="trace" viewBox="0 0 300 128" preserveAspectRatio="none" aria-hidden="true"><path class="line" d="M0 99 L50 83 L150 29 L250 97 L300 97"/></svg><span id="plan">Easy cooking, lively arrivals, gentle dinner</span></div>
+</div>
+<label class="toggle"><input id="vocals" type="checkbox" checked>Prefer instrumentals at dinner</label>
+<button class="primary" id="save">Save pattern</button>
+<small id="receipt" role="status">Try saving in this example. Room sensing needs fresh permission.</small>
+</div>
+</section>
+
+<section class="after">
+<h2>What a playlist leaves out</h2>
+<p>A playlist knows which song comes next. It has no idea dinner is running late.</p>
+<p>In this version, the player can keep the arrival music going until you say, “We’re sitting down now.” The instrumentals start then. Your friend’s picks still come after dinner. You never have to count how many songs will fill another half hour.</p>
+<p>That’s what I mean by a work-centric interface. <strong>You navigate the artifact to accomplish the work.</strong> A single drag on a trackpad can find a sound, reorder a queue or sketch the evening. What changes is the part of the work you’re touching.</p>
+<h2>Six design principles</h2>
+<div class="group"><h3>Architecture</h3><ol start="1">
+<li><strong>Keep the work in view.</strong> When the plan changes, show which songs moved in the queue.</li>
+<li><strong>Fit the answer to the decision.</strong> A spoken request might call for a list you can reorder or a curve you can reshape.</li>
+</ol></div>
+<div class="group"><h3>Interaction</h3><ol start="3">
+<li><strong>Offer alternatives.</strong> Let people switch from speech to touch or keyboard without losing their place.</li>
+<li><strong>Preserve discovery.</strong> Let people try a transition before deciding whether to keep it.</li>
+</ol></div>
+<div class="group"><h3>Intelligence</h3><ol start="5">
+<li><strong>Make mistakes easy to correct.</strong> Show what changed and why, right where it can be undone.</li>
+<li><strong>Separate interpretation from authorization.</strong> A glance can identify a record. A circle can identify a passage. Neither gives permission to buy the record, share the session or activate a microphone.</li>
+</ol></div>
+<div class="closing">
+<p><strong>The work determines the interface. The intention, the situation and the person’s abilities determine the interaction.</strong></p>
+<p>The objective is to eliminate unnecessary translation between human intention and computer operations while preserving the interactions through which people discover what they want.</p>
+</div></section></article><aside class="related-thinking" aria-label="Related thinking"><h2>Related thinking</h2><ul><li><a target="_top" href="/notes/n/navigate-the-work-not-the-application/">Navigate the Work, Not the Application</a></li><li><a target="_top" href="/notes/n/making-complexity-work-making-complexity-work-20261223/">Making Complexity Work</a></li><li><a target="_top" href="/notes/n/from-intention-to-verifiable-behavior/">From intention to verifiable behavior</a></li></ul></aside></main>
+<footer><div class="wrap">© 2026 Matt Lane</div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  if (window.self !== window.top) document.documentElement.classList.add('embedded');
+  const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+  // Keep every eight-second window inside the track, including the final one.
+  function position() {
+    const start = $('scrub').valueAsNumber;
+    const range = fmt(start) + '–' + fmt(start + 8);
+    $('span').textContent = range;
+    $('scrub').setAttribute('aria-valuetext', range);
+    $('band').style.left = (100 * start / 240) + '%';
+    $('firstMark').style.left = 'clamp(7%, ' + (100 * (start + 4) / 240) + '%, 93%)';
+    $('firstTime').textContent = fmt(start);
+  }
+  $('scrub').addEventListener('input', () => {
+    position();
+    $('compare').classList.remove('resolved');
+    $('choice').textContent = '';
+    recipe();
+  });
+  position();
+
+  // The keyboard controls, drawing and review use the same three anchors.
+  const anchors = all('.pin input');
+  const levels = ['Very gentle', 'Gentle', 'Easy', 'Moderate', 'Upbeat', 'Lively', 'Very lively'];
+  const stages = ['cooking', 'arrivals', 'dinner'];
+  let saved = null;
+  function recipe() {
+    const tone = document.querySelector('input[name=quality]:checked').value;
+    const energy = anchors.map((el, i) => levels[el.value] + ' ' + stages[i]);
+    const vocals = $('vocals').checked;
+    const key = JSON.stringify([tone, points, vocals, $('span').textContent]);
+    $('tone').textContent = tone[0].toUpperCase() + tone.slice(1);
+    $('plan').textContent = energy.join(' · ');
+    $('reference').textContent = 'Low Light  ' + $('span').textContent;
+    const matches = key === saved;
+    $('state').textContent = matches ? 'Saved' : saved ? 'Edited' : 'Draft';
+    $('save').textContent = matches ? 'Pattern saved' : saved ? 'Update pattern' : 'Save pattern';
+    $('save').disabled = matches;
+    $('receipt').textContent = matches
+      ? 'Saved on this page until you reload. Next time, new songs. Microphone access stays off.'
+      : saved ? 'Your changes haven’t been saved yet.' :
+        'For this preview only. The player must ask again before using the microphone.';
+    return key;
+  }
+  $('save').addEventListener('click', () => { saved = recipe(); recipe(); });
+  $('vocals').addEventListener('change', recipe);
+  all('input[name=quality]').forEach(el => el.addEventListener('click', () => {
+    $('compare').classList.add('resolved');
+    $('choice').textContent = 'Looking for more music with ' + (el.value === 'offbeat rhythm' ? 'an ' : 'a ') + el.value + '.';
+    recipe();
+  }));
+
+  // Preserve the shape between the three editable stages, including short peaks.
+  const points = [1, 1, 1, 1.5, 2, 2.3, 2.5, 2.8, 3, 3.4, 4, 5, 5, 4, 3, 2.2, 1.7, 1.1, 1, 1, 1, 1, 1, 1, 1];
+  const original = points.slice();
+  const draw = $('draw');
+  const clamp = (x, hi) => Math.min(hi, Math.max(0, x));
+  const pointAt = i => 4 + 8 * i;
+  function sketch() {
+    const xy = points.map((v,i) => [12.5 * i, 114 - 17 * v]);
+    let d = 'M' + xy[0];
+    for (let i = 1; i < xy.length; i++) {
+      const [x, y] = xy[i];
+      const [a, b] = xy[i-1];
+      d += ' Q' + a + ' ' + b + ' ' + ((a+x)/2) + ' ' + ((b+y)/2);
+    }
+    d += ' L' + xy[xy.length-1];
+    all('path.line').forEach(path => path.setAttribute('d', d));
+    document.querySelector('.fill-curve').setAttribute('d', d + ' V124 H0Z');
+    anchors.forEach((el, i) => {
+      el.value = Math.round(points[pointAt(i)]);
+      el.parentElement.style.top = (xy[pointAt(i)][1] / 128 * 100) + '%';
+      el.setAttribute('aria-valuetext', levels[el.value]);
+      all('.stages b')[i].textContent = levels[el.value];
+    });
+    recipe();
+  }
+  function adjust(i, value) {
+    const center = pointAt(i);
+    const delta = value - points[center];
+    for (let j = 0; j < points.length; j++) {
+      const weight = Math.max(0, 1 - Math.abs(j - center) / 6);
+      points[j] = clamp(points[j] + weight * delta, 6);
+    }
+    sketch();
+  }
+  anchors.forEach((el,i) => el.addEventListener('input', () => adjust(i, el.valueAsNumber)));
+  let pointer = null, last = null, handle = -1;
+  function stroke(e) {
+    const rect = draw.getBoundingClientRect();
+    const x = clamp(Math.round(24 * (e.clientX - rect.left) / rect.width), 24);
+    const y = clamp(Math.round((114 - 128 * (e.clientY - rect.top) / rect.height) / 17), 6);
+    if (handle >= 0) {
+      adjust(handle, y);
+      return;
+    }
+    if (last && x !== last.x) {
+      for (let j = Math.min(last.x, x) + 1; j < Math.max(last.x, x); j++) {
+        points[j] = last.y + (y - last.y) * (j - last.x) / (x - last.x);
+      }
+    }
+    points[x] = y;
+    last = {x,y};
+    sketch();
+  }
+  draw.addEventListener('pointerdown', e => {
+    if (pointer !== null || e.button !== 0) return;
+    pointer = e.pointerId;
+    handle = all('.pin').indexOf(e.target.closest('.pin'));
+    last = null;
+    draw.setPointerCapture(pointer);
+    stroke(e);
+  });
+  draw.addEventListener('pointermove', e => { if (e.pointerId === pointer) stroke(e); });
+  draw.addEventListener('lostpointercapture', e => { if (e.pointerId === pointer) pointer = null; });
+  $('reset').addEventListener('click', () => {
+    points.splice(0, points.length, ...original);
+    sketch();
+  });
+  sketch();
+  // No media or sensor APIs. The reader supplies every simulated room event.
+  const room = all('input[name=room]');
+  const conditions = {
+    quiet: { volume: 70, selection: 'Mixed queue' },
+    talk: { volume: 50, selection: 'Instrumentals next' },
+    laugh: { volume: 35, selection: 'Instrumentals next' }
+  };
+  let condition = 'quiet';
+  let previous = null;
+  function showRoom(explanation) {
+    const {volume, selection} = conditions[condition];
+    $('mic').textContent = $('auto').checked ? 'Mic on · Volume' : 'Mic off · Volume';
+    $('vol').textContent = volume + '%';
+    $('bar').style.width = volume + '%';
+    $('reason').textContent = explanation + ' ' + selection + '.';
+    room.forEach(el => { el.checked = el.value === condition; });
+    $('situations').disabled = !$('auto').checked;
+    $('restore').disabled = !previous;
+  }
+  function enable() {
+    previous = null;
+    condition = 'quiet';
+    showRoom($('auto').checked ? 'Try raised voices, then laughter.' : 'Room sensing off.');
+  }
+  $('auto').addEventListener('change', enable);
+  room.forEach(el => el.addEventListener('change', () => {
+    if (!$('auto').checked || el.value === condition) return;
+    previous = el.value === 'laugh' ? condition : null;
+    condition = el.value;
+    showRoom({
+      quiet: 'The room is quiet.',
+      talk: 'Voices rising. Music lowered.',
+      laugh: 'Mistook laughter for raised voices. Music lowered.'
+    }[condition]);
+  }));
+  $('restore').addEventListener('click', () => {
+    if (!previous) return;
+    condition = previous;
+    previous = null;
+    showRoom('Restored the previous volume and queue.');
+  });
+  enable();
+
+  // Shift selection spans visible rows only. Removal preserves DOM order for undo.
+  const tracks = all('.track');
+  const visible = () => tracks.filter(row => !row.hidden);
+  const check = row => row.querySelector('input');
+  const selected = () => visible().filter(row => check(row).checked);
+  const history = [];
+  let anchor;
+  function buttons() {
+    const count = selected().length;
+    const left = visible().length;
+    $('remaining').textContent = left + (left === 1 ? ' track' : ' tracks');
+    $('remove').disabled = !count;
+    $('remove').textContent = count ? 'Remove ' + count : 'Remove';
+    $('undo').disabled = !history.length;
+  }
+  tracks.forEach(row => check(row).addEventListener('click', e => {
+    if (e.shiftKey && anchor && !anchor.hidden) {
+      const a = tracks.indexOf(anchor), b = tracks.indexOf(row);
+      tracks.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(other => {
+        if (!other.hidden) check(other).checked = check(row).checked;
+      });
+    } else anchor = row;
+    buttons();
+  }));
+  function remove() {
+    const rows = selected();
+    if (!rows.length) return;
+    const keepFocus = $('queue').contains(document.activeElement);
+    history.push(rows);
+    rows.forEach(row => { row.hidden = true; check(row).checked = false; });
+    anchor = null;
+    buttons();
+    if (keepFocus) $('undo').focus({preventScroll:true});
+  }
+  function undo() {
+    if (!history.length) return;
+    const keepFocus = $('queue').contains(document.activeElement);
+    visible().forEach(row => { check(row).checked = false; });
+    const rows = history.pop();
+    rows.forEach(row => { row.hidden = false; check(row).checked = true; });
+    anchor = null;
+    buttons();
+    if (keepFocus) check(rows[0]).focus({preventScroll:true});
+  }
+  $('remove').addEventListener('click', remove);
+  $('undo').addEventListener('click', undo);
+  $('queue').addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if (e.key === 'Delete') { e.preventDefault(); remove(); }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      undo();
+    }
+  });
+  buttons();
+})();
+</script>
+</body></html>
