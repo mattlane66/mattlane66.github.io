@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8e7">
+<title>Designing the Multimodal Interface — Matt Lane</title>
+<meta name="description" content="Scrubbing through a song can help you decide what you want. Writing down the timestamp is a job for the player.">
+<link rel="icon" href="/favicon.svg?v=20260930" type="image/svg+xml">
+<link rel="canonical" href="https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Matt Lane">
+<meta property="og:url" content="https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/">
+<meta property="og:title" content="Designing the Multimodal Interface — Matt Lane">
+<meta property="og:description" content="Scrubbing through a song can help you decide what you want. Writing down the timestamp is a job for the player.">
+<meta property="og:image" content="https://mattlane66.github.io/assets/working-form-flow-crisp-v3.jpg">
+<meta property="og:image:alt" content="Matt Lane product strategy and interaction map">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/#article","headline":"Designing the Multimodal Interface","description":"Scrubbing through a song can help you decide what you want. Writing down the timestamp is a job for the player.","url":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/","datePublished":"2026-12-24","author":{"@type":"Person","name":"Matt Lane","url":"https://mattlane66.github.io/"},"mainEntityOfPage":"https://mattlane66.github.io/notes/n/designing-the-multimodal-interface/"}</script>
+<link rel="stylesheet" href="/assets/site-theme.css?v=20261012">
+<style>
+*{box-sizing:border-box}
+:root{--burnt:#9c4017;--inkblue:#0c5b82;--tint:#e4ede8;--olive:#17645e;--faint:#d9d2c0}
+body,h1,h2,h3,p,figure,ol{margin:0}
+body{background:var(--paper);color:var(--ink)}
+.wrap{width:min(900px,calc(100% - 44px));margin:auto}
+.top{border-bottom:1px solid var(--line)}
+.topin,.pair,.actions,figcaption,.stamp,.toggle,.track,.axis{display:flex;align-items:center;gap:10px}
+.topin,.pair,.axis{justify-content:space-between}
+.topin{min-height:58px}
+a{color:inherit;text-underline-offset:3px}
+.top a{text-decoration:none}
+.top a:hover{text-decoration:underline}
+.brand{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.back,footer{font-size:13px;color:var(--muted)}
+main{padding:clamp(38px,5vw,68px) 0}
+.meta,.stamp,.notice,.tag,.sub,output,.axis,.sample time,#vol{font:500 13px/1.45 var(--font-data);font-variant-numeric:tabular-nums;color:var(--muted)}
+.meta,.tag{text-transform:uppercase;font-size:12px;letter-spacing:.065em}
+h1,h2,h3{font-family:var(--font-ui);letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(39px,6.9vw,76px);font-weight:800;letter-spacing:-.055em;line-height:.99;max-width:865px;margin:20px 0 32px}
+h2{font-size:clamp(28px,4vw,38px);font-weight:760;line-height:1.12;margin:1.6em 0 .46em}
+h3{line-height:1.14;font-size:clamp(23px,3vw,28px);font-weight:730;letter-spacing:-.032em}
+body[data-note-category] article.body{max-width:none;line-height:1.5}
+.opening,.intro,.after{max-width:740px}
+p+p{margin-top:.78em}
+.lead{font-size:clamp(22px,2.35vw,27px);line-height:1.3;letter-spacing:-.012em;text-wrap:pretty}
+.test{margin-top:1.2em;padding-left:19px;border-left:3px solid var(--category-accent);line-height:1.4}
+.notice{margin:16px 0 24px;max-width:710px}
+.scene,.interlude{display:grid;grid-template-columns:1fr 1fr;gap:38px clamp(32px,6vw,66px);padding:36px 0;border-top:1px solid var(--line);align-items:center}
+.scene:first-of-type{border-color:var(--ink)}
+.scene>*,.interlude>*{min-width:0}
+.stamp{font-size:14px;line-height:1.4;color:var(--inkblue);margin-bottom:11px;font-weight:600}
+.stamp time{flex:none;font-weight:500;color:var(--muted);padding-right:11px;border-right:1px solid #aca99e}
+.story p{margin-top:12px;line-height:1.43;text-wrap:pretty}
+.words{font-weight:600;font-size:1.1em;line-height:1.35}
+.photo{margin:0}
+.shot{overflow:hidden;position:relative;aspect-ratio:1.62;background:#e9e0cd}
+.shot img{position:absolute;width:202%;height:auto;max-width:none;display:block}
+.cook img,.records img{top:-2%}
+.cook img,.hands img{left:-.5%}
+.wash img,.records img{right:-.5%}
+.wash img,.hands img{bottom:-2%}
+.photo figcaption{padding:13px 0 3px;flex-wrap:wrap;gap:8px 12px;font:600 15px/1.25 var(--font-ui)}
+.photo .tag{margin-right:auto}
+.art{height:28px;width:28px;display:inline-block;flex:none}
+.sun{background:radial-gradient(circle at 50% 64%,#a24118 0 43%,transparent 45%),#ead0ad;border-bottom:5px double #20384a}
+.stripes{background:repeating-linear-gradient(-45deg,#232b42 0 7px,#e4d1b5 7px 11px)}
+.arch{background:radial-gradient(ellipse at 74% 100%,#103439 0 26%,#267879 28% 47%,#e5cfaf 49% 65%,#173b40 67%)}
+.art.focus{outline:2px solid var(--inkblue);outline-offset:3px}
+.panel{padding:clamp(16px,2.4vw,24px);border:1px solid var(--faint);border-radius:6px;background:#fffdf5;font:400 16px/1.35 var(--font-reading)}
+.pair strong{font:700 17px/1.35 var(--font-ui);letter-spacing:-.025em}
+.sub{margin-left:auto}
+.photo strong+.sub{margin:0}
+small,.panel figcaption,#reason{font:400 15px/1.4 var(--font-reading);display:block;color:#4f6468;margin-top:13px}
+output,#vol{color:var(--inkblue);font-weight:650;font-size:15px}
+button,.choices span{font:600 14px/1.28 var(--font-ui);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;color:var(--inkblue);background:transparent;border:1px solid #8fa8ac;border-radius:5px;touch-action:manipulation}
+button.primary,.choices input:checked+span{background:var(--inkblue);border-color:var(--inkblue);color:white}
+button:disabled{color:#596866;background:#f2eee2;border-color:#ddd6c9;cursor:default}
+button.link{color:var(--inkblue);font-size:13px;border:0;padding-inline:3px;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){button:enabled:hover,.choices label:hover span{box-shadow:0 0 0 1px var(--inkblue)}.track:hover{background:#f2efdf}}
+input{accent-color:var(--inkblue)}
+input[type="checkbox"]{width:20px;height:20px;flex:none;cursor:pointer;margin:0}
+label{cursor:pointer}
+fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+legend{font-weight:600;margin-bottom:10px;padding:0}
+.choices{display:flex;gap:6px;flex-wrap:wrap}
+.choices label{position:relative;flex:auto;display:flex}
+.choices input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.choices span{width:100%;padding-inline:9px;font-size:13px;text-align:center}
+.choices input:focus-visible+span,.wave:focus-within,.pin:focus-within{outline:2px solid var(--inkblue);outline-offset:4px}
+.wave{position:relative;height:86px;margin:17px 0 3px;isolation:isolate}
+.wave svg,.mini svg,.curve svg{width:100%;height:100%;display:block;color:#477e8f}
+.wave input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;appearance:none;touch-action:pan-y}
+.wave input::-webkit-slider-thumb{appearance:none;height:86px;width:3.333%}
+.wave input::-moz-range-thumb{height:86px;width:10px;border:0}
+#band{position:absolute;top:0;bottom:0;width:3.33333%;border-inline:2px solid var(--burnt);background:#d3682544}
+#band:before{content:"";position:absolute;background:var(--burnt);width:13px;height:7px;left:50%;top:0;transform:translate(-50%,-60%);border-radius:2px}
+.sample{display:grid;grid-template-columns:6em 1fr 2.6em;gap:12px;align-items:center;margin-top:8px;font-size:16px}
+.sample time{text-align:right}
+.mini{position:relative;height:32px}
+.mini i{position:absolute;top:-2%;width:14%;height:107%;border:2px solid var(--burnt);border-radius:53% 46% 52% 47%;transform:translateX(-50%) rotate(-9deg);background:#d368251c}
+#firstMark{max-width:36px}
+.resolved .mini i{opacity:0}
+@media(prefers-reduced-motion:no-preference){.resolved .mini i{transition:opacity .45s .18s}}
+#choice:not(:empty){color:var(--olive);margin-top:10px;font-size:15px}
+#reference{font:500 14px/1.6 var(--font-data);white-space:pre-wrap}
+.embedded .top,.embedded .meta,.embedded footer{display:none}
+.embedded body[data-note-category] main.wrap{padding:24px 0 46px}
+.embedded body[data-note-category] main.wrap::before{margin-bottom:18px}
+.embedded h1{margin-top:0}
+.curve{height:155px;position:relative;touch-action:none;cursor:crosshair}
+.line{fill:none;stroke:var(--olive);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fill-curve{fill:#268f801b}
+.pin{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;cursor:ns-resize}
+.pin:before{content:"";background:var(--olive);border-radius:50%;width:13px;height:13px;border:2px solid #fffdf5;outline:1px solid var(--olive)}
+.pin input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;pointer-events:none}
+.stages b{display:block;font:400 13px/1.5 var(--font-reading);color:var(--muted)}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font:600 14px/1.4 var(--font-reading);color:#315c59;margin-top:6px}
+.toggle{font-weight:600;min-height:44px}
+.room fieldset{margin:12px 0 20px}
+.room fieldset:disabled .choices span{color:#596866;background:#f3efe7;cursor:default;border-color:#dcd6ca}
+.meter{height:7px;border-radius:8px;margin-top:7px;background:var(--faint)}
+.meter i{display:block;background:var(--olive);height:100%;border-radius:8px}
+#reason{min-height:2.8em;margin:12px 0}
+#tracks,.summary{margin:14px 0;border-top:1px solid var(--faint)}
+.track{min-height:44px;border-bottom:1px solid var(--faint);user-select:none}
+.track[hidden]{display:none}
+.track:has(:checked){background:var(--tint)}
+.summary{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin-bottom:4px;padding:15px 0;border-bottom:1px solid var(--faint)}
+.summary>span{color:var(--muted)}
+.trace{display:block;width:100%;height:50px;margin-bottom:6px}
+#plan{font-size:15px}
+.pattern button{margin-top:12px}
+.after{border-top:1px solid var(--ink);padding-top:44px}
+.after h2:first-child{margin-top:0}
+.group{padding:20px 0;display:grid;grid-template-columns:155px 1fr;gap:16px;border-top:1px solid var(--line)}
+.group h3{font-size:18px;letter-spacing:-.02em;line-height:1.6}
+.group ol{padding-left:1.6em}
+.group li::marker{color:var(--inkblue);font:550 15px var(--font-data)}
+.group li+li{margin-top:12px}
+.closing{border-top:1px solid var(--line);margin-top:12px;padding-top:24px}
+.closing p:first-child{font-size:1.14em;line-height:1.36}
+.related-thinking a{font:18px/1.4 var(--font-reading)!important}
+footer{padding:24px 0 36px;border-top:1px solid var(--line)}
+@media(max-width:740px){
+ .wrap{width:min(560px,calc(100% - 36px))}
+ .scene,.interlude,.group{grid-template-columns:minmax(0,1fr);gap:19px}
+ .scene,.interlude{padding:29px 0}
+ .group{gap:9px}
+ 
+ .notice{font-size:12px;margin:12px 0 18px}
+ .opening+h2{margin-top:1.15em}
+ h1{font-size:clamp(32px,9.4vw,53px);margin:15px 0 24px}
+ .story p{margin-top:10px}
+ .stamp{margin-bottom:9px;font-size:13px}
+ .stages b{font-size:12px}
+ .after{padding-top:28px}
+ .photo figcaption{font-size:14px}
+ .tag,.sub{font-size:12px}
+ .test{padding-left:14px}
+}
+@media(max-width:369px){
+ .photo figcaption{gap:8px;font-size:13px}
+ .pair strong{font-size:15px}
+ .sample{grid-template-columns:5.3em 1fr 2.3em;font-size:15px}
+ .stages{font-size:13px}
+ .summary{gap:9px}
+ .choices span{font-size:12px}
+}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .top,footer,.notice{display:none}
+ main{padding:0}
+ .story,.photo,.panel,.group,.closing{break-inside:avoid}
+ h2,h3{break-after:avoid}
+}
+
+</style><style id="generated-related-style">
+.related-thinking{border-top:1px solid var(--line,#cfccc1);margin-top:42px;padding-top:22px;max-width:760px}
+.related-thinking h2{font-family:Inter,Arial,sans-serif;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted,#666);margin:0 0 16px;font-weight:750}
+.related-thinking ul{list-style:none!important;display:grid;gap:12px;padding:0!important;margin:0!important}
+.related-thinking li{padding:0!important;margin:0!important}
+.related-thinking a{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.related-thinking a:hover{color:var(--blue,#173dff)}
+</style></head>
+<body data-note-category="products">
+<noscript><style>
+.notice,button,.wave input,.pin input,#receipt,#reason,.actions,#queue small,.panel figcaption{display:none}
+label,input{pointer-events:none}
+</style></noscript>
+<header class="top"><div class="wrap topin"><a class="brand" target="_top" href="/notes/">Matt Lane · Notes</a><a class="back" target="_top" href="/notes/">← All notes</a></div></header>
+<main class="wrap">
+<div class="meta"><time datetime="2026-12-24">2026-12-24</time> · <span class="category-name">Products &amp; systems</span></div>
+<h1>Designing the Multimodal Interface</h1>
+<article class="body">
+<div class="opening">
+<p class="lead">The hard part of “Play more like this” is the word “this.”</p>
+<p>Do I mean the song? The singer’s phrasing? The sound of the bass just before she comes in?</p>
+<p>I might scrub back through the song three times before I know. I’d like to keep that part. The player already knows where I stopped.</p>
+<p class="test"><strong>If you remove an interaction, do you spare someone a chore or take away a chance to discover what they want?</strong></p>
+</div>
+<h2>One Friday evening</h2>
+<p class="intro">Imagine a version of Spotify where you plan the music for dinner with friends. You start by talking. The listening session becomes the interface.</p>
+<div class="notice">Try the controls below. These examples use no audio or sensors.</div>
+<section class="scene" aria-labelledby="scene1">
+<div class="story"><div class="stamp"><time datetime="18:00">18:00</time><span>Speak</span></div>
+<h3 id="scene1">Start with the occasion</h3>
+<p class="words">“Something soulful while I cook. Pick it up a little when people get here.”</p>
+<p>You can describe the atmosphere long before you can name the songs. The player assembles a queue.</p>
+</div>
+<figure class="photo">
+<div class="shot cook"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="A host prepares dinner in a kitchen beside a turntable and speaker at dusk."></div>
+<figcaption><span class="tag">Now playing</span><strong>Low Light</strong><span class="sub">Kitchen</span></figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene2">
+<div class="story"><div class="stamp"><time datetime="18:15">18:15</time><span>Scrub + speak</span></div>
+<h3 id="scene2">Find the sound</h3>
+<p>You catch the tail end of a bass line. You drag back through the track, overshoot, then inch forward until you hear it again.</p>
+<p class="words">“More music with this kind of bass.”</p>
+<p>Your finger supplies the example. Your voice tells the player what to do with it.</p>
+</div>
+<figure class="panel">
+<div class="pair"><strong>Low Light</strong><output id="span" for="scrub">1:44–1:52</output></div>
+<div class="wave"><svg aria-hidden="true" viewBox="0 0 360 68" preserveAspectRatio="none"><path d="M1.5 22v24 M4.5 15v38 M7.5 13v42 M10.5 11v46 M13.5 13v42 M16.5 5v58 M19.5 18v32 M22.5 22v24 M25.5 22v24 M28.5 22v24 M31.5 20v28 M34.5 19v30 M37.5 20v28 M40.5 17v34 M43.5 19v30 M46.5 19v30 M49.5 27v14 M52.5 31v6 M55.5 32v4 M58.5 32v4 M61.5 32v4 M64.5 30v8 M67.5 25v18 M70.5 23v22 M73.5 23v22 M76.5 14v40 M79.5 13v42 M82.5 19v30 M85.5 16v36 M88.5 20v28 M91.5 11v46 M94.5 8v52 M97.5 4v60 M100.5 2v64 M103.5 8v52 M106.5 2v64 M109.5 2v64 M112.5 2v64 M115.5 12v44 M118.5 20v28 M121.5 18v32 M124.5 25v18 M127.5 21v26 M130.5 26v16 M133.5 21v26 M136.5 20v28 M139.5 24v20 M142.5 22v24 M145.5 25v18 M148.5 29v10 M151.5 29v10 M154.5 31v6 M157.5 29v10 M160.5 28v12 M163.5 26v16 M166.5 18v32 M169.5 18v32 M172.5 6v56 M175.5 14v40 M178.5 17v34 M181.5 17v34 M184.5 18v32 M187.5 15v38 M190.5 19v30 M193.5 20v28 M196.5 14v40 M199.5 21v26 M202.5 19v30 M205.5 14v40 M208.5 18v32 M211.5 28v12 M214.5 32v4 M217.5 32v4 M220.5 32v4 M223.5 32v4 M226.5 32v4 M229.5 32v4 M232.5 30v8 M235.5 27v14 M238.5 25v18 M241.5 23v22 M244.5 26v16 M247.5 23v22 M250.5 21v26 M253.5 21v26 M256.5 24v20 M259.5 13v42 M262.5 8v52 M265.5 16v36 M268.5 7v54 M271.5 2v64 M274.5 2v64 M277.5 4v60 M280.5 15v38 M283.5 18v32 M286.5 18v32 M289.5 25v18 M292.5 21v26 M295.5 24v20 M298.5 16v36 M301.5 17v34 M304.5 23v22 M307.5 25v18 M310.5 26v16 M313.5 27v14 M316.5 30v8 M319.5 29v10 M322.5 24v20 M325.5 22v24 M328.5 9v50 M331.5 5v58 M334.5 2v64 M337.5 3v62 M340.5 3v62 M343.5 13v42 M346.5 11v46 M349.5 14v40 M352.5 14v40 M355.5 19v30 M358.5 5v58" stroke="currentColor" stroke-width="1.9"/></svg>
+<div id="band" style="left:43.333%"></div>
+<input aria-label="Start of eight-second passage in Low Light" id="scrub" type="range" min="0" max="232" value="104" step="1">
+</div>
+<div class="axis"><span>0:00</span><span>4:00</span></div>
+<figcaption>Drag to choose eight seconds. Watch the first mark below move with you.</figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene3">
+<div class="story"><div class="stamp"><time datetime="18:25">18:25</time><span>Mark + speak</span></div>
+<h3 id="scene3">Compare three passages</h3>
+<p>You circle passages in three tracks with a pen. “Whatever these have in common, I want more of that.”</p>
+<p>Do you mean the roundness of the bass or the offbeat rhythm? Pick one and the circles fade.</p>
+</div>
+<div class="panel" id="compare">
+<div class="tag">Three passages</div>
+<div class="sample"><span>Low Light</span><div class="mini"><svg aria-hidden="true" viewBox="0 0 360 68" preserveAspectRatio="none"><path d="M1.5 22v24 M4.5 15v38 M7.5 13v42 M10.5 11v46 M13.5 13v42 M16.5 5v58 M19.5 18v32 M22.5 22v24 M25.5 22v24 M28.5 22v24 M31.5 20v28 M34.5 19v30 M37.5 20v28 M40.5 17v34 M43.5 19v30 M46.5 19v30 M49.5 27v14 M52.5 31v6 M55.5 32v4 M58.5 32v4 M61.5 32v4 M64.5 30v8 M67.5 25v18 M70.5 23v22 M73.5 23v22 M76.5 14v40 M79.5 13v42 M82.5 19v30 M85.5 16v36 M88.5 20v28 M91.5 11v46 M94.5 8v52 M97.5 4v60 M100.5 2v64 M103.5 8v52 M106.5 2v64 M109.5 2v64 M112.5 2v64 M115.5 12v44 M118.5 20v28 M121.5 18v32 M124.5 25v18 M127.5 21v26 M130.5 26v16 M133.5 21v26 M136.5 20v28 M139.5 24v20 M142.5 22v24 M145.5 25v18 M148.5 29v10 M151.5 29v10 M154.5 31v6 M157.5 29v10 M160.5 28v12 M163.5 26v16 M166.5 18v32 M169.5 18v32 M172.5 6v56 M175.5 14v40 M178.5 17v34 M181.5 17v34 M184.5 18v32 M187.5 15v38 M190.5 19v30 M193.5 20v28 M196.5 14v40 M199.5 21v26 M202.5 19v30 M205.5 14v40 M208.5 18v32 M211.5 28v12 M214.5 32v4 M217.5 32v4 M220.5 32v4 M223.5 32v4 M226.5 32v4 M229.5 32v4 M232.5 30v8 M235.5 27v14 M238.5 25v18 M241.5 23v22 M244.5 26v16 M247.5 23v22 M250.5 21v26 M253.5 21v26 M256.5 24v20 M259.5 13v42 M262.5 8v52 M265.5 16v36 M268.5 7v54 M271.5 2v64 M274.5 2v64 M277.5 4v60 M280.5 15v38 M283.5 18v32 M286.5 18v32 M289.5 25v18 M292.5 21v26 M295.5 24v20 M298.5 16v36 M301.5 17v34 M304.5 23v22 M307.5 25v18 M310.5 26v16 M313.5 27v14 M316.5 30v8 M319.5 29v10 M322.5 24v20 M325.5 22v24 M328.5 9v50 M331.5 5v58 M334.5 2v64 M337.5 3v62 M340.5 3v62 M343.5 13v42 M346.5 11v46 M349.5 14v40 M352.5 14v40 M355.5 19v30 M358.5 5v58" stroke="currentColor" stroke-width="1.9"/></svg><i style="left:45.000%" id="firstMark"></i></div><time id="firstTime">1:44</time></div>
+<div class="sample"><span>Window Seat</span><div class="mini"><svg aria-hidden="true" viewBox="0 0 360 68" preserveAspectRatio="none"><path d="M1.5 10v48 M4.5 8v52 M7.5 3v62 M10.5 2v64 M13.5 14v40 M16.5 12v44 M19.5 14v40 M22.5 20v28 M25.5 25v18 M28.5 29v10 M31.5 27v14 M34.5 22v24 M37.5 27v14 M40.5 25v18 M43.5 21v26 M46.5 27v14 M49.5 30v8 M52.5 32v4 M55.5 32v4 M58.5 32v4 M61.5 30v8 M64.5 24v20 M67.5 16v36 M70.5 14v40 M73.5 17v34 M76.5 6v56 M79.5 16v36 M82.5 16v36 M85.5 16v36 M88.5 9v50 M91.5 16v36 M94.5 8v52 M97.5 15v38 M100.5 14v40 M103.5 15v38 M106.5 2v64 M109.5 2v64 M112.5 18v32 M115.5 22v24 M118.5 28v12 M121.5 27v14 M124.5 30v8 M127.5 31v6 M130.5 26v16 M133.5 23v22 M136.5 21v26 M139.5 23v22 M142.5 17v34 M145.5 19v30 M148.5 22v24 M151.5 25v18 M154.5 19v30 M157.5 17v34 M160.5 15v38 M163.5 5v58 M166.5 7v54 M169.5 9v50 M172.5 13v42 M175.5 5v58 M178.5 10v48 M181.5 16v36 M184.5 15v38 M187.5 21v26 M190.5 28v12 M193.5 24v20 M196.5 28v12 M199.5 23v22 M202.5 25v18 M205.5 24v20 M208.5 26v16 M211.5 31v6 M214.5 32v4 M217.5 32v4 M220.5 32v4 M223.5 32v4 M226.5 31v6 M229.5 27v14 M232.5 25v18 M235.5 13v42 M238.5 20v28 M241.5 17v34 M244.5 20v28 M247.5 14v40 M250.5 20v28 M253.5 23v22 M256.5 22v24 M259.5 18v32 M262.5 11v46 M265.5 18v32 M268.5 18v32 M271.5 8v52 M274.5 14v40 M277.5 23v22 M280.5 26v16 M283.5 30v8 M286.5 31v6 M289.5 30v8 M292.5 29v10 M295.5 27v14 M298.5 24v20 M301.5 21v26 M304.5 18v32 M307.5 15v38 M310.5 19v30 M313.5 22v24 M316.5 26v16 M319.5 22v24 M322.5 13v42 M325.5 12v44 M328.5 2v64 M331.5 2v64 M334.5 5v58 M337.5 5v58 M340.5 9v50 M343.5 6v56 M346.5 19v30 M349.5 20v28 M352.5 15v38 M355.5 21v26 M358.5 14v40" stroke="currentColor" stroke-width="1.9"/></svg><i style="left:22.330%"></i></div><time>0:42</time></div>
+<div class="sample"><span>In Between</span><div class="mini"><svg aria-hidden="true" viewBox="0 0 360 68" preserveAspectRatio="none"><path d="M1.5 19v30 M4.5 10v48 M7.5 10v48 M10.5 14v40 M13.5 20v28 M16.5 19v30 M19.5 26v16 M22.5 32v4 M25.5 32v4 M28.5 32v4 M31.5 32v4 M34.5 31v6 M37.5 27v14 M40.5 28v12 M43.5 22v24 M46.5 26v16 M49.5 27v14 M52.5 29v10 M55.5 23v22 M58.5 23v22 M61.5 17v34 M64.5 14v40 M67.5 18v32 M70.5 9v50 M73.5 3v62 M76.5 11v46 M79.5 2v64 M82.5 10v48 M85.5 17v34 M88.5 11v46 M91.5 22v24 M94.5 13v42 M97.5 17v34 M100.5 15v38 M103.5 17v34 M106.5 16v36 M109.5 21v26 M112.5 25v18 M115.5 23v22 M118.5 30v8 M121.5 30v8 M124.5 31v6 M127.5 26v16 M130.5 20v28 M133.5 16v36 M136.5 10v48 M139.5 10v48 M142.5 6v56 M145.5 17v34 M148.5 13v42 M151.5 9v50 M154.5 19v30 M157.5 9v50 M160.5 7v54 M163.5 12v44 M166.5 11v46 M169.5 9v50 M172.5 11v46 M175.5 5v58 M178.5 19v30 M181.5 27v14 M184.5 31v6 M187.5 32v4 M190.5 32v4 M193.5 32v4 M196.5 32v4 M199.5 29v10 M202.5 26v16 M205.5 28v12 M208.5 26v16 M211.5 28v12 M214.5 30v8 M217.5 31v6 M220.5 31v6 M223.5 27v14 M226.5 18v32 M229.5 19v30 M232.5 10v48 M235.5 12v44 M238.5 15v38 M241.5 17v34 M244.5 7v54 M247.5 12v44 M250.5 20v28 M253.5 19v30 M256.5 20v28 M259.5 17v34 M262.5 14v40 M265.5 19v30 M268.5 13v42 M271.5 15v38 M274.5 22v24 M277.5 25v18 M280.5 31v6 M283.5 32v4 M286.5 32v4 M289.5 29v10 M292.5 28v12 M295.5 25v18 M298.5 11v46 M301.5 7v54 M304.5 10v48 M307.5 4v60 M310.5 18v32 M313.5 16v36 M316.5 16v36 M319.5 13v42 M322.5 16v36 M325.5 15v38 M328.5 8v52 M331.5 2v64 M334.5 2v64 M337.5 2v64 M340.5 11v46 M343.5 20v28 M346.5 18v32 M349.5 26v16 M352.5 28v12 M355.5 30v8 M358.5 28v12" stroke="currentColor" stroke-width="1.9"/></svg><i style="left:63.178%"></i></div><time>2:39</time></div>
+<fieldset><legend>What should carry over?</legend>
+<div class="choices">
+<label><input type="radio" name="quality" value="round bass tone" checked><span>Round bass tone</span></label>
+<label><input type="radio" name="quality" value="offbeat rhythm"><span>Offbeat rhythm</span></label>
+</div>
+</fieldset><div id="choice" role="status"></div></div>
+</section>
+
+<section class="scene" aria-labelledby="scene4">
+<div class="story"><div class="stamp"><time datetime="18:40">18:40</time><span>Draw + speak</span></div>
+<h3 id="scene4">Sketch the evening</h3>
+<p>With the same pen, sketch a gradual rise, a short peak as friends arrive and a long, low stretch over dinner.</p>
+<p class="words">“Follow this shape. I’ll tell you when we sit down.”</p>
+<p>This line stays. Raise the peak and the player picks livelier songs at the same volume.</p>
+</div>
+<figure class="panel">
+<div class="pair"><strong>Musical energy</strong><button type="button" id="reset" class="link">Reset sketch</button></div>
+<div class="curve" id="draw">
+<svg aria-hidden="true" viewBox="0 0 300 128" preserveAspectRatio="none">
+<path d="M0 14H300M0 64H300M0 114H300" stroke="#cec8b8" stroke-dasharray="3 3" fill="none"/>
+<path class="fill-curve" d="M0 99 L50 83 L150 29 L250 97 L300 97 V124 H0Z"/>
+<path class="line" d="M0 99 L50 83 L150 29 L250 97 L300 97"/>
+</svg>
+<label class="pin" style="left:16.6667%;top:62.500%"><input type="range" min="0" max="6" value="2" aria-label="Cooking energy"></label>
+<label class="pin" style="left:50.0000%;top:22.656%"><input type="range" min="0" max="6" value="5" aria-label="Arrivals energy"></label>
+<label class="pin" style="left:83.3333%;top:75.781%"><input type="range" min="0" max="6" value="1" aria-label="Dinner energy"></label>
+</div>
+<div class="stages"><span>Cooking<b>Easy</b></span><span>Arrivals<b>Lively</b></span><span>Dinner<b>Gentle</b></span></div>
+<figcaption>Draw your own line, or move the points with the arrow keys. Dinner can start whenever you’re ready.</figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene5">
+<div class="story"><div class="stamp"><time datetime="18:45">18:45</time><span>Touch or click · Keyboard</span></div>
+<h3 id="scene5">Take two songs out</h3>
+<p>You spot two songs you played for these friends last week. You could read both titles aloud, but your finger is already on the first one.</p>
+<p>Tap both and choose Remove. On a laptop, select the first, Shift-click the second and press Delete.</p>
+</div>
+<div class="panel" id="queue">
+<div class="pair"><strong>Up next</strong><span class="sub" id="remaining" role="status">5 tracks</span></div>
+<div id="tracks">
+<label class="track"><input type="checkbox"><span>Window Seat</span><span class="sub">3:26</span></label>
+<label class="track"><input type="checkbox" checked><span>Half a Block</span><span class="sub">3:54</span></label>
+<label class="track"><input type="checkbox" checked><span>Saturday Coat</span><span class="sub">2:41</span></label>
+<label class="track"><input type="checkbox"><span>In Between</span><span class="sub">4:18</span></label>
+<label class="track"><input type="checkbox"><span>Still Warm</span><span class="sub">3:05</span></label>
+</div>
+<div class="actions"><button class="primary" id="remove">Remove 2</button><button id="undo" disabled>Undo</button></div>
+<small>Select any tracks. Undo puts them back in order.</small>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="scene6">
+<div class="story"><div class="stamp"><time datetime="19:00">19:00</time><span>Show + speak</span></div>
+<h3 id="scene6">Bring in a friend’s picks</h3>
+<p>A friend pulls three records off your shelf. You take one photo.</p>
+<p class="words">“Work in something from each of these after dinner.”</p>
+<p>The player identifies three albums. You can correct one match without having to type in the other two.</p>
+</div>
+<figure class="photo">
+<div class="shot records"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="Three records with a rust-colored sun, diagonal blue stripes and green arches laid out on a wooden table."></div>
+<figcaption><span class="tag">Found in one photo</span><span class="art sun"></span><span class="art stripes"></span><span class="art arch"></span></figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene7">
+<div class="story"><div class="stamp"><time datetime="19:10">19:10</time><span>Gesture · Look + speak</span></div>
+<h3 id="scene7">Keep flour off the screen</h3>
+<p>As your friend talks, you lower your palm until you can hear her comfortably. You can listen as you adjust.</p>
+<p>With eye tracking on, a highlight follows your gaze from cover to cover. “Who produced that one?”</p>
+</div>
+<figure class="photo">
+<div class="shot hands"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="The host holds a floury hand palm down beside a screen showing the three album covers."></div>
+<figcaption><span class="tag">Eye tracking on</span><span class="art stripes focus"></span><strong>In view</strong></figcaption>
+</figure>
+</section>
+
+<section class="interlude" aria-labelledby="room-title">
+<div class="story"><div class="stamp"><time datetime="19:50">19:50</time><span>Ambient context</span></div>
+<h3 id="room-title">Make room for talk</h3>
+<p>At dinner, voices rise over the vocals. You’ve allowed the player to lower the volume and cue instrumentals when that happens. The mic light stays on while it listens. The player keeps no audio or transcript.</p>
+<p>Someone tells a joke. The player mistakes laughter for raised voices. You see why the music dipped and restore the previous setting.</p>
+</div>
+<div class="panel room">
+<label class="toggle"><input id="auto" type="checkbox">Simulate room sensing</label>
+<fieldset id="situations" disabled><legend>What’s happening at the table?</legend>
+<div class="choices">
+<label><input type="radio" name="room" value="quiet" checked><span>Quiet</span></label>
+<label><input type="radio" name="room" value="talk"><span>Raised voices</span></label>
+<label><input type="radio" name="room" value="laugh"><span>Laughter</span></label>
+</div>
+</fieldset>
+<div class="pair"><span class="tag" id="mic">Mic off · Volume</span><span id="vol">70%</span></div>
+<div class="meter"><i id="bar" style="width:70%"></i></div>
+<div id="reason" role="status">Room sensing is off. Try raised voices, then laughter.</div>
+<button id="restore" disabled>Restore previous setting</button>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="scene8">
+<div class="story"><div class="stamp"><time datetime="22:15">22:15</time><span>Mouth silently or type</span></div>
+<h3 id="scene8">Keep the kitchen quiet</h3>
+<p>Someone’s asleep. You have headphones on and both hands in the sink.</p>
+<p class="words">“Another twenty minutes like the last two songs, then stop.”</p>
+<p>If your device can reliably read your lips, you could mouth the request. With a free hand, you could type it.</p>
+</div>
+<figure class="photo">
+<div class="shot wash"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="The host washes dishes wearing headphones in the quiet kitchen."></div>
+<figcaption><span class="tag">Headphones</span><strong>20 min</strong><span class="sub">Stop at 22:35</span></figcaption>
+</figure>
+</section>
+
+<section class="scene" aria-labelledby="scene9">
+<div class="story"><div class="stamp"><time datetime="22:35">22:35</time><span>Demonstrate + explain</span></div>
+<h3 id="scene9">Save what worked</h3>
+<p class="words">“Do that again next time. Different songs.”</p>
+<p>What does “that” mean this time? You’ve demonstrated a pattern. Now explain what mattered.</p>
+<p class="words">“Keep the shape of the evening. The instrumentals worked because we could hear each other.”</p>
+</div>
+<div class="panel pattern">
+<div class="pair"><strong>Friday dinner</strong><span id="state" class="tag">Draft</span></div>
+<div class="summary">
+<span>Listen for</span><b id="tone">Round bass tone</b>
+<span>Example</span><span id="reference">Low Light  1:44–1:52</span>
+<span>Energy</span><div><svg class="trace" viewBox="0 0 300 128" preserveAspectRatio="none" aria-hidden="true"><path class="line" d="M0 99 L50 83 L150 29 L250 97 L300 97"/></svg><span id="plan">Easy cooking, lively arrivals, gentle dinner</span></div>
+</div>
+<label class="toggle"><input id="vocals" type="checkbox" checked>Prefer instrumentals at dinner</label>
+<button class="primary" id="save">Save pattern</button>
+<small id="receipt" role="status">Try saving in this example. Room sensing needs fresh permission.</small>
+</div>
+</section>
+
+<section class="after">
+<h2>What a playlist leaves out</h2>
+<p>A playlist knows which song comes next. It has no idea dinner is running late.</p>
+<p>In this version, the player can keep the arrival music going until you say, “We’re sitting down now.” The instrumentals start then. Your friend’s picks still come after dinner. You never have to count how many songs will fill another half hour.</p>
+<p>That’s what I mean by a work-centric interface. <strong>You navigate the artifact to accomplish the work.</strong> A single drag on a trackpad can find a sound, reorder a queue or sketch the evening. What changes is the part of the work you’re touching.</p>
+<h2>Six design principles</h2>
+<div class="group"><h3>Architecture</h3><ol start="1">
+<li><strong>Keep the work in view.</strong> When the plan changes, show which songs moved in the queue.</li>
+<li><strong>Fit the answer to the decision.</strong> A spoken request might call for a list you can reorder or a curve you can reshape.</li>
+</ol></div>
+<div class="group"><h3>Interaction</h3><ol start="3">
+<li><strong>Offer alternatives.</strong> Let people switch from speech to touch or keyboard without losing their place.</li>
+<li><strong>Preserve discovery.</strong> Let people try a transition before deciding whether to keep it.</li>
+</ol></div>
+<div class="group"><h3>Intelligence</h3><ol start="5">
+<li><strong>Make mistakes easy to correct.</strong> Show what changed and why, right where it can be undone.</li>
+<li><strong>Separate interpretation from authorization.</strong> A glance can identify a record. A circle can identify a passage. Neither gives permission to buy the record, share the session or activate a microphone.</li>
+</ol></div>
+<div class="closing">
+<p><strong>The work determines the interface. The intention, the situation and the person’s abilities determine the interaction.</strong></p>
+<p>The objective is to eliminate unnecessary translation between human intention and computer operations while preserving the interactions through which people discover what they want.</p>
+</div></section></article><aside class="related-thinking" aria-label="Related thinking"><h2>Related thinking</h2><ul><li><a target="_top" href="/notes/n/navigate-the-work-not-the-application/">Navigate the Work, Not the Application</a></li><li><a target="_top" href="/notes/n/making-complexity-work-making-complexity-work-20261223/">Making Complexity Work</a></li><li><a target="_top" href="/notes/n/from-intention-to-verifiable-behavior/">From intention to verifiable behavior</a></li></ul></aside></main>
+<footer><div class="wrap">© 2026 Matt Lane</div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  if (window.self !== window.top) document.documentElement.classList.add('embedded');
+  const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+  // Keep every eight-second window inside the track, including the final one.
+  function position() {
+    const start = $('scrub').valueAsNumber;
+    const range = fmt(start) + '–' + fmt(start + 8);
+    $('span').textContent = range;
+    $('scrub').setAttribute('aria-valuetext', range);
+    $('band').style.left = (100 * start / 240) + '%';
+    $('firstMark').style.left = 'clamp(7%, ' + (100 * (start + 4) / 240) + '%, 93%)';
+    $('firstTime').textContent = fmt(start);
+  }
+  $('scrub').addEventListener('input', () => {
+    position();
+    $('compare').classList.remove('resolved');
+    $('choice').textContent = '';
+    recipe();
+  });
+  position();
+
+  // The keyboard controls, drawing and review use the same three anchors.
+  const anchors = all('.pin input');
+  const levels = ['Very gentle', 'Gentle', 'Easy', 'Moderate', 'Upbeat', 'Lively', 'Very lively'];
+  const stages = ['cooking', 'arrivals', 'dinner'];
+  let saved = null;
+  function recipe() {
+    const tone = document.querySelector('input[name=quality]:checked').value;
+    const energy = anchors.map((el, i) => levels[el.value] + ' ' + stages[i]);
+    const vocals = $('vocals').checked;
+    const key = JSON.stringify([tone, points, vocals, $('span').textContent]);
+    $('tone').textContent = tone[0].toUpperCase() + tone.slice(1);
+    $('plan').textContent = energy.join(' · ');
+    $('reference').textContent = 'Low Light  ' + $('span').textContent;
+    const matches = key === saved;
+    $('state').textContent = matches ? 'Saved' : saved ? 'Edited' : 'Draft';
+    $('save').textContent = matches ? 'Pattern saved' : saved ? 'Update pattern' : 'Save pattern';
+    $('save').disabled = matches;
+    $('receipt').textContent = matches
+      ? 'Saved on this page until you reload. Next time, new songs. Microphone access stays off.'
+      : saved ? 'Your changes haven’t been saved yet.' :
+        'For this preview only. The player must ask again before using the microphone.';
+    return key;
+  }
+  $('save').addEventListener('click', () => { saved = recipe(); recipe(); });
+  $('vocals').addEventListener('change', recipe);
+  all('input[name=quality]').forEach(el => el.addEventListener('click', () => {
+    $('compare').classList.add('resolved');
+    $('choice').textContent = 'Looking for more music with ' + (el.value === 'offbeat rhythm' ? 'an ' : 'a ') + el.value + '.';
+    recipe();
+  }));
+
+  // Preserve the shape between the three editable stages, including short peaks.
+  const points = [1, 1, 1, 1.5, 2, 2.3, 2.5, 2.8, 3, 3.4, 4, 5, 5, 4, 3, 2.2, 1.7, 1.1, 1, 1, 1, 1, 1, 1, 1];
+  const original = points.slice();
+  const draw = $('draw');
+  const clamp = (x, hi) => Math.min(hi, Math.max(0, x));
+  const pointAt = i => 4 + 8 * i;
+  function sketch() {
+    const xy = points.map((v,i) => [12.5 * i, 114 - 17 * v]);
+    let d = 'M' + xy[0];
+    for (let i = 1; i < xy.length; i++) {
+      const [x, y] = xy[i];
+      const [a, b] = xy[i-1];
+      d += ' Q' + a + ' ' + b + ' ' + ((a+x)/2) + ' ' + ((b+y)/2);
+    }
+    d += ' L' + xy[xy.length-1];
+    all('path.line').forEach(path => path.setAttribute('d', d));
+    document.querySelector('.fill-curve').setAttribute('d', d + ' V124 H0Z');
+    anchors.forEach((el, i) => {
+      el.value = Math.round(points[pointAt(i)]);
+      el.parentElement.style.top = (xy[pointAt(i)][1] / 128 * 100) + '%';
+      el.setAttribute('aria-valuetext', levels[el.value]);
+      all('.stages b')[i].textContent = levels[el.value];
+    });
+    recipe();
+  }
+  function adjust(i, value) {
+    const center = pointAt(i);
+    const delta = value - points[center];
+    for (let j = 0; j < points.length; j++) {
+      const weight = Math.max(0, 1 - Math.abs(j - center) / 6);
+      points[j] = clamp(points[j] + weight * delta, 6);
+    }
+    sketch();
+  }
+  anchors.forEach((el,i) => el.addEventListener('input', () => adjust(i, el.valueAsNumber)));
+  let pointer = null, last = null, handle = -1;
+  function stroke(e) {
+    const rect = draw.getBoundingClientRect();
+    const x = clamp(Math.round(24 * (e.clientX - rect.left) / rect.width), 24);
+    const y = clamp(Math.round((114 - 128 * (e.clientY - rect.top) / rect.height) / 17), 6);
+    if (handle >= 0) {
+      adjust(handle, y);
+      return;
+    }
+    if (last && x !== last.x) {
+      for (let j = Math.min(last.x, x) + 1; j < Math.max(last.x, x); j++) {
+        points[j] = last.y + (y - last.y) * (j - last.x) / (x - last.x);
+      }
+    }
+    points[x] = y;
+    last = {x,y};
+    sketch();
+  }
+  draw.addEventListener('pointerdown', e => {
+    if (pointer !== null || e.button !== 0) return;
+    pointer = e.pointerId;
+    handle = all('.pin').indexOf(e.target.closest('.pin'));
+    last = null;
+    draw.setPointerCapture(pointer);
+    stroke(e);
+  });
+  draw.addEventListener('pointermove', e => { if (e.pointerId === pointer) stroke(e); });
+  draw.addEventListener('lostpointercapture', e => { if (e.pointerId === pointer) pointer = null; });
+  $('reset').addEventListener('click', () => {
+    points.splice(0, points.length, ...original);
+    sketch();
+  });
+  sketch();
+  // No media or sensor APIs. The reader supplies every simulated room event.
+  const room = all('input[name=room]');
+  const conditions = {
+    quiet: { volume: 70, selection: 'Mixed queue' },
+    talk: { volume: 50, selection: 'Instrumentals next' },
+    laugh: { volume: 35, selection: 'Instrumentals next' }
+  };
+  let condition = 'quiet';
+  let previous = null;
+  function showRoom(explanation) {
+    const {volume, selection} = conditions[condition];
+    $('mic').textContent = $('auto').checked ? 'Mic on · Volume' : 'Mic off · Volume';
+    $('vol').textContent = volume + '%';
+    $('bar').style.width = volume + '%';
+    $('reason').textContent = explanation + ' ' + selection + '.';
+    room.forEach(el => { el.checked = el.value === condition; });
+    $('situations').disabled = !$('auto').checked;
+    $('restore').disabled = !previous;
+  }
+  function enable() {
+    previous = null;
+    condition = 'quiet';
+    showRoom($('auto').checked ? 'Try raised voices, then laughter.' : 'Room sensing off.');
+  }
+  $('auto').addEventListener('change', enable);
+  room.forEach(el => el.addEventListener('change', () => {
+    if (!$('auto').checked || el.value === condition) return;
+    previous = el.value === 'laugh' ? condition : null;
+    condition = el.value;
+    showRoom({
+      quiet: 'The room is quiet.',
+      talk: 'Voices rising. Music lowered.',
+      laugh: 'Mistook laughter for raised voices. Music lowered.'
+    }[condition]);
+  }));
+  $('restore').addEventListener('click', () => {
+    if (!previous) return;
+    condition = previous;
+    previous = null;
+    showRoom('Restored the previous volume and queue.');
+  });
+  enable();
+
+  // Shift selection spans visible rows only. Removal preserves DOM order for undo.
+  const tracks = all('.track');
+  const visible = () => tracks.filter(row => !row.hidden);
+  const check = row => row.querySelector('input');
+  const selected = () => visible().filter(row => check(row).checked);
+  const history = [];
+  let anchor;
+  function buttons() {
+    const count = selected().length;
+    const left = visible().length;
+    $('remaining').textContent = left + (left === 1 ? ' track' : ' tracks');
+    $('remove').disabled = !count;
+    $('remove').textContent = count ? 'Remove ' + count : 'Remove';
+    $('undo').disabled = !history.length;
+  }
+  tracks.forEach(row => check(row).addEventListener('click', e => {
+    if (e.shiftKey && anchor && !anchor.hidden) {
+      const a = tracks.indexOf(anchor), b = tracks.indexOf(row);
+      tracks.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(other => {
+        if (!other.hidden) check(other).checked = check(row).checked;
+      });
+    } else anchor = row;
+    buttons();
+  }));
+  function remove() {
+    const rows = selected();
+    if (!rows.length) return;
+    const keepFocus = $('queue').contains(document.activeElement);
+    history.push(rows);
+    rows.forEach(row => { row.hidden = true; check(row).checked = false; });
+    anchor = null;
+    buttons();
+    if (keepFocus) $('undo').focus({preventScroll:true});
+  }
+  function undo() {
+    if (!history.length) return;
+    const keepFocus = $('queue').contains(document.activeElement);
+    visible().forEach(row => { check(row).checked = false; });
+    const rows = history.pop();
+    rows.forEach(row => { row.hidden = false; check(row).checked = true; });
+    anchor = null;
+    buttons();
+    if (keepFocus) check(rows[0]).focus({preventScroll:true});
+  }
+  $('remove').addEventListener('click', remove);
+  $('undo').addEventListener('click', undo);
+  $('queue').addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if (e.key === 'Delete') { e.preventDefault(); remove(); }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      undo();
+    }
+  });
+  buttons();
+})();
+</script>
+</body></html>
