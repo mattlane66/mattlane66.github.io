@@ -1025,5 +1025,17 @@
       "anatomy-of-problem-solving-20261221",
       "shaping-a-buildable-path-20261019"
     ]
+  },
+  {
+    "id": "authorship-and-intellectual-responsibility-20261224",
+    "date": "2026-12-24",
+    "title": "Authorship and Intellectual Responsibility",
+    "permalink": "authorship-and-intellectual-responsibility",
+    "category": "Writing & craft",
+    "body": "Where a sentence comes from, and how easily, matters less than whether you let it pass unexamined. A person or a machine can produce it and revise it. The writer has to test it against what they've noticed and stand behind it as true.",
+    "related_note_ids": [
+      "judgment-is-not-a-step-20261111",
+      "ai-language-defaults-20261002"
+    ]
   }
 ]
