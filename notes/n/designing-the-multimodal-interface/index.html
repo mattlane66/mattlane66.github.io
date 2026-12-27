@@ -98,10 +98,10 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
 .sample{display:grid;grid-template-columns:6em 1fr 2.6em;gap:12px;align-items:center;margin-top:8px;font-size:16px}
 .sample time{text-align:right}
 .mini{position:relative;height:32px}
-.mini i{position:absolute;top:-2%;width:14%;height:107%;border:2px solid var(--burnt);border-radius:53% 46% 52% 47%;transform:translateX(-50%) rotate(-9deg);background:#d368251c}
-#firstMark{max-width:36px}
-.resolved .mini i{opacity:0}
-@media(prefers-reduced-motion:no-preference){.resolved .mini i{transition:opacity .45s .18s}}
+.mini i{position:absolute;top:-2%;width:20%;height:107%;border:2.5px solid #b72d2d;border-radius:53% 46% 52% 47%;transform:translateX(-50%) rotate(-9deg);background:#d368251c}
+#firstMark{max-width:40px}
+.resolved .mini i{opacity:1}
+@media(prefers-reduced-motion:no-preference){.resolved .mini i{transition:none}}
 #choice:not(:empty){color:var(--olive);margin-top:10px;font-size:15px}
 #reference{font:500 14px/1.6 var(--font-data);white-space:pre-wrap}
 .embedded .top,.embedded .meta,.embedded footer{display:none}
@@ -175,6 +175,19 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line)}
  h2,h3{break-after:avoid}
 }
 
+
+.gesture-label{font:600 13px/1.35 var(--font-ui);color:#315c59;margin-top:18px}
+.glyphs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.glyph-card{min-width:0;display:flex;flex-direction:column;gap:6px}
+.glyph{display:block;width:100%;height:auto;aspect-ratio:80/56;border:1px solid var(--faint);border-radius:6px;touch-action:none;cursor:crosshair}
+.ink{fill:none;stroke:#315c59;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.feel{width:100%;min-width:0;min-height:44px;border:1px solid #8fa8ac;border-radius:5px;padding:4px 2px;background:#fffdf5;color:var(--inkblue);font:600 13px var(--font-ui)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#savedFeel{font-size:15px;line-height:1.45}
+.closing p:first-child{font-size:1em;line-height:1.5}
+.closing p:nth-child(2){font-size:1.14em;line-height:1.36}
+@media(max-width:390px){.glyphs{gap:4px}.feel{font-size:12px}}
+
 </style><style id="generated-related-style">
 .related-thinking{border-top:1px solid var(--line,#cfccc1);margin-top:42px;padding-top:22px;max-width:760px}
 .related-thinking h2{font-family:Inter,Arial,sans-serif;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted,#666);margin:0 0 16px;font-weight:750}
@@ -185,7 +198,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line)}
 </style></head>
 <body data-note-category="products">
 <noscript><style>
-.notice,button,.wave input,.pin input,#receipt,#reason,.actions,#queue small,.panel figcaption{display:none}
+#demoNotice{display:block}button,.wave input,.pin input,#receipt,#reason,.actions,#queue small,.panel figcaption{display:none}
 label,input{pointer-events:none}
 </style></noscript>
 <header class="top"><div class="wrap topin"><a class="brand" target="_top" href="/notes/">Matt Lane · Notes</a><a class="back" target="_top" href="/notes/">← All notes</a></div></header>
@@ -198,10 +211,11 @@ label,input{pointer-events:none}
 <p>Do I mean the song? The singer’s phrasing? The sound of the bass just before she comes in?</p>
 <p>I might scrub back through the song three times before I know. I’d like to keep that part. The player already knows where I stopped.</p>
 <p class="test"><strong>If you remove an interaction, do you spare someone a chore or take away a chance to discover what they want?</strong></p>
+<p>The listening session is the work. Its queue, waveform and plan for the evening are places you can act. You can talk to the player, but you can also reach into the work itself.</p>
 </div>
 <h2>One Friday evening</h2>
-<p class="intro">Imagine a version of Spotify where you plan the music for dinner with friends. You start by talking. The listening session becomes the interface.</p>
-<div class="notice">Try the controls below. These examples use no audio or sensors.</div>
+<p class="intro">Imagine a version of Spotify where you plan the music for dinner with friends.</p>
+<div class="notice" id="demoNotice">To try these controls, open this HTML in a browser that runs JavaScript. These examples use no audio or sensors.</div>
 <section class="scene" aria-labelledby="scene1">
 <div class="story"><div class="stamp"><time datetime="18:00">18:00</time><span>Speak</span></div>
 <h3 id="scene1">Start with the occasion</h3>
@@ -236,7 +250,7 @@ label,input{pointer-events:none}
 <div class="story"><div class="stamp"><time datetime="18:25">18:25</time><span>Mark + speak</span></div>
 <h3 id="scene3">Compare three passages</h3>
 <p>You circle passages in three tracks with a pen. “Whatever these have in common, I want more of that.”</p>
-<p>Do you mean the roundness of the bass or the offbeat rhythm? Pick one and the circles fade.</p>
+<p>The player asks whether you mean the roundness of the bass or the offbeat rhythm. Pick one. The red marks identify your examples without changing the recordings.</p>
 </div>
 <div class="panel" id="compare">
 <div class="tag">Three passages</div>
@@ -254,12 +268,12 @@ label,input{pointer-events:none}
 <section class="scene" aria-labelledby="scene4">
 <div class="story"><div class="stamp"><time datetime="18:40">18:40</time><span>Draw + speak</span></div>
 <h3 id="scene4">Sketch the evening</h3>
-<p>With the same pen, sketch a gradual rise, a short peak as friends arrive and a long, low stretch over dinner.</p>
-<p class="words">“Follow this shape. I’ll tell you when we sit down.”</p>
-<p>This line stays. Raise the peak and the player picks livelier songs at the same volume.</p>
+<p>With a finger, pen or trackpad, draw how the energy should change as the evening unfolds. Add a shape at each stage to express something the height of the curve cannot.</p>
+<p class="words">“This square is a tight, steady groove as I cook. These loops are looser and more playful when people arrive. And this flowing line is for dinner.”</p>
+<p>You can revise the curve and draw new shapes as you listen. The player confirms what each drawing means in this context. The sketch becomes part of the plan.</p>
 </div>
 <figure class="panel">
-<div class="pair"><strong>Musical energy</strong><button type="button" id="reset" class="link">Reset sketch</button></div>
+<div class="pair"><strong>Shape the evening</strong><button type="button" id="reset" class="link">Reset sketch</button></div>
 <div class="curve" id="draw">
 <svg aria-hidden="true" viewBox="0 0 300 128" preserveAspectRatio="none">
 <path d="M0 14H300M0 64H300M0 114H300" stroke="#cec8b8" stroke-dasharray="3 3" fill="none"/>
@@ -271,7 +285,9 @@ label,input{pointer-events:none}
 <label class="pin" style="left:83.3333%;top:75.781%"><input type="range" min="0" max="6" value="1" aria-label="Dinner energy"></label>
 </div>
 <div class="stages"><span>Cooking<b>Easy</b></span><span>Arrivals<b>Lively</b></span><span>Dinner<b>Gentle</b></span></div>
-<figcaption>Draw your own line, or move the points with the arrow keys. Dinner can start whenever you’re ready.</figcaption>
+<figcaption>Draw across the curve or move its points. Height is energy, not volume.</figcaption>
+<div class="gesture-label">Musical character · Draw inside each stage</div>
+<div class="glyphs"><div class="glyph-card"><svg class="glyph" data-stage="0" viewBox="0 0 80 56" role="img" aria-label="Draw an expressive shape for cooking"><rect x="0" y="0" width="80" height="56" fill="#f5f3e7"/><path class="ink" d="M20 12 L60 12 L60 44 L20 44 Z"/></svg><label class="visually-hidden" for="feel0">Meaning of drawing for cooking</label><select id="feel0" class="feel"><option value="Steady" selected>Steady</option><option value="Playful">Playful</option><option value="Flowing">Flowing</option><option value="Tense">Tense</option><option value="Spacious">Spacious</option></select></div><div class="glyph-card"><svg class="glyph" data-stage="1" viewBox="0 0 80 56" role="img" aria-label="Draw an expressive shape for arrivals"><rect x="0" y="0" width="80" height="56" fill="#f5f3e7"/><path class="ink" d="M6 35 C15 6 24 6 26 28 C26 48 39 48 40 27 C41 6 55 7 55 29 C55 48 68 44 75 21"/></svg><label class="visually-hidden" for="feel1">Meaning of drawing for arrivals</label><select id="feel1" class="feel"><option value="Steady">Steady</option><option value="Playful" selected>Playful</option><option value="Flowing">Flowing</option><option value="Tense">Tense</option><option value="Spacious">Spacious</option></select></div><div class="glyph-card"><svg class="glyph" data-stage="2" viewBox="0 0 80 56" role="img" aria-label="Draw an expressive shape for dinner"><rect x="0" y="0" width="80" height="56" fill="#f5f3e7"/><path class="ink" d="M5 32 C20 9 28 8 40 28 S60 48 75 24"/></svg><label class="visually-hidden" for="feel2">Meaning of drawing for dinner</label><select id="feel2" class="feel"><option value="Steady">Steady</option><option value="Playful">Playful</option><option value="Flowing" selected>Flowing</option><option value="Tense">Tense</option><option value="Spacious">Spacious</option></select></div></div><small>Choose or correct the meaning of your mark below it. Your drawings and meanings stay with the plan.</small>
 </figure>
 </section>
 
@@ -347,7 +363,7 @@ label,input{pointer-events:none}
 <h3 id="scene8">Keep the kitchen quiet</h3>
 <p>Someone’s asleep. You have headphones on and both hands in the sink.</p>
 <p class="words">“Another twenty minutes like the last two songs, then stop.”</p>
-<p>If your device can reliably read your lips, you could mouth the request. With a free hand, you could type it.</p>
+<p>If you already have a device that can reliably read your lips and it is positioned to see you, you could mouth the request. Otherwise, a quiet moment with the keyboard will do.</p>
 </div>
 <figure class="photo">
 <div class="shot wash"><img src="/assets/notes/friday-evening.webp" width="1536" height="1024" alt="The host washes dishes wearing headphones in the quiet kitchen."></div>
@@ -360,13 +376,14 @@ label,input{pointer-events:none}
 <h3 id="scene9">Save what worked</h3>
 <p class="words">“Do that again next time. Different songs.”</p>
 <p>What does “that” mean this time? You’ve demonstrated a pattern. Now explain what mattered.</p>
-<p class="words">“Keep the shape of the evening. The instrumentals worked because we could hear each other.”</p>
+<p class="words">“Keep the shape of the evening, including the feel at each stage. The instrumentals worked because we could hear each other.”</p>
 </div>
 <div class="panel pattern">
 <div class="pair"><strong>Friday dinner</strong><span id="state" class="tag">Draft</span></div>
 <div class="summary">
 <span>Listen for</span><b id="tone">Round bass tone</b>
 <span>Example</span><span id="reference">Low Light  1:44–1:52</span>
+<span>Character</span><div id="savedFeel">Steady cooking · Playful arrivals · Flowing dinner</div>
 <span>Energy</span><div><svg class="trace" viewBox="0 0 300 128" preserveAspectRatio="none" aria-hidden="true"><path class="line" d="M0 99 L50 83 L150 29 L250 97 L300 97"/></svg><span id="plan">Easy cooking, lively arrivals, gentle dinner</span></div>
 </div>
 <label class="toggle"><input id="vocals" type="checkbox" checked>Prefer instrumentals at dinner</label>
@@ -379,7 +396,7 @@ label,input{pointer-events:none}
 <h2>What a playlist leaves out</h2>
 <p>A playlist knows which song comes next. It has no idea dinner is running late.</p>
 <p>In this version, the player can keep the arrival music going until you say, “We’re sitting down now.” The instrumentals start then. Your friend’s picks still come after dinner. You never have to count how many songs will fill another half hour.</p>
-<p>That’s what I mean by a work-centric interface. <strong>You navigate the artifact to accomplish the work.</strong> A single drag on a trackpad can find a sound, reorder a queue or sketch the evening. What changes is the part of the work you’re touching.</p>
+<p>That’s the value of a work-centric interface. <strong>You navigate the artifact to accomplish the work.</strong> A single drag on a trackpad can find a sound, reorder a queue or sketch the evening. What changes is the part of the work you’re touching.</p>
 <h2>Six design principles</h2>
 <div class="group"><h3>Architecture</h3><ol start="1">
 <li><strong>Keep the work in view.</strong> When the plan changes, show which songs moved in the queue.</li>
@@ -394,6 +411,7 @@ label,input{pointer-events:none}
 <li><strong>Separate interpretation from authorization.</strong> A glance can identify a record. A circle can identify a passage. Neither gives permission to buy the record, share the session or activate a microphone.</li>
 </ol></div>
 <div class="closing">
+<p>The debate over whether chat is the right interface for AI is too narrow. The more useful question is how a person can form, express and refine an intention as the work takes shape.</p>
 <p><strong>The work determines the interface. The intention, the situation and the person’s abilities determine the interaction.</strong></p>
 <p>The objective is to eliminate unnecessary translation between human intention and computer operations while preserving the interactions through which people discover what they want.</p>
 </div></section></article><aside class="related-thinking" aria-label="Related thinking"><h2>Related thinking</h2><ul><li><a target="_top" href="/notes/n/navigate-the-work-not-the-application/">Navigate the Work, Not the Application</a></li><li><a target="_top" href="/notes/n/making-complexity-work-making-complexity-work-20261223/">Making Complexity Work</a></li><li><a target="_top" href="/notes/n/from-intention-to-verifiable-behavior/">From intention to verifiable behavior</a></li></ul></aside></main>
@@ -413,7 +431,7 @@ label,input{pointer-events:none}
     $('span').textContent = range;
     $('scrub').setAttribute('aria-valuetext', range);
     $('band').style.left = (100 * start / 240) + '%';
-    $('firstMark').style.left = 'clamp(7%, ' + (100 * (start + 4) / 240) + '%, 93%)';
+    $('firstMark').style.left = 'clamp(10%, ' + (100 * (start + 4) / 240) + '%, 90%)';
     $('firstTime').textContent = fmt(start);
   }
   $('scrub').addEventListener('input', () => {
@@ -433,7 +451,8 @@ label,input{pointer-events:none}
     const tone = document.querySelector('input[name=quality]:checked').value;
     const energy = anchors.map((el, i) => levels[el.value] + ' ' + stages[i]);
     const vocals = $('vocals').checked;
-    const key = JSON.stringify([tone, points, vocals, $('span').textContent]);
+    const key = JSON.stringify([tone, points, vocals, $('span').textContent, glyphPaths(), feels.map(el=>el.value)]);
+    $('savedFeel').textContent = feels.map((el,i)=>el.value+' '+stages[i]).join(' · ');
     $('tone').textContent = tone[0].toUpperCase() + tone.slice(1);
     $('plan').textContent = energy.join(' · ');
     $('reference').textContent = 'Low Light  ' + $('span').textContent;
@@ -454,6 +473,36 @@ label,input{pointer-events:none}
     $('choice').textContent = 'Looking for more music with ' + (el.value === 'offbeat rhythm' ? 'an ' : 'a ') + el.value + '.';
     recipe();
   }));
+
+
+  const glyphs = all('.glyph');
+  const feels = all('.feel');
+  const glyphPaths=()=>glyphs.map(el=>el.querySelector('.ink').getAttribute('d'));
+  const initialPaths=glyphPaths();
+  const initialFeels=feels.map(el=>el.value);
+  feels.forEach(el=>el.addEventListener('change',recipe));
+  glyphs.forEach(svg=>{
+    let active=null, stroke='';
+    function point(e){
+      const r=svg.getBoundingClientRect();
+      const x=Math.min(80,Math.max(0,80*(e.clientX-r.left)/r.width));
+      const y=Math.min(56,Math.max(0,56*(e.clientY-r.top)/r.height));
+      return x.toFixed(1)+' '+y.toFixed(1);
+    }
+    svg.addEventListener('pointerdown',e=>{
+      if(active!==null || e.button!==0)return;
+      active=e.pointerId;svg.setPointerCapture(active);
+      stroke='M'+point(e)+' l0.1 0';
+      svg.querySelector('.ink').setAttribute('d',stroke);
+      recipe();
+    });
+    svg.addEventListener('pointermove',e=>{
+      if(e.pointerId!==active)return;
+      stroke+=' L'+point(e);
+      svg.querySelector('.ink').setAttribute('d',stroke);recipe();
+    });
+    svg.addEventListener('lostpointercapture',e=>{if(e.pointerId===active)active=null;});
+  });
 
   // Preserve the shape between the three editable stages, including short peaks.
   const points = [1, 1, 1, 1.5, 2, 2.3, 2.5, 2.8, 3, 3.4, 4, 5, 5, 4, 3, 2.2, 1.7, 1.1, 1, 1, 1, 1, 1, 1, 1];
@@ -520,6 +569,8 @@ label,input{pointer-events:none}
   draw.addEventListener('lostpointercapture', e => { if (e.pointerId === pointer) pointer = null; });
   $('reset').addEventListener('click', () => {
     points.splice(0, points.length, ...original);
+    glyphs.forEach((el,i)=>el.querySelector(".ink").setAttribute("d",initialPaths[i]));
+    feels.forEach((el,i)=>el.value=initialFeels[i]);
     sketch();
   });
   sketch();
@@ -621,6 +672,7 @@ label,input{pointer-events:none}
     }
   });
   buttons();
+  $("demoNotice").textContent="Try the controls below. These are interactive illustrations with no audio or sensors.";
 })();
 </script>
 </body></html>
