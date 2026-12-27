@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Collaborate with AI to discover and specify what is worth building, delegate realization, and verify and validate the resulting system."><meta name="theme-color" content="#fff8e7"><link rel="icon" href="/favicon.svg?v=20260930" type="image/svg+xml"><link rel="canonical" href="https://mattlane66.github.io/notes/n/from-discovery-to-verified-systems/"><meta property="og:type" content="article"><meta property="og:site_name" content="Matt Lane"><meta property="og:url" content="https://mattlane66.github.io/notes/n/from-discovery-to-verified-systems/"><meta property="og:title" content="From Discovery to Verified Systems — Matt Lane"><meta property="og:description" content="Collaborate with AI to discover and specify what is worth building, delegate realization, and verify and validate the resulting system."><meta property="og:image" content="https://mattlane66.github.io/assets/working-form-flow-crisp-v3.jpg"><meta property="og:image:alt" content="Matt Lane product strategy and interaction map"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="From Discovery to Verified Systems — Matt Lane"><meta name="twitter:description" content="Collaborate with AI to discover and specify what is worth building, delegate realization, and verify and validate the resulting system."><meta name="twitter:image" content="https://mattlane66.github.io/assets/working-form-flow-crisp-v3.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://mattlane66.github.io/notes/n/from-discovery-to-verified-systems/#article", "headline": "From Discovery to Verified Systems", "description": "Collaborate with AI to discover and specify what is worth building, delegate realization, and verify and validate the resulting system.", "url": "https://mattlane66.github.io/notes/n/from-discovery-to-verified-systems/", "datePublished": "2026-12-26", "author": {"@type": "Person", "@id": "https://mattlane66.github.io/#person", "name": "Matt Lane", "url": "https://mattlane66.github.io/"}, "mainEntityOfPage": "https://mattlane66.github.io/notes/n/from-discovery-to-verified-systems/"}</script><title>From Discovery to Verified Systems — Matt Lane</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&display=swap");
+
+:root{--bg:#f2efe7;--paper:#fffefa;--ink:#10100f;--muted:#68675f;--line:#cfccc1;--blue:#173dff;--max:900px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+.top{border-bottom:1px solid var(--line)}.topin{height:58px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:800;text-decoration:none;letter-spacing:-.02em}.back{font-size:12px;color:var(--muted);text-decoration:none}
+main{padding:clamp(58px,9vw,110px) 0 100px}.meta{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+h1{font-size:clamp(42px,7vw,78px);line-height:.96;letter-spacing:-.055em;margin:0 0 34px}
+.body{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.68;max-width:760px;overflow-wrap:anywhere}
+.body p{margin:0 0 1.1em}.body ol,.body ul{padding-left:1.5em;margin:0 0 1.1em}.body li{padding-left:.1em;margin:.3em 0}.body li p{margin:.4em 0}.body li>ul,.body li>ol{margin:.35em 0}.body img{max-width:100%;height:auto}.body pre{overflow-x:auto;padding:1em;background:#efede7;font-size:.85em}.body code{overflow-wrap:anywhere}.discussion{border-top:1px solid var(--line);margin-top:48px;padding-top:28px}
+.discussion h2{font-size:18px;letter-spacing:-.02em}footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:12px}
+
+.related-thinking{border-top:1px solid var(--line,#cfccc1);margin-top:42px;padding-top:22px;max-width:760px}
+.related-thinking h2{font-family:Inter,Arial,sans-serif;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted,#666);margin:0 0 16px;font-weight:750}
+.related-thinking ul{list-style:none!important;display:grid;gap:12px;padding:0!important;margin:0!important}
+.related-thinking li{padding:0!important;margin:0!important}
+.related-thinking a{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.related-thinking a:hover{color:var(--blue,#173dff)}
+
+/* Editorial design system. Standalone case studies intentionally excluded. */
+:root{
+--font-ui:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+--font-reading:"Atkinson Hyperlegible Next",Arial,sans-serif;
+--font-data:"Atkinson Hyperlegible Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+--paper:#fff8e7;--bg:#fff8e7;--white:#fdf6e3;--ink:#16161d;
+--muted:#586e75;--line:#cfc8b7;--blue:#0c5b82;--orange:#cb4b16;--red:#cb4b16;
+--solarized-base2:#eee8d5;--solarized-base3:#fdf6e3;
+--solarized-cyan:#2aa198;--solarized-violet:#6c71c4;--solarized-magenta:#d33682;
+--solarized-green:#859900;--solarized-yellow:#b58900;
+--category-accent:var(--muted)}
+html{color-scheme:light}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}
+.top{background:rgba(255,248,231,.94)}
+:where(h1,h2,h3,h4,h5,h6),:where(nav,button,input,select,textarea){font-family:var(--font-ui)}
+:where(pre,code,kbd,samp){font-family:var(--font-data)}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+:where(.article p,.article li,.article blockquote,.article figcaption,
+.hero p,.hero-caption,.shead p,.tile p,.fcopy p,.lede,.copy p,
+.body,.body p,.note .excerpt,.excerpt,.dbody,.dbody p,.discussion .body,
+.pub-copy,.pub-desc,.writing p){font-family:var(--font-reading)}
+:where(.article pre,.article code){background:var(--solarized-base2)}
+:where(.article h1,.article h2,.article h3,.article h4,.article h5,
+.hero h1,.shead h2,.quote,.noteshero h1,.about h1){font-family:var(--font-ui)}
+:where(.date,.meta,.meta-line,.article pre,.article code){font-variant-numeric:tabular-nums}
+:where(.date,.meta){font-family:var(--font-data)}
+.hero-map{box-shadow:14px 14px 0 rgba(38,139,210,.14)}
+/* One consistent neutral paper for every note card, regardless of position. */
+body:has(#grid) .grid .note,
+body:has(#grid) .grid .note:nth-child(7n+2),
+body:has(#grid) .grid .note:nth-child(11n+4),
+body:has(#grid) .grid .note:nth-child(13n+5){background:var(--white)}
+[data-category="ai"],[data-note-category="ai"]{--category-accent:#2aa198}
+[data-category="products"],[data-note-category="products"]{--category-accent:#268bd2}
+[data-category="judgment"],[data-note-category="judgment"]{--category-accent:#6c71c4}
+[data-category="writing"],[data-note-category="writing"]{--category-accent:#d33682}
+[data-category="life"],[data-note-category="life"]{--category-accent:#859900}
+[data-category="society"],[data-note-category="society"]{--category-accent:#cb4b16}
+body:has(#grid) .grid .note[data-category]{
+border-top:4px solid var(--category-accent);padding-top:17px}
+body:has(#grid) .grid .note .foot>span:first-child::before,
+body:has(#grid) .chip[data-category]:not([data-category="all"])::before{
+content:"";display:inline-block;vertical-align:middle;width:9px;height:9px;
+border-radius:50%;background:var(--category-accent);margin:-2px 8px 0 0;
+box-shadow:0 0 0 1px #16161d18}
+body:has(#grid) .chip.on[data-category]{
+background:var(--ink);border-color:var(--ink);color:var(--paper)}
+body:has(#grid) .note .excerpt{color:var(--muted)}
+body:has(#grid) .grid .note:hover{box-shadow:6px 6px 0 var(--ink)}
+body[data-note-category] main.wrap{position:relative}
+body[data-note-category] main.wrap::before{
+content:"";display:block;width:104px;height:5px;
+background:var(--category-accent);margin-bottom:28px}
+body[data-note-category] .category-name::before{
+content:"";display:inline-block;vertical-align:middle;width:9px;height:9px;
+border-radius:50%;background:var(--category-accent);margin:-2px 8px 0 8px}
+body[data-note-category] .body{
+font-family:var(--font-reading);font-size:19px;line-height:1.67;max-width:760px}
+body[data-note-category] .body :where(code,pre){font-family:var(--font-data)}
+body[data-note-category] .top{background:rgba(255,248,231,.94)}
+@media(max-width:640px){
+body[data-note-category] .body{font-size:18px;line-height:1.62}
+:where(.article p,.article li){overflow-wrap:break-word}}
+
+/* Homepage article-series accents: meaningful, not positional. */
+.article-card[data-series="design"],body[data-series="design"]{--series-accent:#268bd2}
+.article-card[data-series="perception"],body[data-series="perception"]{--series-accent:#2aa198}
+.article-card[data-series="paradigms"],body[data-series="paradigms"]{--series-accent:#cb4b16}
+.article-card[data-series="realities"],body[data-series="realities"]{--series-accent:#6c71c4}
+.article-card[data-series="syntax"],body[data-series="syntax"]{--series-accent:#d33682}
+
+/* Article pages share card series identity. Constrain prose, not diagrams or tables. */
+body[data-series] .article::before{
+  content:"";display:block;width:104px;height:5px;
+  background:var(--series-accent);margin:0 0 28px;
+}
+body[data-series] .article .kicker{
+  font-size:12px;line-height:1.5;letter-spacing:.075em;color:var(--muted);
+}
+body[data-series] .article .kicker::before{
+  content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:var(--series-accent);vertical-align:middle;margin:-2px 8px 0 0;
+  box-shadow:0 0 0 1px #16161d18;
+}
+body[data-series] .article > :is(p,ul,ol,blockquote){max-width:72ch}
+body:has(#grid) .note .date{font-size:11px}
+body:has(#grid) .note .foot{font-size:11px;line-height:1.4}
+@media(max-width:650px){
+  body[data-series] .article .kicker{font-size:11.5px}
+}
+
+/* Explicit editorial font roles override older page-local declarations.
+   Case-study and Fit Check pages do not load this stylesheet. */
+.dbody .content{font-family:var(--font-reading)}
+.dbody .content :is(h1,h2,h3,h4,h5){font-family:var(--font-ui)}
+.article code,.article pre{font-family:var(--font-data)}
+.article code{background:var(--solarized-base2)}
+.article-card > span:first-child,
+.thought > span:first-child,
+.thought > em:last-of-type,
+.article .kicker,
+.dbody time,
+.note .foot > span:first-child{font-family:var(--font-data)}
+
+/* Notes tables: legible in the archive dialog and standalone permalink. */
+:is(body[data-note-category] .body, .dbody .content) table{
+  width:100%;table-layout:fixed;border-collapse:collapse;
+  margin:1.2em 0 1.5em;font:0.84em/1.5 var(--font-reading)
+}
+:is(body[data-note-category] .body, .dbody .content) :is(th,td){
+  padding:12px 13px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line);overflow-wrap:anywhere
+}
+:is(body[data-note-category] .body, .dbody .content) th{
+  border-bottom:2px solid var(--ink);background:var(--solarized-base2);
+  font-family:var(--font-ui);font-weight:700
+}
+:is(body[data-note-category] .body, .dbody .content) :is(th,td):first-child{width:31%}
+@media(max-width:640px){
+  :is(body[data-note-category] .body, .dbody .content) table{font-size:0.79em}
+  :is(body[data-note-category] .body, .dbody .content) :is(th,td){padding:9px 8px}
+}
+
+
+ 
+.body h2{font-size:clamp(24px,3.5vw,34px);line-height:1.12;letter-spacing:-.035em;margin:1.8em 0 .65em}
+.body a{color:var(--blue);text-underline-offset:3px}
+.model{margin:32px 0 42px;font-family:var(--font-ui);font-size:14px;line-height:1.45;color:#172233}
+.model p{font:inherit;margin:0 0 12px}
+.model h3{font-size:24px;letter-spacing:-.036em;line-height:1.14;margin:4px 0 10px}
+.stage{border:1px solid #b9c9df;border-radius:13px;background:#edf3fc;padding:20px}
+.stage.realize{background:#eeeef1;border-color:#c7c7d0}
+.role{font-size:10px;text-transform:uppercase;letter-spacing:.085em;font-weight:750;color:#46617e}
+.stage.realize .role{color:#606079}
+.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.tile{background:#fff;border-radius:8px;padding:12px;min-width:0}
+.tile strong{display:block;font-size:14px}
+.tile span{display:block;color:#465568;font-size:13px;margin-top:3px}
+.out{margin-top:13px;border-top:1px solid #b9c9df;padding-top:12px;font-weight:650;font-size:13px}
+.loop{display:flex;align-items:baseline;gap:8px;font-size:13px;color:#3f5c83;margin-top:13px}
+.loop::before{content:"↻";font-size:20px;font-weight:700;line-height:1}
+.model-arrow{text-align:center;color:#52657a;line-height:1.2;font-size:27px;padding:7px 0}
+.contract{padding:20px;text-align:center;border:1px solid #5479b7;border-radius:13px;background:#fffdf7}
+.contract h3{font-size:21px;margin:2px 0 7px}
+.contract p{margin:0 0 9px}
+.contract small{font-size:12px;color:#465568}
+.search-space{display:block;width:min(100%,450px);height:auto;margin:12px auto 18px}
+.engineering{border:1px solid #c0c0cc;border-radius:8px;padding:12px;background:#f7f7fa}
+.engineering>strong{font-size:13px;display:block;text-align:center;margin:1px 0 8px}
+.engine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.engine-grid span{font-size:12px;text-align:center;border-radius:5px;background:#fff;padding:7px 4px;overflow-wrap:anywhere}
+.eval-grid{display:grid;gap:8px;margin:13px 0}
+.eval-grid .tile{padding:14px}
+.decision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.decision>div{text-align:center;padding:15px;border:1px solid #c9d1d9;border-radius:10px;background:#f0f1f4}
+.decision>div:first-child{background:#e7f5ed;border-color:#a8ccba}
+.decision strong{display:block;font-size:15px;margin:4px 0}
+.decision span{font-size:12px;color:#465568;display:block}
+.decision .symbol{font-size:23px;color:#20865d;font-weight:700;line-height:1.07}
+.decision>div:last-child .symbol{color:#52657a}
+.model-caption{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+@media(max-width:480px){.stage,.contract{padding:15px}.model-grid{gap:6px}.tile{padding:10px 8px}.engine-grid span{font-size:11px}.model h3{font-size:21px}.model{font-size:13px}.role{font-size:9px}.out,.loop{font-size:12px}.decision>div{padding:10px}}
+</style><style id="generated-related-style">
+.related-thinking{border-top:1px solid var(--line,#cfccc1);margin-top:42px;padding-top:22px;max-width:760px}
+.related-thinking h2{font-family:Inter,Arial,sans-serif;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted,#666);margin:0 0 16px;font-weight:750}
+.related-thinking ul{list-style:none!important;display:grid;gap:12px;padding:0!important;margin:0!important}
+.related-thinking li{padding:0!important;margin:0!important}
+.related-thinking a{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.related-thinking a:hover{color:var(--blue,#173dff)}
+</style></head>
+<body data-note-category="ai"><header class="top"><div class="wrap topin"><a class="brand" target="_top" href="/notes/">Matt Lane · Notes</a><a class="back" target="_top" href="/notes/">← All notes</a></div></header>
+<main class="wrap"><div class="meta">2026-12-26 · <span class="category-name">AI &amp; future work</span></div><h1>From Discovery to Verified Systems</h1>
+<article class="body">
+<p>As AI becomes more capable of building software, we can increasingly separate the work of discovering and specifying a system from the work of implementing it.</p>
+<p>We need not know the problem, the solution or the implementation in advance. We can work with AI to discover what is worth solving, determine what a system should be and do, delegate its realization, and evaluate the evidence that it works.</p>
+<p>The distinction is not between people who understand technology and people who do not. It is between defining the properties a system must possess and determining the computational means of realizing those properties.</p>
+<h2>A human–AI system design loop</h2>
+<figure class="model" aria-label="Human and AI discover and specify, authorize a behavioral contract, delegate engineering realization, verify and validate, then accept or revise.">
+<section class="stage">
+<div class="role">Human + AI · Creative collaboration</div><h3>Discover</h3><p>What is worth solving, and what might be possible?</p>
+<div class="model-grid"><div class="tile"><strong>Inspect</strong><span>Observe reality and gather evidence.</span></div><div class="tile"><strong>Explore</strong><span>Search for unmet needs and novel possibilities.</span></div><div class="tile"><strong>Hypothesize</strong><span>Develop alternative explanations and solutions.</span></div><div class="tile"><strong>Test</strong><span>Challenge assumptions and reduce uncertainty.</span></div></div>
+<div class="loop">Iterate until a direction is sufficiently justified.</div>
+<div class="out">Output: Evidence-backed problem and proposed system</div></section>
+<div class="model-arrow" aria-hidden="true">↓</div>
+<section class="stage"><div class="role">Human + AI · System design</div><h3>Specify</h3><p>What must the system be, do and achieve?</p>
+<div class="model-grid"><div class="tile"><strong>Ontology</strong><span>What exists</span></div><div class="tile"><strong>State</strong><span>What information matters</span></div><div class="tile"><strong>Logic</strong><span>What rules apply</span></div><div class="tile"><strong>Behavior</strong><span>What happens and when</span></div><div class="tile"><strong>Interaction</strong><span>How participants interact</span></div><div class="tile"><strong>Invariants</strong><span>What must always hold</span></div><div class="tile"><strong>Exceptions</strong><span>How unusual conditions are handled</span></div><div class="tile"><strong>Constraints</strong><span>What limits must be respected</span></div><div class="tile"><strong>Objectives</strong><span>What qualities to optimize</span></div><div class="tile"><strong>Acceptance</strong><span>What evidence establishes success</span></div></div><div class="out">Output: System specification</div></section>
+<div class="model-arrow" aria-hidden="true">↓</div>
+<section class="contract"><h3>Behavioral contract</h3><p>Testable requirements, constraints, optimization objectives and acceptance criteria.</p><small>Human authorizes scope, priorities and consequential trade-offs.</small></section>
+<div class="model-arrow" aria-hidden="true">↓</div>
+<section class="stage realize"><div class="role">AI · Delegated engineering</div><h3>Realize</h3><p>Which feasible implementation best satisfies the contract?</p>
+<svg class="search-space" viewBox="0 0 310 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Explore candidate solutions, compare alternatives and implement the best-supported solution.">
+<path d="M20 24 L130 52" stroke="#52657a" opacity=".24" fill="none"/><circle cx="20" cy="24" r="5" fill="#52657a" opacity=".47"/><path d="M45 13 L130 52" stroke="#52657a" opacity=".24" fill="none"/><circle cx="45" cy="13" r="5" fill="#52657a" opacity=".47"/><path d="M45 40 L130 52" stroke="#52657a" opacity=".24" fill="none"/><circle cx="45" cy="40" r="5" fill="#52657a" opacity=".47"/><path d="M20 62 L130 52" stroke="#52657a" opacity=".24" fill="none"/><circle cx="20" cy="62" r="5" fill="#52657a" opacity=".47"/><path d="M45 83 L130 52" stroke="#52657a" opacity=".24" fill="none"/><circle cx="45" cy="83" r="5" fill="#52657a" opacity=".47"/><path d="M75 23 L130 52" stroke="#52657a" opacity=".24" fill="none"/><circle cx="75" cy="23" r="5" fill="#52657a" opacity=".47"/><path d="M75 61 L130 52" stroke="#52657a" opacity=".24" fill="none"/><circle cx="75" cy="61" r="5" fill="#52657a" opacity=".47"/><path d="M92 89 L130 52" stroke="#52657a" opacity=".24" fill="none"/><circle cx="92" cy="89" r="5" fill="#52657a" opacity=".47"/>
+<rect x="130" y="23" width="60" height="58" rx="6" fill="#f7f7fa" stroke="#a0a4b3"/>
+<path d="M141 35 h37" stroke="#7d8496" stroke-width="3"/><path d="M141 52 h37" stroke="#7d8496" stroke-width="3"/><path d="M141 69 h37" stroke="#7d8496" stroke-width="3"/>
+<path d="M190 52 H240 M234 47 l6 5 -6 5" stroke="#20865d" stroke-width="2" fill="none"/>
+<rect x="245" y="28" width="45" height="48" rx="6" fill="#d7ebe2" stroke="#20865d"/><path d="M257 52 l8 8 15 -17" fill="none" stroke="#20865d" stroke-width="2.5"/>
+<g fill="#334155" font-size="11" text-anchor="middle" font-family="Arial,sans-serif"><text x="52" y="110">Explore</text><text x="160" y="110">Compare</text><text x="267" y="110">Implement</text></g></svg>
+<div class="engineering"><strong>Abstracted engineering layer</strong><div class="engine-grid"><span>Architecture</span><span>Algorithms</span><span>Code</span><span>Runtime</span><span>Persistence</span><span>Concurrency</span><span>Networking</span><span>Security</span><span>Recovery</span><span>Integration</span><span>Deployment</span><span>Observability</span></div></div><div class="loop">Escalate infeasibility, uncertainty and consequential trade-offs.</div><div class="out">Output: Working implementation and supporting evidence</div></section>
+<div class="model-arrow" aria-hidden="true">↓</div>
+<section class="stage"><div class="role">Human + AI · Critical evaluation</div><h3>Verify and validate</h3><div class="eval-grid"><div class="tile"><strong>Verification — Did we build the system right?</strong><span>Correctness, performance, reliability, security and compliance with the contract.</span></div><div class="tile"><strong>Validation — Did we build the right system?</strong><span>Real-world usefulness, outcomes and whether the original assumptions hold.</span></div></div><div class="out">Output: Evidence supporting acceptance or revision</div></section>
+<div class="model-arrow" aria-hidden="true">↓</div><div class="decision"><div><span class="symbol" aria-hidden="true">✓</span><strong>Accept</strong><span>Deploy, operate and monitor.</span></div><div><span class="symbol" aria-hidden="true">↻</span><strong>Revise</strong><span>Return to the stage where the gap originated.</span></div></div>
+<figcaption class="model-caption">The loop is not a prescribed sequence of work. Discoveries during engineering or operation can require a change to the problem, contract or implementation.</figcaption></figure>
+<h2>Discovery and specification</h2>
+<p>AI can be a creative teammate before we know what to build. The work is to inspect the world, uncover unmet needs, search for novel possibilities, develop hypotheses and test them against evidence. Discovery and specification inform one another: a proposed system reveals what we need to learn, and what we learn changes the proposed system.</p>
+<p>Once a direction is sufficiently justified, we can specify the entities, states, rules, interactions and behaviors that matter; the conditions under which they apply; what must always or never happen; the exceptions; the limits; and what we want to optimize.</p>
+<p>The behavioral contract expresses those requirements in a form that can be tested. It also establishes how to judge competing implementations. Requirements define acceptable solutions, constraints bound the feasible solution space, and objectives distinguish better solutions from worse ones.</p>
+<h2>Realization</h2>
+<p>Within that contract, AI can explore architectures, algorithms and implementation strategies, compare their trade-offs, and build the best-supported feasible solution. It can determine how to store information, coordinate concurrent operations, recover from failures and maintain the system without requiring us to prescribe the mechanisms.</p>
+<p>For example, we must specify what information should persist, when it should be forgotten, and what should happen when two actions conflict. We do not necessarily need to prescribe the database, storage format or transaction mechanism that makes those guarantees possible.</p>
+<p>Engineering is not eliminated. It becomes abstracted wherever we can define the properties that matter, delegate the means of achieving them, and establish that they have been achieved. When engineering exposes a consequential ambiguity, infeasibility or trade-off, that discovery must inform the specification.</p>
+<h2>Verification and validation</h2>
+<p>Verification establishes whether the realized system satisfies the contract. Validation establishes whether the system achieves the intended outcome under real-world conditions. Passing tests does not establish that the right system was built; real-world usefulness does not excuse violations of its required guarantees.</p>
+<p>AI can perform much of the evaluation, but the evidence must be independently assessable. The human retains authority over the objectives, permissible trade-offs, sufficiency of evidence and acceptance of the system. Monitoring after deployment feeds subsequent discovery, specification and revision.</p>
+<h2>How to direct AI</h2>
+<table><thead><tr><th scope="col">Stage</th><th scope="col">Example instruction</th></tr></thead><tbody>
+<tr><td>Discover</td><td>Inspect the available evidence. Challenge my assumptions and identify opportunities I may have overlooked.</td></tr>
+<tr><td>Specify</td><td>Translate the proposed system into precise, testable requirements without prematurely prescribing an implementation.</td></tr>
+<tr><td>Realize</td><td>Explore feasible implementations. Select the best-supported approach within the constraints and build it. Escalate consequential trade-offs.</td></tr>
+<tr><td>Verify</td><td>Attempt to falsify the claim that the system satisfies its contract. Provide reproducible evidence.</td></tr>
+<tr><td>Validate</td><td>Establish whether the system actually achieves the intended outcome under real-world conditions.</td></tr>
+</tbody></table>
+<p><strong>The durable human capability is not necessarily knowing how to build a system. It is knowing how to discover what is worth building, define what it must do, and establish whether it works.</strong></p>
+</article><aside class="related-thinking" aria-label="Related thinking"><h2>Related thinking</h2><ul><li><a target="_top" href="/notes/n/the-critical-path-of-discovery/">The Critical Path of Discovery</a></li><li><a target="_top" href="/notes/n/from-intention-to-verifiable-behavior/">From intention to verifiable behavior</a></li><li><a target="_top" href="/notes/n/an-anatomy-of-problem-solving/">An Anatomy of Problem-Solving</a></li></ul></aside></main><footer><div class="wrap">© 2026 Matt Lane</div></footer></body></html>
