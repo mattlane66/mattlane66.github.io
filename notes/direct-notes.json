@@ -1098,5 +1098,17 @@
       "what-reality-can-tell-us-about-its-origin-20261214",
       "intelligence-as-creation-20261226"
     ]
+  },
+  {
+    "id": "on-the-possibility-of-artificial-consciousness-20261229",
+    "date": "2026-12-29",
+    "title": "On the Possibility of Artificial Consciousness",
+    "permalink": "on-the-possibility-of-artificial-consciousness",
+    "category": "AI & future work",
+    "body": "We know that we experience things, and that changing the brain can change what we experience. Theories of consciousness point to different clues: information being shared widely across the brain, signals looping back on themselves, the brain modeling its own attention, its parts acting as an integrated whole, and its constant attempts to predict and regulate the body. None has established what makes experience possible.\n\nA machine can behave intelligently without necessarily experiencing anything. Simulating a fire produces no heat, but simulating a calculation performs a calculation. We don't know which kind of thing consciousness is. If it depends on what a system computes, the right software might be enough. If it depends on how a system is physically organized, what it is made of, or whether it is alive, computation alone may not be enough.\n\nUntil we understand what gives rise to consciousness, we cannot conclusively say whether machines can become conscious.",
+    "related_note_ids": [
+      "the-question-of-lived-experience-20261220",
+      "three-tests-artificial-minds-20261119"
+    ]
   }
 ]
