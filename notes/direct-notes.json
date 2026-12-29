@@ -1075,5 +1075,16 @@
     "related_note_ids": [
       "design-game-not-just-advantage-20261123"
     ]
+  },
+  {
+    "id": "context-adaptive-interaction-design-20261228",
+    "date": "2026-12-28",
+    "title": "Context-Adaptive Interaction Design",
+    "permalink": "context-adaptive-interaction-design",
+    "category": "Products & systems",
+    "body": "Context-Adaptive Interaction Design is the discipline of determining how to represent information, enable interaction, and delegate tasks to intelligence so that people can better form, refine, and act on their intentions as circumstances change.",
+    "related_note_ids": [
+      "navigate-the-work-not-the-application-20261127"
+    ]
   }
 ]
