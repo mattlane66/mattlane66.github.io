@@ -1110,5 +1110,18 @@
       "the-question-of-lived-experience-20261220",
       "three-tests-artificial-minds-20261119"
     ]
+  },
+  {
+    "id": "reload-decide-verify-20261229",
+    "date": "2026-12-29",
+    "title": "Reload, Decide, Verify",
+    "permalink": "reload-decide-verify",
+    "category": "Products & systems",
+    "body": "An agent can take a feature from idea to live demo before anyone has read the code. That is a good way to discover whether an idea is worth pursuing. Building it for real requires more: consequential behaviors must be decided, implemented, and verified.\n\n### Know which mode you’re in\n\nPrototype freely while the question is “Do we want this?” Switch when the question becomes “How should this behave?”\n\nPermissions, policies, visibility, and exceptions are behavioral decisions, not merely implementation decisions. Treat the prototype as a sketch, not a specification.\n\nGreater rigor is necessary when decisions require human judgment, coordination, or agreement.\n\n### Keep a record of consequential behaviors\n\nFor each behavior that is costly to get wrong, record:\n\n- **Rule:** What the system should do.\n- **Reason:** Why, including any trade-offs accepted.\n- **State:** Open, decided, built, or verified.\n- **Verification:** The evidence required to establish that the rule holds.\n\nRecording the reason preserves the judgment behind the decision. Defining verification before implementation establishes what success means.\n\n### Represent the work in three ways\n\n- **Breadboard:** Understand how the solution works as a whole.\n- **Vertical slices:** Divide the solution into meaningful units that can be built and reviewed.\n- **Hill chart:** Make remaining uncertainties visible and direct attention toward their resolution.\n\nThese representations help humans and agents reconstruct a shared understanding of the work without having to rediscover it.\n\n### Work in a loop\n\n1. **Reload.** Reconstruct the current understanding of the solution, its decisions, and its unresolved questions.\n2. **Decide.** Resolve the next consequential uncertainty, considering risk and dependencies. Record the decision, its rationale, and how it will be verified.\n3. **Verify.** Implement the behavior, examine the evidence, and establish whether it meets the agreed criteria.\n\nKeep the representations current as the work evolves.\n\nReview decisions when agreement is needed and implementations when evidence is available. When a decision changes, reconsider the behaviors and verification criteria that depend on it.\n\n### Measure progress differently\n\nAs implementation becomes cheaper, the production of software becomes a less meaningful measure of progress.\n\n**Organize work around the resolution of uncertainty. Measure progress by what has been established, not merely by what has been produced.**",
+    "related_note_ids": [
+      "prototyping-vs-shaping-20261222",
+      "from-discovery-to-verified-systems-20261226",
+      "critical-path-of-discovery-20261221"
+    ]
   }
 ]
