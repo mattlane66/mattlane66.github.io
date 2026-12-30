@@ -22,6 +22,7 @@ import time
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit, urldefrag
 from audit_note_links import Links, remote, PROJECTS
+from generate_note_pages import note_slug
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,10 +43,24 @@ def classify(base, head, root=ROOT):
         raw = git("diff", "--name-status", "--no-renames", "-z", base, head, root=root)
         words = raw.decode().strip("\0").split("\0")
         changes = list(zip(words[::2], words[1::2]))
-        if changes and all(status in ("A", "M") and ENTRY.fullmatch(path) for status, path in changes):
-            return "note"
-    except (OSError, subprocess.CalledProcessError, UnicodeError):
-        pass
+    except (OSError, subprocess.CalledProcessError, UnicodeError) as error:
+        raise ValueError("Cannot compare publication revisions safely") from error
+    # This invariant applies before choosing a lane. The full lane must not
+    # interpret a renamed entry's old public URL as an authorized removal.
+    for status, path in changes:
+        if not path.startswith("notes/entries/"):
+            continue
+        if status not in ("A", "M") or not ENTRY.fullmatch(path):
+            raise ValueError(f"Unsupported entry change: {status} {path}")
+        if status == "M":
+            prior = json.loads(git("show", f"{base}:{path}", root=root),
+                               object_pairs_hook=unique_object)
+            current = json.loads(git("show", f"{head}:{path}", root=root),
+                                 object_pairs_hook=unique_object)
+            if (prior["id"], note_slug(prior)) != (current["id"], note_slug(current)):
+                raise ValueError(f"Editing this entry would change its canonical URL: {path}")
+    if changes and all(status in ("A", "M") and ENTRY.fullmatch(path) for status, path in changes):
+        return "note"
     return "full"
 
 def unique_object(pairs):
@@ -169,23 +184,6 @@ def build(base, head, output, require_note=False):
     output.mkdir(parents=True)
     site = output / "site"
     snapshot(head, site)
-    # Stable canonical paths: existing entry metadata may not silently rename
-    # its public URL, even when the title is edited.
-    if base and base != "0" * 40:
-        raw = git("diff", "--name-status", "--no-renames", "-z", base, head).decode().strip("\0").split("\0")
-        for status, path in zip(raw[::2], raw[1::2]):
-            if path.startswith("notes/entries/") and (status not in ("A", "M") or not ENTRY.fullmatch(path)):
-                raise ValueError(f"Unsupported entry change: {status} {path}")
-    if mode == "note":
-        for path in git("diff", "--name-only", "-z", base, head).decode().strip("\0").split("\0"):
-            try:
-                prior = json.loads(subprocess.check_output(["git", "-C", str(ROOT), "show", f"{base}:{path}"], stderr=subprocess.DEVNULL))
-            except subprocess.CalledProcessError:
-                continue
-            current = read_entry(site / path)
-            if (prior.get("permalink"), prior.get("id"), prior.get("title") if not prior.get("permalink") else None) != (
-                current.get("permalink"), current["id"], current["title"] if not current.get("permalink") else None):
-                raise ValueError(f"Editing this entry would change its canonical URL: {path}")
     render(site, True)
     after = hashes(site)
     prior_remote = set()
