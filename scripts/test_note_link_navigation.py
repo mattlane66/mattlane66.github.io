@@ -137,9 +137,16 @@ def run(engine, name, touch, base, full, shard=0, shards=1, selected=None):
             tested.append("embedded Markdown download")
         except Exception as err:
             failures.append(f"download: {err}")
-        # Exercise all the new note's internal related links and archive navigation.
-        for href in ["/notes/n/good-diagramming-practice/", "/notes/n/from-procedure-design-to-knowledge-use/",
-                     "/notes/n/education-beyond-the-given/"]:
+        # Related thinking is generated editorial data. The independent
+        # related-notes test verifies the exact destinations against the model.
+        # Discover the actual rendered links and exercise each one, rather
+        # than requiring a historical ranking that can legitimately change.
+        page.goto(base + "/notes/n/designing-for-understanding/", wait_until="domcontentloaded")
+        related_hrefs = page.locator(".related-thinking a[href]").evaluate_all(
+            "els=>els.map(a=>a.getAttribute('href'))")
+        assert related_hrefs, "Representative interactive Note lost all Related thinking links"
+        assert len(related_hrefs) == len(set(related_hrefs)), "Duplicate related links"
+        for href in related_hrefs:
             try:
                 open_card("designing-for-understanding-20261128")
                 frame = page.frame_locator("#interactive-note-frame")

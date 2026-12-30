@@ -8,6 +8,7 @@ import unittest
 
 from generate_note_pages import sync_archive_and_home
 from article_order import sort_full_articles
+from content_release import classify as release_kind
 from publication_scope import allowed, publication_pages, shared_is_generated, scope_kind, archive_matrix
 
 HOME = '<div class="notes-panel"><div class="notes-actions"><a href="./notes/">Browse all 0 Notes →</a></div></div>'
@@ -89,6 +90,40 @@ class ScopeTests(unittest.TestCase):
             (root / "assets/test.md").unlink()
             self.assertIsNone(publication_pages(base, root))
 
+
+    def test_source_entry_permalink_across_release_lanes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args]).decode().strip()
+            git("init", "-q")
+            git("config", "user.name", "Scope regression test")
+            git("config", "user.email", "test@example.invalid")
+            entry = root / "notes/entries/url-regression.json"
+            entry.parent.mkdir(parents=True)
+            css = root / "assets/site-theme.css"
+            css.parent.mkdir()
+            note = {"id": "url-regression", "date": "2026-12-01",
+                    "title": "Original title", "body": "Original body.",
+                    "category": "Products & systems", "related_note_ids": [],
+                    "permalink": "stable-url"}
+            def commit(data, css_text):
+                entry.write_text(json.dumps(data), encoding="utf-8")
+                css.write_text(css_text, encoding="utf-8")
+                git("add", ".")
+                git("commit", "-qm", "fixture")
+                return git("rev-parse", "HEAD")
+            base = commit(note, "body{}")
+            renamed = commit({**note, "permalink": "broken-url"}, "body{} /* edit */")
+            with self.assertRaisesRegex(ValueError, "canonical URL"):
+                release_kind(base, renamed, root=root)
+            body_edit = commit({**note, "body": "Edited body."}, "body{} /* edit */")
+            self.assertEqual(release_kind(base, body_edit, root=root), "full")
+            title_edit = commit({**note, "title": "New title"}, "body{}")
+            self.assertEqual(release_kind(base, title_edit, root=root), "note")
+            note_only_rename = commit({**note, "permalink": "broken-url"}, "body{}")
+            with self.assertRaisesRegex(ValueError, "canonical URL"):
+                release_kind(base, note_only_rename, root=root)
 
     def test_article_scope_and_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:

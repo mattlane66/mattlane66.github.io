@@ -31,58 +31,27 @@ class RelatedLinks(HTMLParser):
 def main() -> None:
     notes = active_notes(NOTES_HTML.read_text(encoding="utf-8"))
     refs = related_notes(list(notes.values()))
-    assert refs["requirements-are-design-work-20261021"], "Missing reviewed product links"
-    assert "shaping-a-buildable-path-20261019" in refs["requirements-are-design-work-20261021"]
-    assert refs["appetite-agent-budgeting-20261002"], "Missing appetite connections"
-
-    # Completely unrelated micro-notes must not attract made-up links.
+    # Test ranking and review contracts against a synthetic fixed corpus,
+    # not a changing editorial collection.
     lonely = [
         {"id": "x", "title": "The river is warm today", "body": "A short walk under trees.", "category": "Life & learning"},
         {"id": "y", "title": "Enterprise audit billing architecture", "body": "Different database design and contracts.", "category": "Products & systems"},
     ]
     assert related_notes(lonely) == {}
-
-    # A realistic future draft is conceptually related but does not share
-    # enough rare headline words to qualify for lexical matching alone.
-    # A publication-time editorial choice must create reciprocal links.
-    future = {
-        "id": "audit-future-shaping-note",
-        "title": "Working with agents under uncertainty",
-        "body": (
-            "Before agents implement software, make judgments about needs, "
-            "appetite, design constraints, and the smallest buildable outcome."
-        ),
-        "category": "Products & systems",
-        "related_note_ids": ["shaping-a-buildable-path-20261019"],
-    }
-    from_review = related_notes([*notes.values(), future])
-    assert from_review[future["id"]][0] == "shaping-a-buildable-path-20261019"
-    assert future["id"] in from_review["shaping-a-buildable-path-20261019"]
-
-    # An explicit no-match review must not be overridden by similarity alone.
-    # This synthetic note deliberately copies an existing note word for word.
-    source = notes["requirements-are-design-work-20261021"]
-    abstained = {
-        **source,
-        "id": "audit-reviewed-no-match",
-        "related_note_ids": [],
-    }
-    no_match = related_notes([*notes.values(), abstained])
-    assert abstained["id"] not in no_match
-
-    # Bad editorial references are publication failures, never silently
-    # dropped or converted into broken links.
-    for invalid in (
-        ["missing-destination"],
-        [future["id"]],
-        ["shaping-a-buildable-path-20261019"] * 2,
-        ["a", "b", "c", "d"],
-        "shaping-a-buildable-path-20261019",
-        None,
-    ):
-        sample = {**future, "related_note_ids": invalid}
+    target = {"id": "target", "title": "Target", "body": "Test"}
+    prior = [{"id": name, "title": name, "body": "Test", "related_note_ids": ["target"]}
+             for name in ("b", "c", "d")]
+    assert related_notes([target, *prior])["target"] == ["b", "c", "d"]
+    future = {"id": "a", "title": "New relationship", "body": "Test", "related_note_ids": ["target"]}
+    from_review = related_notes([target, *prior, future])
+    assert from_review["a"] == ["target"]
+    assert from_review["target"] == ["a", "b", "c"], "New reviewed link must be able to displace an old one"
+    source = {"id": "source", "title": "Unusual polymer evidence", "body": "Unusual polymer evidence experiment", "category": "Products & systems"}
+    copy = {**source, "id": "copy", "related_note_ids": []}
+    assert related_notes([source, copy]) == {}
+    for invalid in (["missing"], ["a"], ["target", "target"], ["b", "c", "d", "target"], "target", None):
         try:
-            related_notes([*notes.values(), sample])
+            related_notes([target, *prior, {**future, "related_note_ids": invalid}])
         except ValueError:
             pass
         else:

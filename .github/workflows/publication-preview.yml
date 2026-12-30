@@ -3,6 +3,7 @@ name: Publication preview
 on:
   pull_request:
     branches: [main]
+    paths-ignore: ["notes/entries/**"]
   workflow_dispatch:
 
 # Same-repository pull requests only: the workflow runs repository scripts.
@@ -32,6 +33,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r scripts/requirements-notes.txt
       - name: Validate and render draft content without publishing
         run: |
+          python scripts/content_release.py prepare
           python scripts/validate_notes.py
           python scripts/test_note_rendering.py
           python scripts/test_article_rendering.py
@@ -52,7 +54,7 @@ jobs:
           python scripts/preview_content.py --base "$BASE_SHA"
           python scripts/browser_smoke.py --publication-base "$BASE_SHA"
       - name: Stage generated candidate without changing the pull request
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && vars.NOTE_PUBLICATION_MODE != 'actions'
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           SOURCE_SHA: ${{ github.event.pull_request.head.sha }}

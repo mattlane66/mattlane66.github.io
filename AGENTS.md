@@ -12,7 +12,19 @@ This is the source for https://mattlane66.github.io. Read `ARCHITECTURE.md` and 
 
 Do not silently rewrite the author's wording or invent factual claims, metrics, client details, citations, quotations or imagery. If substantive rewriting is requested, distinguish editing from formatting. The site is static; never introduce a login, database, framework, or external service simply to publish a page.
 
-## Mandatory preview-first release gate
+## Source-only Note lane (after Actions activation)
+
+Follow the quick path in `PUBLISHING.md` only when GitHub Pages uses Actions
+and repository variable `NOTE_PUBLICATION_MODE=actions`. Submit one
+`notes/entries/<id>.json` file, with stable ID, date, category, exact body,
+reviewed related IDs and optional immutable permalink. Never commit derived
+HTML for this lane. The two required health jobs build and check the candidate
+and provide desktop/mobile screenshots. Explicit approval to publish may be
+given up front; otherwise keep the PR draft until approved. Merge only after
+all applicable checks pass, then wait for the deployment's receipt verification.
+Everything else uses the full release gate below.
+
+## Mandatory preview-first release gate (legacy and full changes)
 
 1. Work on a branch/local draft, **never on live `main` just because the author supplied content**.
 2. Validate Notes, run the generator, check every related-note destination, and check the site: `python scripts/validate_notes.py && python scripts/generate_note_pages.py && python scripts/test_related_notes.py && python scripts/check_site.py`. Run `scripts/browser_smoke.py` at both desktop and phone widths when possible.
