@@ -3,6 +3,7 @@ name: Site health
 on:
   push:
     branches: [main]
+    paths-ignore: ["notes/entries/**"]
   pull_request:
     branches: [main]
 
@@ -16,7 +17,9 @@ concurrency:
 jobs:
   static-health:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    outputs:
+      kind: ${{ steps.classify.outputs.kind }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -34,7 +37,37 @@ jobs:
           python scripts/check_privacy.py --base "$BASE_SHA" --head "$HEAD_SHA"
       - name: Install Notes Markdown dependencies
         run: python -m pip install --disable-pip-version-check -r scripts/requirements-notes.txt
+      - id: classify
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/content_release.py classify --base "$BASE_SHA" --head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT"
+      - name: Require Actions deployment before source-only publication
+        env:
+          MODE: ${{ vars.NOTE_PUBLICATION_MODE }}
+        run: |
+          if test -d notes/entries && test "$MODE" != "actions"; then
+            echo "::error::Source-only Notes require verified Actions deployment activation."
+            exit 1
+          fi
+      - name: Build and validate the exact content-only candidate
+        if: steps.classify.outputs.kind == 'note'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/content_release.py build --base "$BASE_SHA" --head "$HEAD_SHA" --require-note --output "$RUNNER_TEMP/note-release"
+      - uses: actions/upload-artifact@v4
+        if: steps.classify.outputs.kind == 'note'
+        with:
+          name: note-release-candidate
+          path: ${{ runner.temp }}/note-release
+          retention-days: 7
+          include-hidden-files: true
+      - name: Materialize individual Note entries for full validation
+        if: steps.classify.outputs.kind != 'note'
+        run: python scripts/content_release.py prepare
       - name: Validate and render draft content before checks
+        if: steps.classify.outputs.kind != 'note'
         run: |
           python scripts/validate_notes.py
           python scripts/test_note_rendering.py
@@ -45,9 +78,11 @@ jobs:
           python scripts/test_custom_note_links.py
           python scripts/audit_note_links.py --site
       - name: Compile site generation scripts
+        if: steps.classify.outputs.kind != 'note'
         run: python -m py_compile scripts/generate_note_pages.py scripts/browser_smoke.py
 
   browser-smoke:
+    needs: static-health
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -58,32 +93,57 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        if: needs.static-health.outputs.kind == 'note'
+        with:
+          name: note-release-candidate
+          path: ${{ runner.temp }}/note-release
+      - name: Install pinned browsers for content-only validation
+        if: needs.static-health.outputs.kind == 'note'
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium webkit firefox
+      - name: Exercise affected pages and archive interactions
+        if: needs.static-health.outputs.kind == 'note'
+        run: |
+          python scripts/test_content_publication.py --site "$RUNNER_TEMP/note-release/site" --receipt "$RUNNER_TEMP/note-release/receipt.json" --screenshots "$RUNNER_TEMP/note-screenshots"
+      - uses: actions/upload-artifact@v4
+        if: always() && needs.static-health.outputs.kind == 'note'
+        with:
+          name: note-content-preview
+          path: ${{ runner.temp }}/note-screenshots
       - name: Install Notes Markdown dependencies
+        if: needs.static-health.outputs.kind != 'note'
         run: python -m pip install --disable-pip-version-check -r scripts/requirements-notes.txt
       - name: Render candidate Notes and sitemap before browser tests
+        if: needs.static-health.outputs.kind != 'note'
         run: |
+          python scripts/content_release.py prepare
           python scripts/validate_notes.py
           python scripts/test_note_rendering.py
           python scripts/test_article_rendering.py
           python scripts/generate_note_pages.py
           python scripts/check_site_consistency.py
       - name: Install Playwright
+        if: needs.static-health.outputs.kind != 'note'
         run: |
           python -m pip install --disable-pip-version-check playwright
           # Ubuntu GitHub-hosted runners already include Chromium runtime libraries.
           # Avoid apt downloads, which can stall and time out the browser check.
           python -m playwright install chromium
       - id: scope
+        if: needs.static-health.outputs.kind != 'note'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
         run: python scripts/publication_scope.py --base "$BASE_SHA" --github-output "$GITHUB_OUTPUT"
       - name: Test desktop and phone rendering in Chromium
+        if: needs.static-health.outputs.kind != 'note'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
         run: python scripts/browser_smoke.py --publication-base "$BASE_SHA"
       - name: Check representative Notes click and touch navigation
-        if: steps.scope.outputs.kind != 'article'
+        if: needs.static-health.outputs.kind != 'note' && steps.scope.outputs.kind != 'article'
         run: python scripts/test_note_link_navigation.py --engine chromium
       - name: Test spatial audio playback and seeking in Chromium
-        if: steps.scope.outputs.kind == 'full'
+        if: needs.static-health.outputs.kind != 'note' && steps.scope.outputs.kind == 'full'
         run: python scripts/test_spatial_audio_player.py

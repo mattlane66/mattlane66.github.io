@@ -2,6 +2,39 @@
 
 **The author supplies content; the assistant applies site conventions, renders the actual HTML, and asks for approval before publishing.** No admin login or CMS is required.
 
+## Fast path — plain Notes
+
+**Inactive until the Pages source is GitHub Actions and the repository variable
+`NOTE_PUBLICATION_MODE=actions` is set.** Until then use the legacy process below.
+
+1. Read comparable Notes and select up to three genuine related IDs. Write just
+   `notes/entries/<stable-id>.json` (one object with required
+   `id`, `date`, `title`, `body`, `category`, `related_note_ids`;
+   optional immutable `permalink`). Preserve the author's exact prose.
+2. Open a same-repository PR. No generated file edits, no manual build transfer.
+   The actual Git diff determines scope. Wait for privacy, static-health and
+   browser-smoke. Download the candidate and preview screenshots if review is
+   requested; this is not a hosted preview.
+3. On explicit publication approval, merge the checked head. GitHub Actions
+   builds the protected main revision, deploys the Pages artifact, verifies
+   public bytes against its receipt and exercises the live Note navigation.
+   Report success only after the verification job passes. Never bypass rules.
+4. Other changes, including custom interactive Notes, use the full test lane.
+   In Actions mode, derived output is built at deployment; do not rely on a
+   committed generated snapshot for live verification.
+
+### One-time activation (administrator)
+
+Merge the architecture PR only after its full regression passes. In repository
+Settings → Pages, choose GitHub Actions as the build source. In Settings →
+Secrets and variables → Actions → Variables, set `NOTE_PUBLICATION_MODE` to
+`actions`. Run **Deploy validated site** on main; verify its entire live receipt
+before sending any source-only Note PR. Optionally enable repository auto-merge
+for explicitly approved PRs; keep required checks and branch protection.
+If this initial deployment fails, disable the variable and restore branch-based
+Pages before accepting entry files. Once source-only entries exist, do not
+switch back without first producing a reviewed generated snapshot.
+
 ## Content types
 
 | Contribution | Where authored | Associated output |
