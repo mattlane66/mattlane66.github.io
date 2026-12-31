@@ -4,10 +4,12 @@ import json
 from pathlib import Path
 import tempfile
 import subprocess
+import sys
 import unittest
 
 from generate_note_pages import sync_archive_and_home
 from article_order import sort_full_articles
+from content_release import classify as release_kind
 from publication_scope import allowed, publication_pages, shared_is_generated, scope_kind, archive_matrix
 
 HOME = '<div class="notes-panel"><div class="notes-actions"><a href="./notes/">Browse all 0 Notes →</a></div></div>'
@@ -20,6 +22,35 @@ const FAVORITE_NOTE_IDS=new Set([]);
 
 
 class ScopeTests(unittest.TestCase):
+    def test_live_verifier_without_build_dependencies(self):
+        # The verification job runs in fresh Python, before any pip installs.
+        cli = Path(__file__).resolve().with_name("content_release.py")
+        result = subprocess.run([sys.executable, "-S", str(cli), "verify", "--help"],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--receipt", result.stdout)
+
+    def test_review_identity_and_receipt_checks(self):
+        from content_release import ANCHORS, preview_identity, check_receipt
+        page = "notes/n/example/index.html"
+        hashes = {name: "f" * 64 for name in [*ANCHORS, page]}
+        draft = {"mode": "note", "base": "b" * 40, "revision": "a" * 40, "tree": "d" * 40,
+                 "pages": [page], "changed": [page], "removed": [], "hashes": hashes,
+                 "private_preview": True}
+        checked = {**draft, "revision": "c" * 40, "private_preview": False}
+        # Adding a trailer to an identical tree is fine; source or output drift is not.
+        check_receipt(checked)
+        identity = preview_identity(draft)
+        self.assertEqual(preview_identity(checked), identity)
+        for diff in ({"mode": "full"}, {"tree": "e" * 40}, {"base": "f" * 40},
+                     {"pages": []}, {"removed": ["old"]}, {"changed": []},
+                     {"hashes": {**hashes, page: "0" * 64}}):
+            self.assertNotEqual(preview_identity({**checked, **diff}), identity)
+        for data in (draft, {**checked, "hashes": {}}, {**checked, "pages": []},
+                     {**checked, "hashes": {name: hashes[name] for name in ANCHORS}}):
+            with self.assertRaises(ValueError):
+                check_receipt(data)
+
     def test_path_policy(self):
         for path in ("notes/direct-notes.json", "notes/n/new-note/index.html", "assets/download.md", "notes/index.html", "sitemap.xml"):
             self.assertTrue(allowed(path), path)
@@ -89,6 +120,40 @@ class ScopeTests(unittest.TestCase):
             (root / "assets/test.md").unlink()
             self.assertIsNone(publication_pages(base, root))
 
+
+    def test_source_entry_permalink_across_release_lanes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args]).decode().strip()
+            git("init", "-q")
+            git("config", "user.name", "Scope regression test")
+            git("config", "user.email", "test@example.invalid")
+            entry = root / "notes/entries/url-regression.json"
+            entry.parent.mkdir(parents=True)
+            css = root / "assets/site-theme.css"
+            css.parent.mkdir()
+            note = {"id": "url-regression", "date": "2026-12-01",
+                    "title": "Original title", "body": "Original body.",
+                    "category": "Products & systems", "related_note_ids": [],
+                    "permalink": "stable-url"}
+            def commit(data, css_text):
+                entry.write_text(json.dumps(data), encoding="utf-8")
+                css.write_text(css_text, encoding="utf-8")
+                git("add", ".")
+                git("commit", "-qm", "fixture")
+                return git("rev-parse", "HEAD")
+            base = commit(note, "body{}")
+            renamed = commit({**note, "permalink": "broken-url"}, "body{} /* edit */")
+            with self.assertRaisesRegex(ValueError, "canonical URL"):
+                release_kind(base, renamed, root=root)
+            body_edit = commit({**note, "body": "Edited body."}, "body{} /* edit */")
+            self.assertEqual(release_kind(base, body_edit, root=root), "full")
+            title_edit = commit({**note, "title": "New title"}, "body{}")
+            self.assertEqual(release_kind(base, title_edit, root=root), "note")
+            note_only_rename = commit({**note, "permalink": "broken-url"}, "body{}")
+            with self.assertRaisesRegex(ValueError, "canonical URL"):
+                release_kind(base, note_only_rename, root=root)
 
     def test_article_scope_and_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:

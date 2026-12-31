@@ -2,7 +2,7 @@
 
 This repository is the deployable source for [mattlane66.github.io](https://mattlane66.github.io).
 
-The site intentionally avoids a framework and build pipeline. Most pages are self-contained HTML/CSS/JS so a case study or tool can remain portable, inspectable, and publishable directly through GitHub Pages.
+The site intentionally avoids a framework. The optional Actions publication lane builds static output from Git commits. Most pages are self-contained HTML/CSS/JS so a case study or tool can remain portable, inspectable, and publishable directly through GitHub Pages.
 
 ## What is hand-authored vs. generated
 
