@@ -1,0 +1,76 @@
+name: Deploy validated site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-content-deployment
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && vars.NOTE_PUBLICATION_MODE == 'actions'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements-notes.txt
+      - run: python -m pip install -r scripts/requirements-notes.txt
+      - name: Build exact protected main revision
+        env:
+          BASE_SHA: ${{ github.event.before || '' }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python scripts/content_release.py build --base "$BASE_SHA" --head "$HEAD_SHA" --output "$RUNNER_TEMP/release"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/release/site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-release-receipt
+          path: ${{ runner.temp }}/release/receipt.json
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy protected main artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-release-receipt
+          path: ${{ runner.temp }}/receipt
+      - name: Verify actual public bytes against deployed candidate
+        run: python scripts/content_release.py verify --receipt "$RUNNER_TEMP/receipt/receipt.json"
+      - name: Exercise public content-only Note navigation
+        run: |
+          RECEIPT="$RUNNER_TEMP/receipt/receipt.json"
+          if python -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["mode"]=="note" else 1)' "$RECEIPT"; then
+            python -m pip install playwright==1.62.0
+            python -m playwright install chromium
+            python scripts/test_content_publication.py --live --receipt "$RECEIPT" --engine chromium
+          fi
