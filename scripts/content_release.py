@@ -22,7 +22,6 @@ import time
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit, urldefrag
 from audit_note_links import Links, remote, PROJECTS
-from generate_note_pages import note_slug
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +52,9 @@ def classify(base, head, root=ROOT):
         if status not in ("A", "M") or not ENTRY.fullmatch(path):
             raise ValueError(f"Unsupported entry change: {status} {path}")
         if status == "M":
+            # Only the build job installs the renderer. Live verification
+            # must run on the standard library alone.
+            from generate_note_pages import note_slug
             prior = json.loads(git("show", f"{base}:{path}", root=root),
                                object_pairs_hook=unique_object)
             current = json.loads(git("show", f"{head}:{path}", root=root),
@@ -175,7 +177,13 @@ def external_links(root, pages):
                 urls.add(url)
     return urls
 
-def build(base, head, output, require_note=False):
+def build(base, head, output, require_note=False, private_preview=False):
+    if private_preview and not require_note:
+        raise ValueError("Private previews require --require-note")
+    # Receipts identify immutable revisions even when local callers pass refs.
+    head = git("rev-parse", "--verify", f"{head}^{{commit}}").decode().strip()
+    if base and base != "0" * 40:
+        base = git("rev-parse", "--verify", f"{base}^{{commit}}").decode().strip()
     mode = classify(base, head)
     if require_note and mode != "note":
         raise ValueError("Fast lane requires exclusively plain Note entry changes")
@@ -207,21 +215,61 @@ def build(base, head, output, require_note=False):
         # unexpected no-op submissions instead of pretending publication.
         raise ValueError("No changed public Note page")
     external_results = {}
-    if mode == "note":
+    # Do not send unpublished URLs to their destinations before review.
+    # CI and deployment always run the normal remote audit.
+    if mode == "note" and not private_preview:
         introduced = sorted(external_links(site, [p for p in changed if p.endswith(".html")]) - prior_remote)
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             external_results = dict(zip(introduced, pool.map(remote, introduced)))
         print("New external link audit:", json.dumps(external_results), flush=True)
         if any(result["result"] == "missing" for result in external_results.values()):
             raise ValueError("New Note introduces a missing external destination")
-    manifest = {"external_links": external_results, "revision": head, "base": base, "mode": mode, "changed": changed,
+    manifest = {"private_preview": private_preview,
+                "tree": git("rev-parse", f"{head}^{{tree}}").decode().strip(),
+                "external_links": external_results, "revision": head, "base": base, "mode": mode, "changed": changed,
                 "removed": removed, "pages": pages,
                 "hashes": {p: after[p] for p in sorted(set(changed) | (ANCHORS & after.keys()))}}
+    check_receipt(manifest, private=private_preview)
+    if require_note:
+        identity = preview_identity(manifest)
+        if private_preview:
+            print(f"Note-Preview: {identity}", flush=True)
+        else:
+            # Required static-health builds the PR head, not a merge ref.
+            # Do not trust the PR description, label or an old job artifact.
+            lines = git("log", "-1", "--format=%(trailers:key=Note-Preview,valueonly)", head)
+            if lines.decode().strip().splitlines() != [identity]:
+                raise ValueError("Missing or stale Note-Preview trailer; rebuild privately")
     (output / "receipt.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"Built {mode} candidate: {len(changed)} changed files, {len(pages)} Note pages", flush=True)
 
+def check_receipt(data, *, private=False):
+    values = data.get("hashes")
+    if (data.get("private_preview") is not private or
+            data.get("mode") not in ("note", "full") or
+            not re.fullmatch(r"[0-9a-f]{40}", data.get("revision", "")) or
+            not re.fullmatch(r"[0-9a-f]{40}", data.get("tree", "")) or
+            not isinstance(values, dict) or not ANCHORS <= values.keys() or
+            not all(re.fullmatch(r"[0-9a-f]{64}", value) for value in values.values()) or
+            not isinstance(data.get("changed"), list) or
+            not isinstance(data.get("removed"), list) or
+            not isinstance(data.get("pages"), list) or
+            not set(data["changed"] + data["pages"]) <= values.keys()):
+        raise ValueError("Wrong or incomplete publication receipt")
+    if data["mode"] == "note" and (not data["pages"] or data["removed"]):
+        raise ValueError("Invalid Note receipt")
+
+def preview_identity(data):
+    """Pin the complete source tree and rendered result, not the commit message.
+    A match proves identity, never consent. The author approves privately.
+    """
+    keys = ("base", "tree", "mode", "changed", "removed", "pages", "hashes")
+    payload = json.dumps({k: data[k] for k in keys}, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
+
 def verify(receipt, attempts=18):
-    data = json.loads(receipt.read_text())
+    data = json.loads(receipt.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    check_receipt(data)
     def check(pair):
         path, expected = pair
         url = SITE + "/" + path.removesuffix("index.html") + "?verify=" + data["revision"]
@@ -265,7 +313,9 @@ def main():
     candidate.add_argument("--base", default="")
     candidate.add_argument("--head", required=True)
     candidate.add_argument("--output", required=True, type=Path)
-    candidate.add_argument("--require-note", action="store_true")
+    candidate.add_argument("--require-note", action="store_true",
+                           help="Require a plain Note and matching Note-Preview trailer unless previewing")
+    candidate.add_argument("--private-preview", action="store_true")
     live = sub.add_parser("verify")
     live.add_argument("--receipt", required=True, type=Path)
     args = parser.parse_args()
@@ -278,7 +328,7 @@ def main():
     elif args.command == "prepare":
         prepare(args.root)
     elif args.command == "build":
-        build(args.base, args.head, args.output.resolve(), args.require_note)
+        build(args.base, args.head, args.output.resolve(), args.require_note, args.private_preview)
     else:
         verify(args.receipt)
 

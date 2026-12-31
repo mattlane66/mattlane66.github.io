@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import subprocess
+import sys
 import unittest
 
 from generate_note_pages import sync_archive_and_home
@@ -21,6 +22,35 @@ const FAVORITE_NOTE_IDS=new Set([]);
 
 
 class ScopeTests(unittest.TestCase):
+    def test_live_verifier_without_build_dependencies(self):
+        # The verification job runs in fresh Python, before any pip installs.
+        cli = Path(__file__).resolve().with_name("content_release.py")
+        result = subprocess.run([sys.executable, "-S", str(cli), "verify", "--help"],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--receipt", result.stdout)
+
+    def test_review_identity_and_receipt_checks(self):
+        from content_release import ANCHORS, preview_identity, check_receipt
+        page = "notes/n/example/index.html"
+        hashes = {name: "f" * 64 for name in [*ANCHORS, page]}
+        draft = {"mode": "note", "base": "b" * 40, "revision": "a" * 40, "tree": "d" * 40,
+                 "pages": [page], "changed": [page], "removed": [], "hashes": hashes,
+                 "private_preview": True}
+        checked = {**draft, "revision": "c" * 40, "private_preview": False}
+        # Adding a trailer to an identical tree is fine; source or output drift is not.
+        check_receipt(checked)
+        identity = preview_identity(draft)
+        self.assertEqual(preview_identity(checked), identity)
+        for diff in ({"mode": "full"}, {"tree": "e" * 40}, {"base": "f" * 40},
+                     {"pages": []}, {"removed": ["old"]}, {"changed": []},
+                     {"hashes": {**hashes, page: "0" * 64}}):
+            self.assertNotEqual(preview_identity({**checked, **diff}), identity)
+        for data in (draft, {**checked, "hashes": {}}, {**checked, "pages": []},
+                     {**checked, "hashes": {name: hashes[name] for name in ANCHORS}}):
+            with self.assertRaises(ValueError):
+                check_receipt(data)
+
     def test_path_policy(self):
         for path in ("notes/direct-notes.json", "notes/n/new-note/index.html", "assets/download.md", "notes/index.html", "sitemap.xml"):
             self.assertTrue(allowed(path), path)
