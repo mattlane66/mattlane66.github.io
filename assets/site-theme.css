@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Caveat:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&display=swap");
 /* Editorial design system. Standalone case studies intentionally excluded. */
 :root{
 --font-ui:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -122,10 +122,3 @@ body:has(#grid) .note .foot{font-size:11px;line-height:1.4}
   :is(body[data-note-category] .body, .dbody .content) :is(th,td){padding:9px 8px}
 }
 
-
-/* Only the Notes archive title uses the handwritten face. */
-body:has(#grid) main.shell > .hero h1 {
-  font-family: Caveat, "Bradley Hand", "Segoe Print", cursive;
-  font-weight: 400;
-  letter-spacing: 0;
-}
