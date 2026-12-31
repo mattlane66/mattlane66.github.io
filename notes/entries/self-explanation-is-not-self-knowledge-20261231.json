@@ -1,0 +1,13 @@
+{
+  "id": "self-explanation-is-not-self-knowledge-20261231",
+  "date": "2026-12-31",
+  "title": "Self-Explanation Is Not Self-Knowledge",
+  "body": "Intelligence does not necessarily entail an understanding of how one's own intelligence works.\n\nAs part of a broader investigation into artificial minds, I trained small artificial learning systems and tested whether they could distinguish changes within themselves from changes in their environment.\n\nWhen an external disturbance came through an unfamiliar channel, the systems mistakenly attributed it to an internal change 81.2% of the time, compared with 5% through a familiar channel.\n\nAlthough these exploratory experiments did not test large language models, they raise an important question about how we work with AI.\n\nWhen we ask an AI why it made a mistake, its ability to produce a convincing explanation does not establish that it has correctly identified the cause.\n\nGenuine self-knowledge requires more than the ability to describe oneself. It requires an understanding of one's own processes that can withstand independent testing.\n\nTreat an AI's explanation of its behavior as a hypothesis to investigate, not as privileged knowledge of its cause.\n\n*Related research: [Singh, Linzen, and Ravfogel, 2026](https://arxiv.org/abs/2605.26242); [Turpin et al., 2023](https://arxiv.org/abs/2305.04388).*",
+  "category": "Judgment & knowledge",
+  "related_note_ids": [
+    "what-intelligence-is-for-20261125",
+    "on-the-possibility-of-artificial-consciousness-20261229",
+    "intelligence-is-not-omnipotence-20261228"
+  ],
+  "permalink": "self-explanation-is-not-self-knowledge"
+}
